@@ -398,17 +398,18 @@ export function pintarEstado({ hayResultado, erroresVisibles, vaciar = VACIAR_SI
 }
 
 // ---- Barra fija con el neto estimado (solo con el resultado apilado) ----
-// Visible si hay total válido y el encabezado del resultado no está en pantalla.
+// Visible si hay total válido, el encabezado del resultado no está en pantalla
+// y el formulario de contacto tampoco (si no, la barra tapa el botón de enviar).
 // Sin live region: el anuncio del total ya lo hace #totalAnuncio.
 
 /** Devuelve mostrarTotal(textoMonto | null); se le pasa el neto estimado ya formateado. */
 export function crearBarraTotal() {
-  const estado = { hayTotal: false, totalEnPantalla: true };
+  const estado = { hayTotal: false, totalEnPantalla: true, formularioEnPantalla: false };
   const apilado = window.matchMedia('(max-width: 60rem)');
   const nodo = $('barraTotal');
 
   function actualizarBarra() {
-    const visible = apilado.matches && estado.hayTotal && !estado.totalEnPantalla;
+    const visible = apilado.matches && estado.hayTotal && !estado.totalEnPantalla && !estado.formularioEnPantalla;
     nodo.hidden = !visible;
     // Espacio para que la barra no tape el final de la página (footer, CTA).
     document.body.style.paddingBottom = visible ? `${nodo.offsetHeight}px` : '';
@@ -419,6 +420,13 @@ export function crearBarraTotal() {
       estado.totalEnPantalla = entrada.isIntersecting;
       actualizarBarra();
     }, { rootMargin: '-64px 0px 0px 0px' }).observe(document.querySelector('.calc-result-top')); // 64px: header fijo
+    const contacto = document.querySelector('#contact');
+    if (contacto) {
+      new IntersectionObserver(([entrada]) => {
+        estado.formularioEnPantalla = entrada.isIntersecting;
+        actualizarBarra();
+      }).observe(contacto);
+    }
   }
   apilado.addEventListener('change', actualizarBarra);
 

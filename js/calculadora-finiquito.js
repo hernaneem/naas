@@ -3,12 +3,12 @@
 // Regla: los datos se pintan con textContent o nodos creados; nunca con innerHTML.
 import {
   anioDeServicio, calcularFiniquito, diasVacacionesLey, MINIMOS_LEY,
-} from './calculos-laborales.js?v=20260930c';
+} from './calculos-laborales.js?v=20261025';
 import {
   $, fmtMonto, fmtDias, fmtNum, fmtFecha, fmtPeriodicidad, sumarDias, hoyLocal, filaConcepto, filasCierre, nota, paso,
   lineasAguinaldo, leerNumero, valorRadio, leerSueldo, pintarSueldo, pintarErrores, pintarDatosCapturados,
   pintarEstado, conectarFormulario, crearBarraTotal, conectarImpresion, pintarTotales, notaSalarioMinimo, bloqueIsr,
-} from './ui-calculadoras.js?v=20260930c';
+} from './ui-calculadoras.js?v=20261025';
 
 const NOMBRES_ISR = {
   sueldoPendiente: 'Sueldo pendiente',
