@@ -1,4 +1,4 @@
-import { armarMailto, armarUtm, LONGITUDES, validarLead } from './lead-validacion.js?v=20261020b';
+import { armarMailto, armarUtm, LONGITUDES, validarLead } from './lead-validacion.js?v=20261025';
 
 const API_LEAD = 'https://naas-leads.vercel.app/api/lead';
 const MENSAJES_ERROR = {
@@ -13,6 +13,30 @@ const MENSAJES_ERROR = {
 const formulario = document.querySelector('#formulario-lead');
 
 if (formulario) {
+  function enfocarFormulario() {
+    const seccion = document.querySelector('#contact');
+    const nombre = document.querySelector('#lead-nombre');
+    if (!formulario.isConnected || !seccion || !nombre) return;
+
+    const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    seccion.scrollIntoView({ behavior: movimientoReducido ? 'instant' : 'smooth', block: 'start' });
+    nombre.focus({ preventScroll: true });
+  }
+
+  document.addEventListener('click', (evento) => {
+    const enlace = evento.target instanceof Element ? evento.target.closest('a[href="#contact"]') : null;
+    if (!enlace || !formulario.isConnected) return;
+    evento.preventDefault();
+    if (window.location.hash !== '#contact') window.history.pushState(null, '', '#contact');
+    enfocarFormulario();
+  });
+
+  // al llegar desde otra página con #contact, el navegador hace su propio salto al cargar: enfocar después
+  if (window.location.hash === '#contact') {
+    if (document.readyState === 'complete') enfocarFormulario();
+    else window.addEventListener('load', () => setTimeout(enfocarFormulario, 0), { once: true });
+  }
+
   const boton = formulario.querySelector('[type="submit"]');
   const campos = ['nombre', 'empresa', 'correo', 'whatsapp', 'colaboradores', 'mensaje'];
   const tocados = new Set();
