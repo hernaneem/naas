@@ -21,6 +21,7 @@
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="calculadora.css?v=20260930c">
+    <link rel="stylesheet" href="leads.css?v=20261025">
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -89,7 +90,7 @@
                 <li><a href="index.html#about">Nosotros</a></li>
                 <li class="nav-cta">
                     <a href="https://naas-client-prod.s3.us-east-1.amazonaws.com/index.html#/login" class="btn-outline">Iniciar Sesion</a>
-                    <a href="https://cal.com/hernaneem/reunion-naas" class="btn-primary" target="_blank" rel="noopener">Solicita Demo</a>
+                    <a href="#contact" class="btn-primary">Solicita Demo</a>
                 </li>
             </ul>
             <button class="hamburger" aria-label="Abrir menú">
@@ -386,11 +387,53 @@
         </section>
 
         <!-- CTA -->
-        <section class="section-dark cta-section calc-cta">
+        <section id="contact" class="section-dark cta-section calc-cta">
             <div class="container">
                 <h2>Esto lo hace NaaS solo en cada baja</h2>
                 <p>NaaS calcula finiquitos y liquidaciones con los datos reales de tu nómina: faltas, prestaciones y periodos pagados. Sin Excel ni fórmulas a mano.</p>
-                <a href="https://cal.com/hernaneem/reunion-naas" class="btn-primary btn-primary-lg" target="_blank" rel="noopener">Agenda una demo</a>
+                <form id="formulario-lead" class="lead-form" novalidate>
+                    <div class="lead-field">
+                        <label for="lead-nombre">Nombre</label>
+                        <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                    </div>
+                    <div class="lead-field">
+                        <label for="lead-empresa">Empresa</label>
+                        <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
+                    </div>
+                    <div class="lead-field">
+                        <label for="lead-correo">Correo de trabajo</label>
+                        <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+                    </div>
+                    <div class="lead-field">
+                        <label for="lead-whatsapp">WhatsApp</label>
+                        <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+                    </div>
+                    <div class="lead-field lead-field-wide">
+                        <label for="lead-colaboradores">Número de colaboradores</label>
+                        <select id="lead-colaboradores" name="colaboradores" required>
+                            <option value="">Selecciona</option>
+                            <option value="1–50">1–50</option>
+                            <option value="51–200">51–200</option>
+                            <option value="201–1000">201–1000</option>
+                            <option value="Más de 1000">Más de 1000</option>
+                        </select>
+                    </div>
+                    <div class="lead-field lead-field-wide">
+                        <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
+                        <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
+                    </div>
+                    <div class="lead-honeypot" aria-hidden="true">
+                        <label for="lead-sitio-web">No llenar este campo</label>
+                        <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                    </div>
+                    <div class="lead-submit-wrap">
+                        <button class="btn-primary btn-primary-lg" type="submit">Quiero que me contacten</button>
+                    </div>
+                    <p class="lead-privacidad">Al enviar aceptas nuestro <a href="aviso-privacidad.html">aviso de privacidad</a>.</p>
+                </form>
+                <div class="cta-contact-info">
+                    <p>O escríbenos a <a href="mailto:hernan@nominaas.com">hernan@nominaas.com</a></p>
+                </div>
             </div>
         </section>
     </main>
@@ -433,7 +476,7 @@
                     <h4>Contacto</h4>
                     <ul>
                         <li><a href="mailto:hernan@nominaas.com">hernan@nominaas.com</a></li>
-                        <li><a href="https://cal.com/hernaneem/reunion-naas" target="_blank" rel="noopener">Agendar reunión</a></li>
+                        <li><a href="#contact">Contáctanos</a></li>
                     </ul>
                 </div>
             </div>
@@ -445,6 +488,7 @@
     </footer>
 
     <script src="script.js"></script>
+    <script type="module" src="js/formulario-lead.js?v=20261025"></script>
     <script type="module" src="js/calculadora-finiquito.js?v=20260930c"></script>
 </body>
 </html>
