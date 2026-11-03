@@ -83,3 +83,16 @@ _Avoid_: prospecto, cliente (un prospecto ya está en CRM NaaS)
 **Leads web**:
 Base de Notion (NaaS → Leads) donde cae cada lead con Estado Nuevo; la bandeja que Hernán califica antes de pasar un lead a CRM NaaS.
 _Avoid_: CRM
+
+**Secuencia web**:
+Serie fija de contactos que recibe un lead del formulario: Correo 1 a los 30 minutos, Correo 2, llamada, Correo 3, WhatsApp y Correo 4 de despedida, en días hábiles. Termina en Perdido si el lead nunca responde.
+_Avoid_: campaña, drip, cadencia
+
+**Paso**:
+Cada contacto de la secuencia web (aviso, correo_1, correo_2, llamada, correo_3, whatsapp, correo_4). Leads web guarda el último paso hecho y cuándo; "detenida" indica que la secuencia se cortó.
+
+**Regla de alto**:
+Señal de que el lead ya está en conversación y la secuencia debe cortarse: responde por correo o WhatsApp, agenda en cal.com, rebota su correo o Hernán cambia su Estado o su Etapa. Una respuesta automática no lo es.
+
+**Lead en secuencia**:
+Lead que ya recibió el Correo 1, sigue en Etapa Nuevo y no se ha detenido ni terminado. Mientras lo está, el seguimiento es de la secuencia y no de los recordatorios de Hermes.
