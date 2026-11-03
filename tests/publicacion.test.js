@@ -10,6 +10,11 @@ test('_config.yml excluye la carpeta interna "NaaS Info" (precios.yaml, brief, t
   assert.ok(excluidos.some((e) => e.replace(/\/$/, '') === 'NaaS Info'), `excluidos: ${excluidos.join(', ')}`);
 });
 
+test('.gitignore deja fuera del repo la carpeta Propuestas (precios de clientes)', () => {
+  const ignorados = readFileSync(new URL('../.gitignore', import.meta.url), 'utf8').split('\n').map((l) => l.trim());
+  assert.ok(ignorados.includes('/Propuestas/'), `ignorados: ${ignorados.filter(Boolean).join(', ')}`);
+});
+
 test('_config.yml sigue excluyendo docs, pruebas y archivos del repo', () => {
   for (const e of ['docs/', 'tests/', 'leads/', 'CLAUDE.md', 'CONTEXT.md', 'README.md', 'package.json']) {
     assert.ok(excluidos.includes(e), `falta ${e}`);

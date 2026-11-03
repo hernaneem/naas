@@ -4,6 +4,9 @@ NAASV2/
 # macOS
 .DS_Store
 
+# Propuestas comerciales (precios de clientes): viven solo en la MacBook y en CRM NaaS
+/Propuestas/
+
 # Variables locales y configuración de Vercel: nunca al repo
 .env*
 .vercel
