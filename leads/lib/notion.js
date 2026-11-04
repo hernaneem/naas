@@ -39,3 +39,56 @@ export function crearCreadorDeLeads({ token, databaseId, fetch: fetchNativo }) {
     throw new Error(`notion ${respuesta.status}${codigo}`);
   };
 }
+
+function extraerTexto(propiedad, tipo) {
+  const partes = propiedad?.[tipo];
+  return Array.isArray(partes) ? partes.map((parte) => parte?.plain_text ?? parte?.text?.content ?? '').join('') : '';
+}
+
+function normalizarFila(pagina) {
+  const propiedades = pagina.properties ?? {};
+  return {
+    url: pagina.url ?? '',
+    empresa: extraerTexto(propiedades.Empresa, 'title'),
+    correo: propiedades.Correo?.email ?? '',
+    estado: propiedades.Estado?.status?.name ?? '',
+    paso: propiedades.Paso?.select?.name ?? '',
+    pasoHechoEl: propiedades['Paso hecho el']?.date?.start ?? null,
+    recibido: pagina.created_time,
+  };
+}
+
+export function crearConsultorDeLeads({ token, databaseId, desde, fetch: fetchNativo }) {
+  return async () => {
+    const filas = [];
+    let cursor;
+    do {
+      const cuerpo = {
+        filter: { timestamp: 'created_time', created_time: { on_or_after: desde } },
+        ...(cursor ? { start_cursor: cursor } : {}),
+      };
+      const respuesta = await fetchNativo(`https://api.notion.com/v1/databases/${databaseId}/query`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Notion-Version': '2022-06-28',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(cuerpo),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!respuesta.ok) {
+        let codigo = '';
+        try {
+          const error = await respuesta.json();
+          if (typeof error?.code === 'string') codigo = ` ${error.code}`;
+        } catch { /* La respuesta de error puede no incluir JSON. */ }
+        throw new Error(`notion ${respuesta.status}${codigo}`);
+      }
+      const resultado = await respuesta.json();
+      filas.push(...(resultado.results ?? []).map(normalizarFila));
+      cursor = resultado.has_more ? resultado.next_cursor : null;
+    } while (cursor);
+    return filas;
+  };
+}
