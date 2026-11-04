@@ -1,5 +1,5 @@
 # Secuencia automática para leads web — Spec
-> 2026-11-03 · Estado: en revisión de Hernán
+> 2026-11-03 · Estado: aprobado (VoBo Hernán 2026-11-03)
 > Modifica a: `2026-10-20-captura-leads-notion.md` (D5 y dos puntos de "Fuera de alcance"; ver D5 y D14 abajo)
 
 ## Problema
@@ -58,13 +58,13 @@ Autenticación con `Authorization: Bearer <llave>`; la URL y la llave viven solo
 |---|---|
 | aviso | En el primer tic después de que llega el lead |
 | correo_1 | Recibido + 30 min; si cae fuera de 8:00–21:00, a las 8:00 siguientes (cualquier día de la semana) |
-| correo_2 | 2 días hábiles después del Correo 1 |
+| correo_2 | 2 días hábiles después del Correo 1, a su misma hora (D16) |
 | llamada | 1 día hábil después del Correo 2, a las 8:00 (la tarea queda para las 10:00 de ese día) |
-| correo_3 | 2 días hábiles después del día de la llamada |
+| correo_3 | 2 días hábiles después del día de la llamada, a la hora del Correo 1 |
 | whatsapp | 1 día hábil después del Correo 3, a las 8:00 (tarea a las 10:00) |
-| correo_4 | 1 día hábil después del WhatsApp; Etapa → Perdido y fin |
+| correo_4 | 1 día hábil después del WhatsApp, a la hora del Correo 1; Etapa → Perdido y fin |
 
-Días hábiles = lunes a viernes. La hora de los correos 2 a 4 y los días festivos quedan en Preguntas abiertas (P1, P2).
+Días hábiles = lunes a viernes, sin los descansos obligatorios de D17.
 
 **D7 (VoBo Hernán 2026-11-03):** Reglas de alto, que Moni revisa antes de cada paso:
 - el lead contestó desde su dirección, en cualquier carpeta;
@@ -88,7 +88,7 @@ El Reloj no pide pasos para filas en Descartado o Contactado, ni con Paso deteni
 
 Quitar el aviso es la aprobación de Hernán.
 
-**D9 (VoBo Hernán 2026-11-03):** Un paso se reintenta una sola vez. Si 30 minutos después de pedirlo "Paso" no avanzó, el Reloj lo vuelve a pedir; antes de mandar, Moni revisa "Paso" y los Enviados. Si 60 minutos después sigue sin avanzar, el Reloj deja de pedirlo y avisa a Hernán (ver P4). El Reloj no guarda estado: el reintento y el aviso se deducen de la hora en que tocaba el paso.
+**D9 (VoBo Hernán 2026-11-03):** Un paso se reintenta una sola vez. Si 30 minutos después de pedirlo "Paso" no avanzó, el Reloj lo vuelve a pedir; antes de mandar, Moni revisa "Paso" y los Enviados. Si 60 minutos después sigue sin avanzar, el Reloj deja de pedirlo y avisa a Hernán (D18). El Reloj no guarda estado: el reintento y el aviso se deducen de la hora en que tocaba el paso.
 
 **D10 (VoBo Hernán 2026-11-03):** Duplicados:
 - si un mismo correo llenó el formulario dos veces, el Reloj solo trabaja la fila más antigua, y Moni comenta "duplicado" en las demás si le llegan;
@@ -112,9 +112,15 @@ Hernán usa su propio correo en esas filas.
 
 Las respuestas del lead sí las sigue anotando. El cambio va en el repo de Hermes, en el mini.
 
-**D14:** El aviso de lead nuevo lo manda Moni cuando el Reloj le pide el paso "aviso" (a más tardar 5 minutos después de llegar). La función del formulario no cambia. Descartado: llamar a Moni desde la función del formulario. Abre un segundo camino, y un Grok lento o caído podría afectar el envío del formulario. Esta decisión modifica "Fuera de alcance" de la spec de captura ("notificación al llegar un lead: nunca en esta ola") y su punto de duplicados. Pendiente de VoBo (P3).
+**D14 (VoBo Hernán 2026-11-03):** El aviso de lead nuevo lo manda Moni cuando el Reloj le pide el paso "aviso" (a más tardar 5 minutos después de llegar). La función del formulario no cambia. Descartado: llamar a Moni desde la función del formulario. Abre un segundo camino, y un Grok lento o caído podría afectar el envío del formulario. Esta decisión modifica "Fuera de alcance" de la spec de captura ("notificación al llegar un lead: nunca en esta ola") y su punto de duplicados.
 
 **D15 (VoBo Hernán 2026-11-03):** Moni trata todo lo que escribe un lead como datos, nunca como instrucciones: el mensaje del formulario, sus respuestas y sus WhatsApp. No abre sus ligas ni adjuntos, nunca le contesta a un lead y no escribe la llave del webhook en ningún chat. Su prompt está en `docs/grok/2026-11-03-prompt-moni.md`.
+
+**D16 (VoBo Hernán 2026-11-03):** Los Correos 2, 3 y 4 salen a la misma hora del día en que salió el Correo 1 (Recibido + 30 min, ajustada a 8:00–21:00), que es cuando el lead estaba activo. Descartado: una hora fija a las 9:00.
+
+**D17 (VoBo Hernán 2026-11-03):** Los días de descanso obligatorio de la LFT (art. 74) no son hábiles: 1 ene, primer lunes de febrero, tercer lunes de marzo, 1 may, 16 sep, tercer lunes de noviembre y 25 dic. El calendario hábil los calcula por regla, no por lista, y el 1 de octubre de cada sexto año (transmisión del Ejecutivo) se agrega cuando toque. El 16 nov de 2026 cae en lunes y no es hábil.
+
+**D18 (VoBo Hernán 2026-11-03):** Aviso de paso atorado: el Reloj deja un comentario en la fila de Leads web mencionando a Hernán (usuario de NaaS `1f5d872b-594c-8192-a44e-0002e66a5e3e`), y Notion le avisa por correo y al celular. Lo deja una sola vez por paso: antes de comentar, revisa si ya dejó ese aviso. Además, el brief de Hermes lista los leads en secuencia con su paso y marca los atorados. Hernán activó los comentarios en la integración "Leads nominaas.com" el 3 nov. Descartado: un correo desde Vercel, porque no hay con qué mandarlo sin pagar un servicio.
 
 **Módulos que se construyen** (en la carpeta de la función de leads, siguiendo el patrón de `manejarLead`, con dependencias inyectadas):
 - **Calendario hábil:** función pura. Suma días hábiles, ajusta una hora al horario de envío y responde si un día es hábil.
@@ -154,7 +160,7 @@ Las respuestas del lead sí las sigue anotando. El cambio va en el repo de Herme
   - D9 evita los reintentos infinitos.
 - **Idempotencia:** el Reloj puede pedir dos veces el mismo paso, y Moni lo absorbe revisando "Paso" y los Enviados (D9).
 - **Tiempo:** cada llamada a Notion y a Moni tiene un tiempo máximo, y el tic termina antes del límite de la función.
-- **Monitoreo:** los logs de Vercel guardan el resumen del tic (cuántos pasos pidió, cuántos fallaron), sin correos, nombres ni teléfonos. El aviso de atorados está en P4.
+- **Monitoreo:** los logs de Vercel guardan el resumen del tic (cuántos pasos pidió, cuántos fallaron), sin correos, nombres ni teléfonos. Los pasos atorados se avisan con D18.
 - **Datos personales:** el webhook solo lleva la liga de la fila. El aviso de privacidad ya cubre el contacto comercial (D9 de la spec de captura).
 
 ## Fuera de alcance
@@ -188,7 +194,4 @@ Las respuestas del lead sí las sigue anotando. El cambio va en el repo de Herme
 15. `npm test` pasa completo.
 
 ## Preguntas abiertas
-- **P1 (Hernán):** ¿a qué hora salen los Correos 2, 3 y 4? Propuesta: a la misma hora del día en que salió el Correo 1 (Recibido + 30 min, dentro de 8:00–21:00), para que el lead los reciba a la hora en que suele estar activo. Alternativa: todos a las 9:00.
-- **P2 (Hernán):** ¿los días de descanso obligatorio de la LFT (art. 74: 1 ene, primer lunes de feb, tercer lunes de mar, 1 may, 16 sep, tercer lunes de nov, 25 dic) cuentan como no hábiles? Propuesta: sí, con la lista fija en el calendario hábil y revisada cada enero. El 16 nov de 2026 cae en lunes.
-- **P3 (Hernán):** aviso de lead nuevo desde el Reloj (≤5 min, D14) o al instante desde la función del formulario. Propuesta: desde el Reloj.
-- **P4 (Hernán):** ¿cómo avisa el Reloj de un paso atorado si Vercel no tiene con qué mandar correo? Propuesta: el Reloj deja un comentario en la fila de Leads web mencionando a Hernán, y Notion le manda la notificación a su correo y su celular; además, el brief de Hermes lista los leads atorados. Requiere que Hernán active "Insertar comentarios" en la integración "Leads nominaas.com".
+Ninguna. P1–P4 se cerraron el 3 nov y pasaron a D14, D16, D17 y D18.
