@@ -16,6 +16,35 @@ export function propiedadesNotion(lead) {
   };
 }
 
+export function crearLectorDeComentarios({ token, fetch: fetchNativo }) {
+  return async (pageId) => {
+    const comentarios = [];
+    let cursor;
+    do {
+      const url = new URL('https://api.notion.com/v1/comments');
+      url.searchParams.set('block_id', pageId);
+      if (cursor) url.searchParams.set('start_cursor', cursor);
+      const respuesta = await fetchNativo(url, { method: 'GET', headers: { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28' }, signal: AbortSignal.timeout(8000) });
+      if (!respuesta.ok) throw new Error(`notion ${respuesta.status}`);
+      const resultado = await respuesta.json();
+      comentarios.push(...(resultado.results ?? []));
+      cursor = resultado.has_more ? resultado.next_cursor : null;
+    } while (cursor);
+    return comentarios;
+  };
+}
+
+export function crearComentarista({ token, fetch: fetchNativo }) {
+  return async (pageId, contenido, userId) => {
+    const respuesta = await fetchNativo('https://api.notion.com/v1/comments', {
+      method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ parent: { page_id: pageId }, rich_text: [{ type: 'text', text: { content: contenido } }, { type: 'mention', mention: { user: { id: userId } } }] }),
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!respuesta.ok) throw new Error(`notion ${respuesta.status}`);
+  };
+}
+
 export function crearCreadorDeLeads({ token, databaseId, fetch: fetchNativo }) {
   return async (lead) => {
     const respuesta = await fetchNativo('https://api.notion.com/v1/pages', {
@@ -48,6 +77,7 @@ function extraerTexto(propiedad, tipo) {
 function normalizarFila(pagina) {
   const propiedades = pagina.properties ?? {};
   return {
+    id: pagina.id,
     url: pagina.url ?? '',
     empresa: extraerTexto(propiedades.Empresa, 'title'),
     correo: propiedades.Correo?.email ?? '',

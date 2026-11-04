@@ -1,7 +1,6 @@
-import { calcularCorreo1Sale, sumarHabiles } from './horario.js';
+import { calcularCorreo1Sale, sumarHabiles, fechaIsoCdmx, DESFASE_CDMX } from './horario.js';
 
 const SEIS_MINUTOS = 6 * 60 * 1000;
-const DESFASE_CDMX = 6 * 60 * 60 * 1000;
 const SIGUIENTES = {
   aviso: ['correo_1', 0, 'correo1'],
   correo_1: ['correo_2', 2, 'correo1'],
@@ -10,10 +9,6 @@ const SIGUIENTES = {
   correo_3: ['whatsapp', 1, '08:00'],
   whatsapp: ['correo_4', 1, 'correo1'],
 };
-
-function fechaIsoCdmx(instante) {
-  return `${new Date(instante - DESFASE_CDMX).toISOString().slice(0, 19)}-06:00`;
-}
 
 function conHora(fecha, hora) {
   const [anio, mes, dia] = fecha.split('-').map(Number);
@@ -29,8 +24,7 @@ function proximo(fila, paso, prueba) {
   const hecho = new Date(fila.pasoHechoEl);
   if (!Number.isFinite(hecho.getTime())) return NaN;
   if (prueba) return hecho.getTime() + 10 * 60_000;
-  const diaHecho = new Date(hecho.getTime() - DESFASE_CDMX);
-  const diaSiguiente = sumarHabiles(diaHecho, SIGUIENTES[fila.paso][1]);
+  const diaSiguiente = sumarHabiles(hecho, SIGUIENTES[fila.paso][1]);
   let hora;
   if (SIGUIENTES[fila.paso][2] === '08:00') hora = '08:00';
   else {
@@ -53,6 +47,12 @@ export function siguientePaso(fila, ahora) {
   else return null;
   if (fila.paso && !(fila.pasoHechoEl && Number.isFinite(new Date(fila.pasoHechoEl).getTime()))) return null;
   const instante = proximo(fila, fila.paso, prueba);
-  if (!Number.isFinite(instante) || actual < instante || actual >= instante + SEIS_MINUTOS) return null;
-  return { paso, tipo: paso === 'aviso' ? 'nuevo' : 'paso', cuando: fechaIsoCdmx(instante) };
+  if (!Number.isFinite(instante)) return null;
+  let intento = null;
+  for (const [minutos, nombre] of [[0,'primero'],[30,'reintento'],[60,'atorado']]) {
+    const inicio = instante + minutos * 60_000;
+    if (actual >= inicio && actual < inicio + SEIS_MINUTOS) { intento = nombre; break; }
+  }
+  if (!intento) return null;
+  return { paso, tipo: paso === 'aviso' ? 'nuevo' : 'paso', cuando: fechaIsoCdmx(instante), intento };
 }

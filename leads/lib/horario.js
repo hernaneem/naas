@@ -1,4 +1,4 @@
-const DESFASE_CDMX = 6 * 60 * 60 * 1000;
+export const DESFASE_CDMX = 6 * 60 * 60 * 1000;
 
 function fechaLocal(instante) {
   if (typeof instante === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(instante)) {
@@ -41,7 +41,7 @@ export function sumarHabiles(fecha, n) {
   return dia.toISOString().slice(0, 10);
 }
 
-function fechaIsoCdmx(instante) {
+export function fechaIsoCdmx(instante) {
   const partes = new Date(instante - DESFASE_CDMX).toISOString().slice(0, 19);
   return `${partes}-06:00`;
 }

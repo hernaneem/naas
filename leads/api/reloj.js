@@ -1,5 +1,5 @@
 import { manejarReloj } from '../lib/reloj.js';
-import { crearConsultorDeLeads } from '../lib/notion.js';
+import { crearConsultorDeLeads, crearLectorDeComentarios, crearComentarista } from '../lib/notion.js';
 import { crearClienteMoni } from '../lib/moni.js';
 
 export const maxDuration = 60;
@@ -26,6 +26,8 @@ export async function GET(request) {
       key: process.env.GROK_WEBHOOK_KEY,
       fetch,
     }),
+    leerComentarios: crearLectorDeComentarios({ token: process.env.NOTION_TOKEN, fetch }),
+    comentar: crearComentarista({ token: process.env.NOTION_TOKEN, fetch }),
   });
   return new Response(JSON.stringify(resultado.body), { status: resultado.status, headers: resultado.headers });
 }
