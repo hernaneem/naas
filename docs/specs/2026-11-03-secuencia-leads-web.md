@@ -88,7 +88,7 @@ El Reloj no pide pasos para filas en Descartado o Contactado, ni con Paso deteni
 
 Quitar el aviso es la aprobación de Hernán.
 
-**D9 (VoBo Hernán 2026-11-03):** Un paso se reintenta una sola vez. Si 30 minutos después de pedirlo "Paso" no avanzó, el Reloj lo vuelve a pedir; antes de mandar, Moni revisa "Paso" y los Enviados. Si 60 minutos después sigue sin avanzar, el Reloj deja de pedirlo y avisa a Hernán (D18). El Reloj no guarda estado: el reintento y el aviso se deducen de la hora en que tocaba el paso.
+**D9 (VoBo Hernán 2026-11-03):** Un paso se reintenta una sola vez. Si 30 minutos después de pedirlo "Paso" no avanzó, el Reloj lo vuelve a pedir; antes de mandar, Moni revisa "Paso" y los Enviados. Si 60 minutos después sigue sin avanzar, el Reloj deja de pedirlo y avisa a Hernán (D18). El Reloj no guarda estado: cada intento se pide en el primer tic de 5 minutos que empieza a su hora o después, así que se pide una sola vez. Ajuste de la revisión (2026-11-03): antes era una ventana de 6 minutos, y los pasos de las 8:00 se pedían dos veces.
 
 **D10 (VoBo Hernán 2026-11-03):** Duplicados:
 - si un mismo correo llenó el formulario dos veces, el Reloj solo trabaja la fila más antigua, y Moni comenta "duplicado" en las demás si le llegan;
@@ -96,12 +96,13 @@ Quitar el aviso es la aprobación de Hernán.
 
 **D11 (VoBo Hernán 2026-11-03):** Interruptores en Vercel:
 - `SECUENCIA_ACTIVA`: el Reloj no hace nada si no está en 1;
-- `SECUENCIA_DESDE`: solo entran los leads recibidos a partir de esa fecha y hora, así que Bausen y los anteriores quedan fuera.
+- `SECUENCIA_DESDE`: solo entran los leads recibidos a partir de esa fecha y hora, así que Bausen y los anteriores quedan fuera. Debe ser igual o posterior al momento de encender, para que no entren leads cuyos pasos ya vencieron.
+- `SECUENCIA_SOLO_PRUEBA`: si está en 1, el Reloj solo trabaja filas de prueba. Sirve para la prueba de punta a punta con la secuencia encendida sin que entren leads reales.
 
 Cambiarlos no requiere desplegar código.
 
-**D12 (VoBo Hernán 2026-11-03):** Modo prueba: las filas cuya Empresa empieza con "PRUEBA" corren la secuencia acelerada.
-- Cada plazo dura 10 minutos y el Correo 1 sale a los 2.
+**D12 (VoBo Hernán 2026-11-03):** Modo prueba: corren la secuencia acelerada las filas cuya Empresa empieza con la palabra "PRUEBA" en mayúsculas, seguida de un espacio, un signo o nada ("PRUEBA 1 Acme"). "Pruebas Industriales" no es una fila de prueba (ajuste de la revisión, 2026-11-03).
+- El Correo 1 sale 2 minutos después del aviso y cada plazo siguiente dura 10 minutos.
 - No se respetan horario ni días hábiles.
 
 Hernán usa su propio correo en esas filas.
@@ -120,7 +121,7 @@ Las respuestas del lead sí las sigue anotando. El cambio va en el repo de Herme
 
 **D17 (VoBo Hernán 2026-11-03):** Los días de descanso obligatorio de la LFT (art. 74) no son hábiles: 1 ene, primer lunes de febrero, tercer lunes de marzo, 1 may, 16 sep, tercer lunes de noviembre y 25 dic. El calendario hábil los calcula por regla, no por lista, y el 1 de octubre de cada sexto año (transmisión del Ejecutivo) se agrega cuando toque. El 16 nov de 2026 cae en lunes y no es hábil.
 
-**D18 (VoBo Hernán 2026-11-03):** Aviso de paso atorado: el Reloj deja un comentario en la fila de Leads web mencionando a Hernán (usuario de NaaS `1f5d872b-594c-8192-a44e-0002e66a5e3e`), y Notion le avisa por correo y al celular. Lo deja una sola vez por paso: antes de comentar, revisa si ya dejó ese aviso. Además, el brief de Hermes lista los leads en secuencia con su paso y marca los atorados. Hernán activó los comentarios en la integración "Leads nominaas.com" el 3 nov. Descartado: un correo desde Vercel, porque no hay con qué mandarlo sin pagar un servicio.
+**D18 (VoBo Hernán 2026-11-03):** Aviso de paso atorado: el Reloj deja un comentario en la fila de Leads web mencionando a Hernán (usuario de NaaS `1f5d872b-594c-8192-a44e-0002e66a5e3e`), y Notion le avisa por correo y al celular. El comentario empieza con "⏰ Paso atorado: <paso>.". Lo deja una sola vez por paso: antes de comentar, revisa si ya dejó ese aviso. Si un tic falla, el aviso se pone al día en los siguientes, y también avisa si un paso quedó sin "Paso hecho el". Además, el brief de Hermes lista los leads en secuencia con su paso y marca los atorados. Hernán activó los comentarios en la integración "Leads nominaas.com" el 3 nov. Descartado: un correo desde Vercel, porque no hay con qué mandarlo sin pagar un servicio.
 
 **Módulos que se construyen** (en la carpeta de la función de leads, siguiendo el patrón de `manejarLead`, con dependencias inyectadas):
 - **Calendario hábil:** función pura. Suma días hábiles, ajusta una hora al horario de envío y responde si un día es hábil.
@@ -159,7 +160,7 @@ Las respuestas del lead sí las sigue anotando. El cambio va en el repo de Herme
   - tope de llamadas a Moni por tic (propuesta: 10), por debajo del límite de Grok de 200 corridas por hora por rutina;
   - D9 evita los reintentos infinitos.
 - **Idempotencia:** el Reloj puede pedir dos veces el mismo paso, y Moni lo absorbe revisando "Paso" y los Enviados (D9).
-- **Tiempo:** cada llamada a Notion y a Moni tiene un tiempo máximo, y el tic termina antes del límite de la función.
+- **Tiempo:** cada llamada a Notion y a Moni tiene un tiempo máximo, y la función tiene un límite de 60 s configurado en el `vercel.json` del proyecto.
 - **Monitoreo:** los logs de Vercel guardan el resumen del tic (cuántos pasos pidió, cuántos fallaron), sin correos, nombres ni teléfonos. Los pasos atorados se avisan con D18.
 - **Datos personales:** el webhook solo lleva la liga de la fila. El aviso de privacidad ya cubre el contacto comercial (D9 de la spec de captura).
 
@@ -173,8 +174,8 @@ Las respuestas del lead sí las sigue anotando. El cambio va en el repo de Herme
 ## Plan de olas
 | Ola | Contenido | Deploy |
 |---|---|---|
-| 1 | Reloj en Vercel apagado (`SECUENCIA_ACTIVA` = 0), rutina final de Moni, cambio de Hermes (D13), prueba de punta a punta con filas PRUEBA | Merge a `main` (Hernán) + despliegue de Hermes |
-| 2 | Hernán aprueba los textos (quita el aviso), pone `SECUENCIA_DESDE` y enciende `SECUENCIA_ACTIVA` | Solo variables en Vercel |
+| 1 | Reloj en Vercel, rutina final de Moni y cambio de Hermes (D13). Prueba de punta a punta con `SECUENCIA_ACTIVA` = 1 y `SECUENCIA_SOLO_PRUEBA` = 1; al terminar, `SECUENCIA_ACTIVA` = 0 | Merge a `main` y despliegue en Vercel (Hernán) + despliegue de Hermes |
+| 2 | Hernán aprueba los textos (quita el aviso), pone `SECUENCIA_DESDE` = el momento de encender, `SECUENCIA_SOLO_PRUEBA` = 0 y `SECUENCIA_ACTIVA` = 1 | Solo variables en Vercel |
 
 ## Criterios de aceptación
 1. Un lead nuevo genera, a más tardar 5 minutos después, un correo a Hernán "Lead nuevo: <Empresa> (<Nombre>)" con sus datos, la liga y la hora del Correo 1; Paso queda en aviso.
