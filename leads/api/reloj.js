@@ -2,6 +2,8 @@ import { manejarReloj } from '../lib/reloj.js';
 import { crearConsultorDeLeads } from '../lib/notion.js';
 import { crearClienteMoni } from '../lib/moni.js';
 
+export const maxDuration = 60;
+
 export async function GET(request) {
   const config = {
     CRON_SECRET: process.env.CRON_SECRET,

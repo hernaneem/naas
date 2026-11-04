@@ -1,3 +1,5 @@
+import { resumirErrorNotion } from './resumen-error.js';
+
 export const RANGOS_COLABORADORES = Object.freeze(['1–50', '51–200', '201–1000', 'Más de 1000']);
 
 const ORIGENES_PERMITIDOS = new Set([
@@ -64,10 +66,7 @@ export async function manejarLead({ metodo, origen, cuerpo }, { crearLead }) {
     await crearLead(lead);
     return respuesta(201, headers, { ok: true });
   } catch (error) {
-    const mensaje = error instanceof Error ? error.message : String(error);
-    const resumen = mensaje.match(/notion\s+(\d{3})(?:\s+([a-z_]+))?/i);
-    const nombreError = error instanceof Error && /^[A-Za-z][A-Za-z0-9]*$/.test(error.name) ? error.name : 'Error';
-    console.error(resumen ? `notion ${resumen[1]}${resumen[2] ? ` ${resumen[2]}` : ''}` : nombreError);
+    console.error(resumirErrorNotion(error));
     return respuesta(502, headers, { ok: false, error: 'notion' });
   }
 }

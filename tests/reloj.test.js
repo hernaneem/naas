@@ -5,12 +5,50 @@ import { calcularCorreo1Sale } from '../leads/lib/horario.js';
 import { manejarReloj } from '../leads/lib/reloj.js';
 import { crearConsultorDeLeads } from '../leads/lib/notion.js';
 import { crearClienteMoni } from '../leads/lib/moni.js';
+import { esHabil, sumarHabiles } from '../leads/lib/horario.js';
 
 const ahora = new Date('2026-11-03T16:05:00-06:00');
 const fila = (cambios = {}) => ({ url: 'https://notion.test/row-secret', empresa: 'Acme', correo: 'persona@example.com', estado: 'Nuevo', paso: '', pasoHechoEl: null, recibido: '2026-11-03T16:03:00-06:00', ...cambios });
 const config = { CRON_SECRET: 'cron-secret', SECUENCIA_ACTIVA: '1', SECUENCIA_DESDE: '2026-11-03T00:00:00-06:00' };
 
 describe('siguientePaso y horario', () => {
+  test('calendario hábil excluye descansos obligatorios y suma días hábiles', () => {
+    for (const fecha of ['2027-01-01','2027-02-01','2027-03-15','2027-05-01','2026-09-16','2026-11-16','2026-12-25']) assert.equal(esHabil(new Date(`${fecha}T12:00:00-06:00`)), false, fecha);
+    assert.equal(esHabil(new Date('2030-10-01T12:00:00-06:00')), false);
+    assert.equal(esHabil(new Date('2026-10-01T12:00:00-06:00')), true);
+    assert.equal(sumarHabiles(new Date('2026-11-06T12:00:00-06:00'), 2), '2026-11-10');
+    assert.equal(sumarHabiles(new Date('2026-11-13T12:00:00-06:00'), 1), '2026-11-17');
+  });
+  test('secuencia calcula correo_1 y plazos en días hábiles', () => {
+    const previo = (paso, hecho, recibido, ahora) => siguientePaso(fila({ paso, pasoHechoEl: hecho, ...(recibido ? { recibido } : {}) }), new Date(ahora));
+    const casos=[
+      ['aviso','2026-11-03T16:03:00-06:00','2026-11-03T16:03:00-06:00','2026-11-03T16:33:00-06:00','correo_1','2026-11-03T16:33:00-06:00'],
+      ['correo_1','2026-11-06T08:00:00-06:00',null,'2026-11-10T16:33:00-06:00','correo_2','2026-11-10T16:33:00-06:00'],
+      ['correo_2','2026-11-13T10:00:00-06:00',null,'2026-11-17T08:00:00-06:00','llamada','2026-11-17T08:00:00-06:00'],
+      ['llamada','2026-11-17T10:00:00-06:00',null,'2026-11-19T16:33:00-06:00','correo_3','2026-11-19T16:33:00-06:00'],
+      ['correo_3','2026-11-19T08:00:00-06:00',null,'2026-11-20T08:00:00-06:00','whatsapp','2026-11-20T08:00:00-06:00'],
+      ['whatsapp','2026-11-20T08:00:00-06:00',null,'2026-11-23T16:33:00-06:00','correo_4','2026-11-23T16:33:00-06:00'],
+    ];
+    for (const [paso,hecho,recibido,cuando,siguiente] of casos) {
+      assert.deepEqual(previo(paso,hecho,recibido,cuando), { paso:siguiente,tipo:'paso',cuando });
+      assert.equal(previo(paso,hecho,recibido,new Date(new Date(cuando).getTime()-1).toISOString()),null);
+      assert.equal(previo(paso,hecho,recibido,new Date(new Date(cuando).getTime()+6*60*1000).toISOString()),null);
+    }
+    for (const paso of ['correo_4','detenida']) assert.equal(previo(paso,'2026-11-20T08:00:00-06:00',null,'2026-11-23T08:00:00-06:00'), null);
+    assert.equal(previo('correo_1', null, null, ahora), null);
+  });
+  test('modo PRUEBA acelera plazos sin calendario y respeta ventanas de seis minutos', () => {
+    assert.deepEqual(siguientePaso(fila({ empresa:'PRUEBA demo', recibido:'2026-11-07T23:00:00-06:00' }), new Date('2026-11-07T23:00:00-06:00')), { paso:'aviso', tipo:'nuevo', cuando:'2026-11-07T23:00:00-06:00' });
+    assert.deepEqual(siguientePaso(fila({ empresa:'PRUEBA demo', recibido:'2026-11-07T23:00:00-06:00', paso:'aviso', pasoHechoEl:'2026-11-07T23:00:00-06:00' }), new Date('2026-11-07T23:02:00-06:00')), { paso:'correo_1', tipo:'paso', cuando:'2026-11-07T23:02:00-06:00' });
+    assert.deepEqual(siguientePaso(fila({ empresa:' prueba demo', recibido:'2026-11-07T23:00:00-06:00', paso:'correo_1', pasoHechoEl:'2026-11-07T23:03:00-06:00' }), new Date('2026-11-07T23:13:00-06:00')), { paso:'correo_2', tipo:'paso', cuando:'2026-11-07T23:13:00-06:00' });
+    assert.equal(siguientePaso(fila({ empresa:'PRUEBA demo', paso:'correo_1', pasoHechoEl:null }), ahora), null);
+  });
+  test('Corresponde la hora del Correo 1 aunque haya pasado a las 8:00 por la noche', () => {
+    const recibida='2026-11-03T20:50:00-06:00';
+    const correo1='2026-11-04T08:00:00-06:00';
+    assert.deepEqual(siguientePaso(fila({recibido:recibida,paso:'aviso',pasoHechoEl:recibida}), new Date(correo1)), {paso:'correo_1',tipo:'paso',cuando:correo1});
+    assert.deepEqual(siguientePaso(fila({recibido:recibida,paso:'correo_1',pasoHechoEl:'2026-11-04T08:00:00-06:00'}), new Date('2026-11-06T08:00:00-06:00')), {paso:'correo_2',tipo:'paso',cuando:'2026-11-06T08:00:00-06:00'});
+  });
   test('fila nueva dentro de la ventana pide aviso y conserva recibido como cuando', () => {
     assert.deepEqual(siguientePaso(fila(), ahora), { paso: 'aviso', tipo: 'nuevo', cuando: '2026-11-03T16:03:00-06:00' });
   });
@@ -19,7 +57,7 @@ describe('siguientePaso y horario', () => {
   test('Descartado y Contactado no piden pasos', () => {
     for (const estado of ['Descartado', 'Contactado']) assert.equal(siguientePaso(fila({ estado }), ahora), null);
   });
-  test('Paso lleno no pide otro paso en este ticket', () => assert.equal(siguientePaso(fila({ paso: 'aviso' }), ahora), null));
+  test('fila con estado detenido y sin fecha de paso no continúa', () => assert.equal(siguientePaso(fila({ paso: 'correo_1', pasoHechoEl: null }), ahora), null));
   test('correo_1_sale a las 10:00 queda a las 10:30', () => assert.equal(calcularCorreo1Sale(new Date('2026-11-03T10:00:00-06:00')), '2026-11-03T10:30:00-06:00'));
   test('correo_1_sale a las 7:10 se ajusta a las 8:00 del mismo día', () => assert.equal(calcularCorreo1Sale(new Date('2026-11-03T07:10:00-06:00')), '2026-11-03T08:00:00-06:00'));
   test('correo_1_sale a las 20:50 se ajusta a las 8:00 del día siguiente', () => assert.equal(calcularCorreo1Sale(new Date('2026-11-03T20:50:00-06:00')), '2026-11-04T08:00:00-06:00'));
@@ -52,7 +90,7 @@ describe('manejarReloj', () => {
     assert.deepEqual(r.body, { ok: true, activa: true, pedidos: 1, fallidos: 0, omitidos: 0 });
   });
   test('el tope pide diez de doce filas vencidas y procesa primero las más atrasadas', async () => {
-    const filas = Array.from({ length: 12 }, (_, i) => fila({ url: `https://notion.test/${i}`, recibido: new Date(ahora.getTime() - (i + 1) * 25_000).toISOString() }));
+    const filas = Array.from({ length: 12 }, (_, i) => fila({ url: `https://notion.test/${i}`, correo:`persona${i}@example.com`, recibido: new Date(ahora.getTime() - (i + 1) * 25_000).toISOString() }));
     const urls = [];
     const r = await manejarReloj({ autorizacion: 'Bearer cron-secret', ahora, config }, { consultarLeads: async () => filas, pedirPaso: async ({ url }) => urls.push(url) });
     assert.equal(r.body.pedidos, 10);
@@ -60,7 +98,7 @@ describe('manejarReloj', () => {
     assert.equal(urls[0], 'https://notion.test/11');
   });
   test('fallo de un paso se cuenta y no frena las filas restantes', async () => {
-    const filas = [fila(), fila({ url: 'https://notion.test/second', recibido: '2026-11-03T16:04:00-06:00' })];
+    const filas = [fila({correo:'uno@example.com'}), fila({ url: 'https://notion.test/second', correo:'dos@example.com', recibido: '2026-11-03T16:04:00-06:00' })];
     let intentos = 0;
     const r = await manejarReloj({ autorizacion: 'Bearer cron-secret', ahora, config }, { consultarLeads: async () => filas, pedirPaso: async () => { intentos++; if (intentos === 1) throw new Error('secret persona@example.com'); } });
     assert.deepEqual([r.body.pedidos, r.body.fallidos], [1, 1]);
@@ -82,6 +120,28 @@ describe('manejarReloj', () => {
     assert.equal(r.status, 502);
     assert.deepEqual(r.body, { ok: false, error: 'notion' });
     assert.ok(!JSON.stringify(r.body).includes('persona@example.com'));
+  });
+  test('deduplica correo sin distinguir mayúsculas ni espacios y envía cuerpo de paso exacto', async () => {
+    const pedidos=[];
+    const r=await manejarReloj({ autorizacion:'Bearer cron-secret', ahora:new Date('2026-11-03T16:34:00-06:00'), config }, { consultarLeads:async()=>[fila({correo:'Ana@Example.com ', recibido:'2026-11-03T16:02:00-06:00',paso:'aviso',pasoHechoEl:'2026-11-03T16:02:00-06:00'}),fila({url:'https://notion.test/second',correo:'ana@example.com',recibido:'2026-11-03T16:03:00-06:00',paso:'aviso'})], pedirPaso:async p=>pedidos.push(p) });
+    assert.deepEqual(pedidos,[{tipo:'paso',paso:'correo_1',url:'https://notion.test/row-secret'}]);
+    assert.equal(r.body.pedidos,1);
+  });
+  test('filas sin correo no se agrupan', async () => {
+    const pedidos=[];
+    await manejarReloj({ autorizacion:'Bearer cron-secret', ahora, config }, { consultarLeads:async()=>[fila({correo:'',url:'https://notion.test/one'}),fila({correo:'',url:'https://notion.test/two',recibido:'2026-11-03T16:04:00-06:00'})], pedirPaso:async p=>pedidos.push(p) });
+    assert.equal(pedidos.length,2);
+  });
+  test('pasos disponibles en el mismo tic se inician en paralelo', async () => {
+    const empieza=[];
+    let resolver;
+    const primero=new Promise(resolve=>{resolver=resolve;});
+    const filas=Array.from({length:10},(_,i)=>fila({url:`https://notion.test/${i}`,correo:`persona${i}@example.com`,recibido:new Date(ahora.getTime()-i*1000).toISOString()}));
+    const tarea=manejarReloj({autorizacion:'Bearer cron-secret',ahora,config},{consultarLeads:async()=>filas,pedirPaso:async()=>{empieza.push(true); if(empieza.length===1) await primero;}});
+    await new Promise(resolve=>setImmediate(resolve));
+    assert.equal(empieza.length,10);
+    resolver();
+    await tarea;
   });
 });
 
