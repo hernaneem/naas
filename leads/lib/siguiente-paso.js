@@ -1,33 +1,41 @@
 import { calcularCorreo1Sale, sumarHabiles, fechaIsoCdmx, DESFASE_CDMX } from './horario.js';
+import { esPrueba } from './prueba.js';
 
-const SEIS_MINUTOS = 6 * 60 * 1000;
+const CINCO_MINUTOS = 5 * 60_000;
 const SIGUIENTES = {
-  aviso: ['correo_1', 0, 'correo1'],
-  correo_1: ['correo_2', 2, 'correo1'],
-  correo_2: ['llamada', 1, '08:00'],
-  llamada: ['correo_3', 2, 'correo1'],
-  correo_3: ['whatsapp', 1, '08:00'],
-  whatsapp: ['correo_4', 1, 'correo1'],
+  aviso: { siguiente: 'correo_1', diasHabiles: 0, hora: 'correo1' },
+  correo_1: { siguiente: 'correo_2', diasHabiles: 2, hora: 'correo1' },
+  correo_2: { siguiente: 'llamada', diasHabiles: 1, hora: '08:00' },
+  llamada: { siguiente: 'correo_3', diasHabiles: 2, hora: 'correo1' },
+  correo_3: { siguiente: 'whatsapp', diasHabiles: 1, hora: '08:00' },
+  whatsapp: { siguiente: 'correo_4', diasHabiles: 1, hora: 'correo1' },
 };
+
+function instanteDeFecha(valor) {
+  if (valor == null || valor === '') return NaN;
+  if (typeof valor === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(valor)) return new Date(`${valor}T00:00:00-06:00`).getTime();
+  return new Date(valor).getTime();
+}
 
 function conHora(fecha, hora) {
   const [anio, mes, dia] = fecha.split('-').map(Number);
   const [horas, minutos] = hora.split(':').map(Number);
-  return Date.UTC(anio, mes - 1, dia, horas + 6, minutos);
+  return Date.UTC(anio, mes - 1, dia, horas, minutos) + DESFASE_CDMX;
 }
 
-function proximo(fila, paso, prueba) {
-  if (!paso) return new Date(fila.recibido).getTime();
-  if (paso === 'aviso') {
-    return prueba ? new Date(fila.recibido).getTime() + 2 * 60_000 : new Date(calcularCorreo1Sale(fila.recibido)).getTime();
+function proximo(fila, prueba) {
+  if (!fila.paso) return instanteDeFecha(fila.recibido);
+  if (fila.paso === 'aviso') {
+    const hecho = instanteDeFecha(fila.pasoHechoEl);
+    return prueba ? (Number.isFinite(hecho) ? hecho : instanteDeFecha(fila.recibido)) + 2 * 60_000 : new Date(calcularCorreo1Sale(fila.recibido)).getTime();
   }
-  const hecho = new Date(fila.pasoHechoEl);
-  if (!Number.isFinite(hecho.getTime())) return NaN;
-  if (prueba) return hecho.getTime() + 10 * 60_000;
-  const diaSiguiente = sumarHabiles(hecho, SIGUIENTES[fila.paso][1]);
-  let hora;
-  if (SIGUIENTES[fila.paso][2] === '08:00') hora = '08:00';
-  else {
+  const hecho = instanteDeFecha(fila.pasoHechoEl);
+  if (!Number.isFinite(hecho)) return NaN;
+  if (prueba) return hecho + 10 * 60_000;
+  const regla = SIGUIENTES[fila.paso];
+  const diaSiguiente = sumarHabiles(hecho, regla.diasHabiles);
+  let hora = regla.hora;
+  if (hora === 'correo1') {
     const correo1 = new Date(calcularCorreo1Sale(fila.recibido));
     const local = new Date(correo1.getTime() - DESFASE_CDMX);
     hora = `${String(local.getUTCHours()).padStart(2, '0')}:${String(local.getUTCMinutes()).padStart(2, '0')}`;
@@ -35,24 +43,31 @@ function proximo(fila, paso, prueba) {
   return conHora(diaSiguiente, hora);
 }
 
+export { esPrueba };
+
 export function siguientePaso(fila, ahora) {
   if (fila.estado === 'Descartado' || fila.estado === 'Contactado' || !fila.recibido) return null;
   if (!Number.isFinite(new Date(fila.recibido).getTime())) return null;
   const actual = ahora instanceof Date ? ahora.getTime() : new Date(ahora).getTime();
   if (!Number.isFinite(actual)) return null;
-  const prueba = typeof fila.empresa === 'string' && fila.empresa.trimStart().toUpperCase().startsWith('PRUEBA');
+  const prueba = esPrueba(fila.empresa);
   let paso;
   if (!fila.paso) paso = 'aviso';
-  else if (Object.hasOwn(SIGUIENTES, fila.paso)) paso = SIGUIENTES[fila.paso][0];
+  else if (Object.hasOwn(SIGUIENTES, fila.paso)) paso = SIGUIENTES[fila.paso].siguiente;
   else return null;
-  if (fila.paso && !(fila.pasoHechoEl && Number.isFinite(new Date(fila.pasoHechoEl).getTime()))) return null;
-  const instante = proximo(fila, fila.paso, prueba);
-  if (!Number.isFinite(instante)) return null;
-  let intento = null;
-  for (const [minutos, nombre] of [[0,'primero'],[30,'reintento'],[60,'atorado']]) {
-    const inicio = instante + minutos * 60_000;
-    if (actual >= inicio && actual < inicio + SEIS_MINUTOS) { intento = nombre; break; }
+  const base = { paso, tipo: paso === 'aviso' ? 'nuevo' : 'paso' };
+  if (fila.paso && fila.paso !== 'aviso' && !Number.isFinite(instanteDeFecha(fila.pasoHechoEl))) {
+    return { ...base, cuando: fechaIsoCdmx(actual), intento: 'atorado', sinFecha: true };
   }
-  if (!intento) return null;
-  return { paso, tipo: paso === 'aviso' ? 'nuevo' : 'paso', cuando: fechaIsoCdmx(instante), intento };
+  const instante = proximo(fila, prueba);
+  if (!Number.isFinite(instante)) return null;
+  const ranuraActual = Math.floor(actual / CINCO_MINUTOS);
+  for (const [desfase, intento] of [[0, 'primero'], [30 * 60_000, 'reintento']]) {
+    const solicitado = instante + desfase;
+    if (ranuraActual === Math.ceil(solicitado / CINCO_MINUTOS)) {
+      return { ...base, cuando: fechaIsoCdmx(instante), intento };
+    }
+  }
+  if (actual >= instante + 60 * 60_000) return { ...base, cuando: fechaIsoCdmx(instante), intento: 'atorado' };
+  return null;
 }

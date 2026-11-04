@@ -1,1 +1,1 @@
-{"crons":[{"path":"/api/reloj","schedule":"*/5 * * * *"}]}
+{"crons":[{"path":"/api/reloj","schedule":"*/5 * * * *"}],"functions":{"api/reloj.js":{"maxDuration":60}}}
