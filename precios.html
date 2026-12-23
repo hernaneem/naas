@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NaaS - Precios</title>
-    <meta name="description" content="Conoce los precios de NaaS, la plataforma de nomina en Mexico. Precio simple y transparente, sin costos ocultos ni contratos de largo plazo.">
+    <title>Precios de NaaS: RH y nómina por colaborador</title>
+    <meta name="description" content="Precios de NaaS por colaborador al mes: Plataforma de RH, Nómina, Asistencia y Talento. Calcula tu mensualidad con descuento por volumen.">
     <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/precios.css">
     <link rel="stylesheet" href="/leads.css?v=20261025">
 </head>
 <body>
@@ -36,500 +37,289 @@
 
 
     <main id="contenido" tabindex="-1">
-        <!-- Page Hero -->
-        <section class="page-hero">
+        <!-- Portada -->
+        <section class="page-hero page-hero-start">
             <div class="container">
-                <h1>Precio simple y <span>transparente</span></h1>
-                <p>Sin costos ocultos. Sin contratos de largo plazo. Paga sólo por lo que usas.</p>
+                <p class="eyebrow">Precios de NaaS</p>
+                <h1>Paga solo los módulos que usas</h1>
+                <p>Una plataforma de RH como base y los módulos que tu operación necesite. El precio por colaborador baja conforme creces, y lo calculas aquí mismo.</p>
             </div>
         </section>
 
-        <!-- Pricing -->
-        <section id="pricing" class="section">
+        <!-- Planes armados: atajos que prenden módulos en el cotizador -->
+        <section class="section" id="planes" aria-labelledby="planes-titulo">
             <div class="container">
-                <div class="pricing-builder">
-                    <!-- Steps -->
-                    <div class="pb-steps">
-                        <!-- Step 1: Base -->
-                        <div class="pb-step">
-                            <div class="pb-step-head">
-                                <span class="pb-step-num">1</span>
-                                <div class="pb-step-copy">
-                                    <h2>Tu base</h2>
-                                    <p>La nómina es el corazón del sistema. Siempre va incluida.</p>
-                                </div>
+                <div class="section-header section-header-start">
+                    <h2 id="planes-titulo">Empieza con un plan armado</h2>
+                    <p class="lead">Todos incluyen la Plataforma de RH. Elige uno y ajústalo en el cotizador.</p>
+                </div>
+                <noscript><p class="note">Los cuatro planes, con lo que incluye cada uno, están en la tabla «Compara los planes» más abajo.</p></noscript>
+                <div class="planes-rejilla" data-requiere-js hidden>
+                    <button type="button" class="card plan-card" data-plan="asistencia" aria-pressed="false">
+                        <span class="plan-elegido" aria-hidden="true">Elegido</span>
+                        <span class="plan-etiqueta">Para registrar la jornada</span>
+                        <span class="plan-nombre">Asistencia</span>
+                        <span class="plan-desc">Plataforma de RH y Asistencia. Cumple con el registro electrónico de jornada.</span>
+                        <span class="plan-precio"><span class="plan-monto num">$55</span><span class="plan-unidad">por colaborador al mes, más IVA</span></span>
+                    </button>
+                    <button type="button" class="card plan-card" data-plan="nomina" aria-pressed="false">
+                        <span class="plan-elegido" aria-hidden="true">Elegido</span>
+                        <span class="plan-etiqueta">Para pagar bien</span>
+                        <span class="plan-nombre">Nómina</span>
+                        <span class="plan-desc">Plataforma de RH y Nómina. Calcula, timbra y dispersa sin hojas de cálculo.</span>
+                        <span class="plan-precio"><span class="plan-monto num">$60</span><span class="plan-unidad">por colaborador al mes, más IVA</span></span>
+                    </button>
+                    <button type="button" class="card plan-card" data-plan="operacion" aria-pressed="true">
+                        <span class="plan-elegido" aria-hidden="true">Elegido</span>
+                        <span class="plan-etiqueta plan-etiqueta-destacada">Recomendado</span>
+                        <span class="plan-nombre">Operación</span>
+                        <span class="plan-desc">Plataforma, Nómina y Asistencia. Las horas trabajadas llegan solas a la nómina.</span>
+                        <span class="plan-precio"><span class="plan-monto num">$90</span><span class="plan-unidad">por colaborador al mes, más IVA</span></span>
+                    </button>
+                    <button type="button" class="card plan-card" data-plan="suite" aria-pressed="false">
+                        <span class="plan-elegido" aria-hidden="true">Elegido</span>
+                        <span class="plan-etiqueta">Todo, con IA</span>
+                        <span class="plan-nombre">Suite</span>
+                        <span class="plan-desc">Los cuatro módulos y créditos de IA para reclutar. Un solo proveedor.</span>
+                        <span class="plan-precio"><span class="plan-monto num">$115</span><span class="plan-unidad">por colaborador al mes, más IVA</span></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cotizador -->
+        <section class="section section-alt" id="cotizador" aria-labelledby="cot-titulo">
+            <div class="container">
+                <div class="section-header section-header-start">
+                    <h2 id="cot-titulo">Calcula tu mensualidad</h2>
+                    <p class="lead">Mueve el número de colaboradores, prende los módulos que necesitas y mira el desglose al instante. Todos los importes son más IVA.</p>
+                </div>
+                <noscript><p class="note">El cotizador necesita JavaScript. Sin él, consulta los precios de lista en «Cómo baja el precio conforme creces» y en «Compara los planes».</p></noscript>
+                <div class="cot-layout" id="cot-app" hidden>
+                    <div class="cot-controles">
+                        <div class="card cot-bloque">
+                            <div class="field cot-campo">
+                                <label for="cot-colaboradores">Colaboradores activos</label>
+                                <input class="input num" id="cot-colaboradores" type="number" inputmode="numeric" min="1" max="20000" step="1" value="200" aria-describedby="cot-ayuda cot-aviso">
                             </div>
-                            <article class="pb-module pb-module-base is-active">
-                                <div class="pb-module-head">
-                                    <div class="pb-module-id">
-                                        <span class="pb-module-icon"><i class='bx bxs-calculator'></i></span>
-                                        <div>
-                                            <h3>Nómina</h3>
-                                            <p>Cálculo, timbrado y cumplimiento de punta a punta.</p>
-                                        </div>
-                                    </div>
-                                    <div class="pb-module-aside">
-                                        <div class="pb-module-price">
-                                            <span class="pb-price-num">$45</span>
-                                            <span class="pb-price-unit">por colaborador / mes</span>
-                                        </div>
-                                        <span class="pb-badge-included"><i class='bx bx-check'></i> Siempre incluida</span>
-                                    </div>
-                                </div>
-                                <ul class="pb-features">
-                                    <li><i class='bx bxs-check-circle'></i> Cálculos de nómina y timbrado</li>
-                                    <li><i class='bx bxs-check-circle'></i> Conexión IDSE</li>
-                                    <li><i class='bx bxs-check-circle'></i> Confrontas IMSS y SAT</li>
-                                    <li><i class='bx bxs-check-circle'></i> SUA</li>
-                                    <li><i class='bx bxs-check-circle'></i> Layouts de pago</li>
-                                    <li><i class='bx bxs-check-circle'></i> Directorio de empleados</li>
-                                    <li><i class='bx bxs-check-circle'></i> Expediente digital (documentos)</li>
-                                    <li><i class='bx bxs-check-circle'></i> Organigrama</li>
-                                    <li><i class='bx bxs-check-circle'></i> Gestión de vacaciones y permisos</li>
-                                    <li><i class='bx bxs-check-circle'></i> Solicitudes e incidencias</li>
-                                    <li><i class='bx bxs-check-circle'></i> Reportes de nómina y especiales</li>
-                                    <li><i class='bx bxs-check-circle'></i> Módulo de comunicados</li>
-                                    <li><i class='bx bxs-check-circle'></i> Portal del colaborador</li>
-                                </ul>
-                            </article>
+                            <div class="cot-deslizador-caja">
+                                <input class="cot-deslizador" id="cot-deslizador" type="range" min="10" max="2000" step="10" value="200" aria-label="Colaboradores activos, deslizador de 10 a 2,000">
+                                <div class="cot-escala" aria-hidden="true"><span>10</span><span>2,000</span></div>
+                            </div>
+                            <p class="field-hint" id="cot-ayuda">Con más de 2,000 colaboradores armamos una propuesta a tu medida.</p>
+                            <p class="cot-aviso" id="cot-aviso" aria-live="polite"></p>
+                            <p class="note" id="cot-nota-minimo" hidden>La mensualidad mínima equivale a 50 colaboradores.</p>
                         </div>
 
-                        <!-- Step 2: Add-ons -->
-                        <div class="pb-step">
-                            <div class="pb-step-head">
-                                <span class="pb-step-num">2</span>
-                                <div class="pb-step-copy">
-                                    <h2>Agrega lo que necesites</h2>
-                                    <p>Enciende sólo los módulos que tu operación use. Puedes sumarlos después.</p>
-                                </div>
+                        <div class="card cot-bloque" role="group" aria-labelledby="cot-modulos-titulo">
+                            <h3 id="cot-modulos-titulo">Módulos</h3>
+                            <div class="cot-modulo cot-modulo-fijo" data-fijo="plataforma">
+                                <span class="cot-modulo-cab"><span class="cot-modulo-nombre">Plataforma de RH</span><span class="cot-modulo-precio num">$25 · siempre incluida</span></span>
+                                <span class="cot-modulo-desc">Expediente, organigrama, vacaciones, permisos, comunicados, herramientas, canal de denuncias y portal del colaborador.</span>
                             </div>
-
-                            <article class="pb-module" data-module="asistencias">
-                                <div class="pb-module-head">
-                                    <div class="pb-module-id">
-                                        <span class="pb-module-icon"><i class='bx bxs-time-five'></i></span>
-                                        <div>
-                                            <h3>Turnos y asistencias</h3>
-                                            <p>Control de entradas y salidas con valor legal.</p>
-                                        </div>
-                                    </div>
-                                    <div class="pb-module-aside">
-                                        <div class="pb-module-price">
-                                            <span class="pb-price-num">+$25</span>
-                                            <span class="pb-price-unit">por colaborador / mes</span>
-                                        </div>
-                                        <label class="pb-toggle">
-                                            <input type="checkbox" id="pbModAsistencias">
-                                            <span class="pb-toggle-track"><span class="pb-toggle-knob"></span></span>
-                                            <span class="pb-toggle-text">Agregar</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <ul class="pb-features">
-                                    <li><i class='bx bxs-check-circle'></i> Conexión a reloj checador</li>
-                                    <li><i class='bx bxs-check-circle'></i> Reloj checador virtual</li>
-                                    <li><i class='bx bxs-check-circle'></i> Reloj checador con geolocalización</li>
-                                    <li><i class='bx bxs-check-circle'></i> Plantilla de entradas y salidas con valor legal</li>
-                                    <li><i class='bx bxs-check-circle'></i> Gestión de horas extras (a solicitud)</li>
-                                    <li><i class='bx bxs-check-circle'></i> Conexión directa a nómina</li>
-                                </ul>
-                            </article>
-
-                            <article class="pb-module" data-module="talento">
-                                <div class="pb-module-head">
-                                    <div class="pb-module-id">
-                                        <span class="pb-module-icon"><i class='bx bxs-user-plus'></i></span>
-                                        <div>
-                                            <h3>Onboarding y gestión de talento</h3>
-                                            <p>Del reclutamiento a la firma del contrato, sin papel.</p>
-                                        </div>
-                                    </div>
-                                    <div class="pb-module-aside">
-                                        <div class="pb-module-price">
-                                            <span class="pb-price-num">+$35</span>
-                                            <span class="pb-price-unit">por colaborador / mes</span>
-                                        </div>
-                                        <label class="pb-toggle">
-                                            <input type="checkbox" id="pbModTalento">
-                                            <span class="pb-toggle-track"><span class="pb-toggle-knob"></span></span>
-                                            <span class="pb-toggle-text">Agregar</span>
-                                        </label>
-                                    </div>
-                                </div>
-                                <ul class="pb-features">
-                                    <li><i class='bx bxs-check-circle'></i> Solicitud de documentación por link de WhatsApp</li>
-                                    <li><i class='bx bxs-check-circle'></i> Prueba de vida</li>
-                                    <li><i class='bx bxs-check-circle'></i> Revisión de documentos</li>
-                                    <li><i class='bx bxs-check-circle'></i> Revisión de antecedentes</li>
-                                    <li><i class='bx bxs-check-circle'></i> ATS</li>
-                                    <li><i class='bx bxs-check-circle'></i> Reclutamiento apoyado con IA</li>
-                                    <li><i class='bx bxs-check-circle'></i> Firma digital con NOM-151</li>
-                                </ul>
-                            </article>
+                            <button type="button" class="cot-modulo" data-modulo="nomina" aria-pressed="true" aria-labelledby="cot-nomina-nombre cot-nomina-precio" aria-describedby="cot-nomina-desc">
+                                <span class="cot-modulo-cab"><span class="cot-modulo-nombre" id="cot-nomina-nombre">Nómina</span><span class="cot-modulo-precio num" id="cot-nomina-precio">+$35</span></span>
+                                <span class="cot-modulo-desc" id="cot-nomina-desc">Cálculo, timbrado CFDI, IDSE, finiquitos, aguinaldo y PTU.</span>
+                                <span class="cot-modulo-estado" data-estado aria-hidden="true">agregado</span>
+                            </button>
+                            <button type="button" class="cot-modulo" data-modulo="asistencia" aria-pressed="true" aria-labelledby="cot-asistencia-nombre cot-asistencia-precio" aria-describedby="cot-asistencia-desc">
+                                <span class="cot-modulo-cab"><span class="cot-modulo-nombre" id="cot-asistencia-nombre">Asistencia</span><span class="cot-modulo-precio num" id="cot-asistencia-precio">+$30</span></span>
+                                <span class="cot-modulo-desc" id="cot-asistencia-desc">Turnos, reloj con geolocalización, WhatsApp y Teams, horas extra.</span>
+                                <span class="cot-modulo-estado" data-estado aria-hidden="true">agregado</span>
+                            </button>
+                            <button type="button" class="cot-modulo" data-modulo="talento" aria-pressed="false" aria-labelledby="cot-talento-nombre cot-talento-precio" aria-describedby="cot-talento-desc">
+                                <span class="cot-modulo-cab"><span class="cot-modulo-nombre" id="cot-talento-nombre">Talento</span><span class="cot-modulo-precio num" id="cot-talento-precio">+$25</span></span>
+                                <span class="cot-modulo-desc" id="cot-talento-desc">Vacantes, portal de empleo, análisis de CV con IA y onboarding.</span>
+                                <span class="cot-modulo-estado" data-estado aria-hidden="true">agregar</span>
+                            </button>
+                            <div class="cot-modulo cot-modulo-proximo" data-proximo="capacitacion">
+                                <span class="cot-modulo-cab"><span class="cot-modulo-nombre">Capacitación</span><span class="cot-modulo-precio num">$25 · próximamente</span></span>
+                                <span class="cot-modulo-desc">Cursos creados con IA, constancias DC-3 y biblioteca.</span>
+                            </div>
                         </div>
 
-                        <!-- Step 3: Size -->
-                        <div class="pb-step">
-                            <div class="pb-step-head">
-                                <span class="pb-step-num">3</span>
-                                <div class="pb-step-copy">
-                                    <h2>Tamaño de tu empresa</h2>
-                                    <p>Mueve el control para ver tu costo real.</p>
-                                </div>
-                            </div>
-                            <div class="pb-slider-card">
-                                <div class="pb-slider-value"><span id="pbEmployeesVal">100</span> colaboradores</div>
-                                <input type="range" id="pbEmployees" class="calc-slider" min="50" max="1000" step="10" value="100" aria-label="Número de colaboradores">
-                                <div class="pb-slider-scale">
-                                    <span>50</span>
-                                    <span>1,000+</span>
-                                </div>
-                            </div>
+                        <div class="card cot-bloque">
+                            <label class="cot-check" for="cot-anual">
+                                <input type="checkbox" id="cot-anual">
+                                <span>Pago anual por adelantado, 15 % de descuento</span>
+                            </label>
                         </div>
                     </div>
 
-                    <!-- Summary -->
-                    <aside class="pb-summary">
-                        <div class="pb-summary-card">
-                            <h3 class="pb-summary-title">Resumen de tu plan</h3>
-                            <div class="pb-summary-price">
-                                <span class="pb-summary-currency">MXN</span>
-                                <span class="pb-summary-value" id="pbPerPerson">$45</span>
-                            </div>
-                            <p class="pb-summary-unit">por colaborador / mes + IVA</p>
-                            <ul class="pb-summary-lines" id="pbLines"></ul>
-                            <div class="pb-summary-total">
-                                <span class="pb-total-label" id="pbTotalLabel">Total mensual</span>
-                                <span class="pb-total-amount" id="pbTotal">$4,500</span>
-                            </div>
-                            <p class="pb-summary-note" id="pbNote">Para 100 colaboradores, más IVA.</p>
-                            <a href="#contact" class="btn-primary btn-primary-lg pb-summary-cta">Solicita una propuesta</a>
-                            <p class="sr-only" id="pbAnnounce" aria-live="polite"></p>
+                    <div class="card cot-resultado" id="cot-resultado" role="group" aria-labelledby="cot-resultado-titulo">
+                        <h3 class="eyebrow" id="cot-resultado-titulo">Tu mensualidad</h3>
+                        <div id="cot-detalle">
+                            <p class="cot-total"><span class="cot-total-monto num" id="cot-total">$16,875</span><span class="cot-total-unidad" id="cot-total-unidad">MXN al mes, más IVA</span></p>
+                            <p class="cot-anual-total num" id="cot-anual-total" hidden></p>
+                            <p class="cot-promedio" id="cot-promedio"></p>
+                            <p class="cot-lista" id="cot-lista"></p>
+                            <h4 class="cot-subtitulo">Cómo se calcula</h4>
+                            <ul class="cot-filas" id="cot-filas"></ul>
+                            <h4 class="cot-subtitulo">Créditos de IA incluidos</h4>
+                            <p id="cot-creditos"></p>
                         </div>
-                    </aside>
+                        <div class="cot-hablemos" id="cot-hablemos" hidden>
+                            <p class="cot-hablemos-titulo" id="cot-hablemos-titulo">Hablemos</p>
+                            <p id="cot-hablemos-frase">Con más de 2,000 colaboradores armamos una propuesta a tu medida.</p>
+                        </div>
+                        <a class="btn-primary btn-lg cot-demo" id="cot-demo" href="#contact">Solicita una demo</a>
+                        <p class="cot-implementacion">Implementación: un pago único equivalente a 2 meses de servicio.</p>
+                        <p class="sr-only" id="cot-resumen-vivo" aria-live="polite" aria-atomic="true"></p>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- Comparison Table -->
-        <section id="comparison" class="section section-alt">
+        <!-- Cómo baja el precio -->
+        <section class="section" id="volumen" aria-labelledby="volumen-titulo">
             <div class="container">
-                <div class="section-header">
-                    <h2>NaaS vs Aspel NOI</h2>
-                    <p>Compara funcionalidades y descubre por que NaaS es la plataforma mas completa para la nómina en Mexico.</p>
+                <div class="section-header section-header-start">
+                    <h2 id="volumen-titulo">Cómo baja el precio conforme creces</h2>
+                    <p class="lead">El descuento es escalonado: cada tramo paga su precio. Tus primeros 150 colaboradores van a precio de lista, y los siguientes pagan menos.</p>
                 </div>
-                <div class="comparison-table-wrapper">
-                    <table class="comparison-table">
+                <div class="volumen-rejilla">
+                    <div>
+                        <h3 class="volumen-titulo">Descuento por tramo</h3>
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Descuento por tramo, se desplaza horizontalmente">
+                            <table class="tabla" id="tabla-tramos">
+                                <caption class="sr-only">Descuento por volumen, por tramo de colaboradores</caption>
+                                <thead>
+                                    <tr><th scope="col">Colaboradores</th><th scope="col">Precio por colaborador</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row">1 a 150</th><td>Precio de lista</td></tr>
+                                    <tr><th scope="row">151 a 500</th><td>25 % menos</td></tr>
+                                    <tr><th scope="row">501 a 1,500</th><td>35 % menos</td></tr>
+                                    <tr><th scope="row">1,501 en adelante</th><td>45 % menos</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="volumen-titulo">Precio de lista por módulo</h3>
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Precio de lista por módulo, se desplaza horizontalmente">
+                            <table class="tabla" id="tabla-lista">
+                                <caption class="sr-only">Precio de lista por colaborador al mes, más IVA</caption>
+                                <thead>
+                                    <tr><th scope="col">Módulo</th><th scope="col" class="num">Por colaborador al mes</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><th scope="row">Plataforma de RH</th><td class="num">$25 · siempre incluida</td></tr>
+                                    <tr><th scope="row">Nómina</th><td class="num">+$35</td></tr>
+                                    <tr><th scope="row">Asistencia</th><td class="num">+$30</td></tr>
+                                    <tr><th scope="row">Talento</th><td class="num">+$25</td></tr>
+                                    <tr><th scope="row">Capacitación</th><td class="num">$25 · próximamente</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <ul class="volumen-reglas">
+                    <li><strong>Mínimo.</strong> La mensualidad mínima equivale a 50 colaboradores, aunque tengas menos.</li>
+                    <li><strong>Pago anual.</strong> Si pagas el año por adelantado, tienes 15 % de descuento.</li>
+                    <li><strong>Implementación.</strong> Es un pago único equivalente a 2 meses de servicio.</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Comparación de planes -->
+        <section class="section section-alt" id="comparar" aria-labelledby="comparar-titulo">
+            <div class="container">
+                <div class="section-header section-header-start">
+                    <h2 id="comparar-titulo">Compara los planes</h2>
+                    <p class="lead">Lo que incluye cada plan armado. Todos llevan la Plataforma de RH.</p>
+                </div>
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de planes, se desplaza horizontalmente">
+                    <table class="tabla tabla-planes" id="tabla-planes">
+                        <caption class="sr-only">Qué incluye cada plan</caption>
                         <thead>
                             <tr>
-                                <th class="feature-col">Caracteristica</th>
-                                <th class="brand-col noi-col"><span class="brand-badge noi-badge">Aspel NOI</span></th>
-                                <th class="brand-col naas-col"><span class="brand-badge naas-badge">NaaS</span></th>
+                                <th scope="col"><span class="sr-only">Módulo</span></th>
+                                <th scope="col">Asistencia<span class="tabla-sub num">$55 por colaborador al mes</span></th>
+                                <th scope="col">Nómina<span class="tabla-sub num">$60 por colaborador al mes</span></th>
+                                <th scope="col">Operación<span class="tabla-sub num">$90 por colaborador al mes</span></th>
+                                <th scope="col">Suite<span class="tabla-sub num">$115 por colaborador al mes</span></th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="section-row">
-                                <td colspan="3">Nómina y Cumplimiento Fiscal</td>
+                            <tr>
+                                <th scope="row">Plataforma de RH<span class="tabla-sub">Expediente digital, organigrama, vacaciones y permisos, comunicados, herramientas de trabajo, canal de denuncias, portal del colaborador</span></th>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
                             </tr>
                             <tr>
-                                <td>Procesamiento de nómina</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
+                                <th scope="row">Asistencia<span class="tabla-sub">Turnos, reloj con geolocalización, checada por WhatsApp y Teams, horas extra con autorización</span></th>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
                             </tr>
                             <tr>
-                                <td>Multiempresa</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
+                                <th scope="row">Nómina<span class="tabla-sub">Cálculo, timbrado CFDI, conexión IDSE, finiquitos, aguinaldo y PTU</span></th>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
                             </tr>
                             <tr>
-                                <td>Timbrado CFDI ilimitado</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
+                                <th scope="row">Talento<span class="tabla-sub">Vacantes, portal de empleo, análisis de CV con IA, onboarding con documentos</span></th>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-si">Incluido</span></td>
                             </tr>
                             <tr>
-                                <td>Cálculo automático de ISR</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Cálculo de Subsidio al empleo</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Cálculo de IMSS, Afore e Infonavit</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Cálculo de PTU (Reparto de utilidades)</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Compensación ISR anual</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Cálculo de Finiquitos y liquidaciones</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Reportes inteligentes y personalizados</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>100% en la nube (sin instalar software)</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Dashboard en tiempo real</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Reportes especiales de cuotas patronales e ISN por periodo</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Integración con IDSE</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Actualización automática de tablas</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Acumulado de variabilidad y cálculo automático bimestral de SBC</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr class="section-row">
-                                <td colspan="3">Legal e Inteligencia Artificial</td>
-                            </tr>
-                            <tr>
-                                <td>Asistente legal con IA (LIMSS, LFT, LISR)</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Alertas de cumplimiento legal automatizadas</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr class="section-row">
-                                <td colspan="3">Reclutamiento y Selección</td>
-                            </tr>
-                            <tr>
-                                <td>ATS (Applicant Tracking System) integrado</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Filtrado de CVs con inteligencia artificial</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Link para publicación de vacantes</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Seguimiento de candidatos de punta a punta</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr class="section-row">
-                                <td colspan="3">Gestión de Talento</td>
-                            </tr>
-                            <tr>
-                                <td>Onboarding automatizado por WhatsApp</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Gestión de vacaciones y permisos con historico</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Gestión documental digital</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Firma digital con NOM-151</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Control de accesos / relojes checadores</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Admin. de herramientas de trabajo</td>
-                                <td class="cross"><span class="icon-cross"><i class='bx bx-x'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Registro de incidencias automatizado</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                            </tr>
-                            <tr>
-                                <td>Portal de colaboradores</td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
-                                <td class="check"><span class="icon-check"><i class='bx bx-check'></i></span></td>
+                                <th scope="row">Créditos de IA al mes<span class="tabla-sub">Para analizar CVs</span></th>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-no">No incluido</span></td>
+                                <td><span class="inc inc-si">2 por colaborador, mínimo 150</span></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-                <div class="comparison-cta">
-                    <p>NaaS cubre <strong>35+ funcionalidades</strong> para tu negocio. ¿Qué esperas para hacer más con <strong>NomiNaaS</strong>?</p>
-                    <a href="#contact" class="btn-primary btn-primary-lg">Solicita una Demo</a>
-                </div>
             </div>
         </section>
 
-        <!-- ROI Section -->
-        <section id="roi" class="section">
+        <!-- IA y créditos -->
+        <section class="section" id="ia" aria-labelledby="ia-titulo">
             <div class="container">
-                <div class="section-header">
-                    <h2>El verdadero costo de tu nómina</h2>
-                    <p>Aspel NOI parece económico, pero el costo real incluye al personal que necesitas para operar. Por prácticamente el mismo gasto mensual, NaaS te da la suite completa: una sola persona hace el trabajo de dos y además obtienes asistencias, onboarding, ATS, IA legal y firma NOM-151.</p>
-                </div>
-
-                <!-- Cost Cards -->
-                <div class="roi-cards">
-                    <!-- NOI Card -->
-                    <div class="roi-card roi-card-noi reveal">
-                        <div class="roi-card-header roi-header-noi">
-                            <span class="roi-card-label">Con Aspel NOI</span>
-                            <span class="roi-card-subtitle">Lo que realmente pagas</span>
-                        </div>
-                        <div class="roi-card-body">
-                            <div class="roi-line-item">
-                                <span class="roi-item-name">Licencia Aspel NOI</span>
-                                <span class="roi-item-price">$679<small>/mes</small></span>
-                            </div>
-                            <div class="roi-line-item">
-                                <span class="roi-item-name">Usuario adicional</span>
-                                <span class="roi-item-price">$173<small>/mes</small></span>
-                            </div>
-                            <div class="roi-line-item">
-                                <span class="roi-item-name">Auxiliar administrativo
-                                    <span class="roi-item-detail">Nómina, documentos, contratos, timbrado, IMSS</span>
-                                </span>
-                                <span class="roi-item-price">$15,000<small>/mes</small></span>
-                            </div>
-                            <div class="roi-line-item">
-                                <span class="roi-item-name">Reclutador Jr.
-                                    <span class="roi-item-detail">Publicación de vacantes, filtrado, seguimiento</span>
-                                </span>
-                                <span class="roi-item-price">$10,000<small>/mes</small></span>
-                            </div>
-                            <div class="roi-line-divider"></div>
-                            <div class="roi-line-item roi-total">
-                                <span class="roi-item-name">Total mensual</span>
-                                <span class="roi-item-price">$25,852</span>
-                            </div>
-                            <div class="roi-line-item roi-annual">
-                                <span class="roi-item-name">Costo anual</span>
-                                <span class="roi-item-price">$310,224</span>
-                            </div>
-                        </div>
-                        <div class="roi-card-footer roi-footer-noi">
-                            <span>2 personas necesarias para operar</span>
-                        </div>
+                <div class="ia-rejilla">
+                    <div class="section-header section-header-start">
+                        <h2 id="ia-titulo">La IA va incluida y tú decides cuándo usarla</h2>
+                        <p class="lead">Un crédito es el análisis de un CV. Nada se analiza solo: tú eliges qué candidatos revisar con IA. Redactar vacantes, cargar a tu plantilla y leer tu constancia fiscal no gastan créditos.</p>
                     </div>
-
-                    <!-- VS Badge -->
-                    <div class="roi-vs-badge">VS</div>
-
-                    <!-- NaaS Card -->
-                    <div class="roi-card roi-card-naas reveal">
-                        <div class="roi-card-ribbon">Mismo costo, el doble de plataforma</div>
-                        <div class="roi-card-header roi-header-naas">
-                            <span class="roi-card-label">Con NaaS</span>
-                            <span class="roi-card-subtitle">Suite completa en una sola plataforma</span>
+                    <div class="card ia-tarjeta">
+                        <h3>Si necesitas más</h3>
+                        <p>Al terminarse tus créditos del mes, la IA se pausa y lo demás sigue funcionando. Compras un paquete y sigues; dura 12 meses y nunca hay cargos automáticos.</p>
+                        <div class="table-wrap" tabindex="0" role="region" aria-label="Paquetes de créditos, se desplaza horizontalmente">
+                            <table class="tabla" id="tabla-paquetes">
+                                <caption class="sr-only">Paquetes de créditos de IA, más IVA</caption>
+                                <thead>
+                                    <tr><th scope="col" class="num">Créditos</th><th scope="col" class="num">Precio</th><th scope="col" class="num">Por crédito</th></tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td class="num">50</td><td class="num">$200</td><td class="num">$4.00</td></tr>
+                                    <tr><td class="num">250</td><td class="num">$900</td><td class="num">$3.60</td></tr>
+                                    <tr><td class="num">1,000</td><td class="num">$3,200</td><td class="num">$3.20</td></tr>
+                                    <tr><td class="num">5,000</td><td class="num">$14,000</td><td class="num">$2.80</td></tr>
+                                </tbody>
+                            </table>
                         </div>
-                        <div class="roi-card-body">
-                            <div class="roi-line-item">
-                                <span class="roi-item-name">Suite completa NaaS
-                                    <span class="roi-item-detail">Nómina, asistencias, onboarding, ATS, IA legal, IDSE, firma digital, reportes</span>
-                                </span>
-                                <span class="roi-item-price roi-price-accent">$10,500<small>/mes</small></span>
-                            </div>
-                            <div class="roi-line-item">
-                                <span class="roi-item-name">Auxiliar administrativo
-                                    <span class="roi-item-detail">Con NaaS, 1 persona gestiona todo con mayor productividad</span>
-                                </span>
-                                <span class="roi-item-price">$15,000<small>/mes</small></span>
-                            </div>
-                            <div class="roi-line-item roi-line-item-included">
-                                <span class="roi-item-name"><i class='bx bx-check'></i> Reclutador Jr.</span>
-                                <span class="roi-item-tag">Incluido en NaaS</span>
-                            </div>
-                            <div class="roi-line-divider"></div>
-                            <div class="roi-line-item roi-total">
-                                <span class="roi-item-name">Total mensual</span>
-                                <span class="roi-item-price">$25,500</span>
-                            </div>
-                            <div class="roi-line-item roi-annual">
-                                <span class="roi-item-name">Costo anual</span>
-                                <span class="roi-item-price">$306,000</span>
-                            </div>
-                        </div>
-                        <div class="roi-card-footer roi-footer-naas">
-                            <span>1 persona con productividad x2</span>
-                        </div>
+                        <p class="ia-aparte">Firma digital NOM-151, antecedentes y pruebas psicométricas se cotizan aparte, por evento.</p>
                     </div>
-                </div>
-
-                <!-- Benefits Grid -->
-                <div class="roi-benefits">
-                    <div class="roi-benefit reveal">
-                        <div class="roi-benefit-icon"><i class='bx bx-time-five'></i></div>
-                        <h4>Reduce tiempo de contratacion</h4>
-                        <p>El ATS con IA filtra CVs y da seguimiento automatico, eliminando semanas de trabajo manual en reclutamiento.</p>
-                    </div>
-                    <div class="roi-benefit reveal">
-                        <div class="roi-benefit-icon"><i class='bx bx-calculator'></i></div>
-                        <h4>Calculos 100% automaticos</h4>
-                        <p>Variables, acumulados bimestrales de SBC, cuotas patronales e ISN por periodo. Sin errores, sin Excel.</p>
-                    </div>
-                    <div class="roi-benefit reveal">
-                        <div class="roi-benefit-icon"><i class='bx bx-link'></i></div>
-                        <h4>IDSE integrado</h4>
-                        <p>Deja de brincar entre plataformas. Movimientos afiliatorios, incapacidades y avisos desde un solo lugar.</p>
-                    </div>
-                    <div class="roi-benefit reveal">
-                        <div class="roi-benefit-icon"><i class='bx bx-user-check'></i></div>
-                        <h4>1 persona, no 2</h4>
-                        <p>Tu auxiliar administrativo se vuelve mas productivo al automatizar tareas operativas, eliminando la necesidad de un segundo recurso.</p>
-                    </div>
-                </div>
-
-                <div class="roi-cta">
-                    <a href="#contact" class="btn-primary btn-primary-lg">Empieza a ahorrar hoy</a>
                 </div>
             </div>
         </section>
 
-        <!-- CTA Final -->
+        <!-- Formulario -->
         <section id="contact" class="section section-alt cta-section">
             <div class="container">
-                <h2>Listo para modernizar tu nomina?</h2>
-                <p>Cuéntanos sobre tu empresa y nuestro equipo te contactará para conocer tus necesidades de nómina.</p>
+                <span class="eyebrow">Empieza hoy</span>
+                <h2>¿Listo para verlo con tus datos?</h2>
+                <p>Te enseñamos la plataforma con un caso como el tuyo.</p>
                 <form id="formulario-lead" class="lead-form" novalidate>
                     <div class="lead-field">
                         <label for="lead-nombre">Nombre</label>
@@ -571,7 +361,7 @@
                     <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
                 </form>
                 <div class="cta-contact-info">
-                    <p>O escribenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></p>
+                    <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></p>
                 </div>
             </div>
         </section>
@@ -628,6 +418,7 @@
 <script src="/script.js" defer></script>
 <script src="/js/contacto-oculto.js" defer></script>
 <!-- /comun:pie -->
+<script type="module" src="/js/ui-cotizador.js"></script>
 <script type="module" src="/js/formulario-lead.js?v=20261025"></script>
 </body>
 </html>

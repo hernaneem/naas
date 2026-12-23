@@ -1,0 +1,532 @@
+/* ============================================
+   Página de precios: planes armados, cotizador, tablas de volumen y comparación, IA y créditos.
+   Solo lo propio de esta página; lo común (tarjetas, tablas, campos, botones, notas) vive en style.css.
+   Lee únicamente los tokens de style.css: ningún color escrito directo.
+   Los nombres de clase con prefijo cot- y los atributos data-modulo / data-plan son contrato con js/ui-cotizador.js.
+   ============================================ */
+
+/* ---------- Planes armados ---------- */
+.planes-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+}
+
+@media (min-width: 640px) {
+    .planes-rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .planes-rejilla {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* La tarjeta es un botón: se le quita lo propio del botón del navegador */
+.plan-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    width: 100%;
+    text-align: left;
+    color: inherit;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+.plan-card:hover {
+    border-color: var(--border-control);
+}
+
+.plan-card[aria-pressed="true"]:hover {
+    border-color: var(--text-primary);
+}
+
+.plan-etiqueta {
+    padding-inline-end: 4.5rem;    /* deja lugar a "Elegido" */
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.plan-etiqueta-destacada {
+    padding: 0.125rem 0.625rem;
+    background: var(--bg-highlight);
+    border-radius: var(--radius-pill);
+    color: var(--accent-text);
+}
+
+.plan-elegido {
+    position: absolute;
+    top: 0.875rem;
+    inset-inline-end: 0.875rem;
+    display: none;
+    padding: 0.125rem 0.625rem;
+    background: var(--primary);
+    border-radius: var(--radius-pill);
+    color: var(--text-light);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.plan-card[aria-pressed="true"] .plan-elegido {
+    display: inline-flex;
+}
+
+.plan-nombre {
+    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+}
+
+.plan-desc {
+    flex: 1 0 auto;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+.plan-precio {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    margin-top: 0.5rem;
+}
+
+.plan-monto {
+    color: var(--text-primary);
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.plan-unidad {
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+}
+
+/* ---------- Cotizador ---------- */
+.cot-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (min-width: 960px) {
+    .cot-layout {
+        grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    }
+
+    /* La tarjeta de resultado acompaña al desplazarse por los controles */
+    .cot-resultado {
+        position: sticky;
+        top: calc(var(--header-h) + 1rem);
+    }
+}
+
+.cot-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.cot-bloque {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.cot-bloque > h3 {
+    font-size: 1.0625rem;
+}
+
+/* Colaboradores: campo numérico y deslizador */
+.cot-campo .input {
+    max-width: 11rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.cot-deslizador-caja {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+}
+
+.cot-deslizador {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.cot-escala {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.cot-aviso {
+    color: var(--warning-text);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.cot-aviso:empty {
+    display: none;
+}
+
+/* Módulos: la fila fija, los interruptores y el próximo comparten forma */
+.cot-modulo {
+    display: grid;
+    gap: 0.25rem;
+    width: 100%;
+    padding: calc(0.875rem + 1px) calc(1rem + 1px);
+    background: var(--bg-white);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    color: inherit;
+    text-align: left;
+    transition: border-color var(--transition), background-color var(--transition);
+}
+
+button.cot-modulo:hover {
+    border-color: var(--text-primary);
+}
+
+/* Prendido: borde de 2 px en tinta y fondo claro; el relleno compensa el borde y nada se mueve */
+.cot-modulo[aria-pressed="true"] {
+    padding: 0.875rem 1rem;
+    border: 2px solid var(--text-primary);
+    background: var(--bg-light);
+}
+
+.cot-modulo-fijo {
+    background: var(--bg-light);
+    border-color: var(--border);
+}
+
+/* Capacitación: se ve, pero no es un control y no suma */
+.cot-modulo-proximo {
+    background: transparent;
+    border: 1px dashed var(--border-control);
+    color: var(--text-muted);
+}
+
+.cot-modulo-proximo .cot-modulo-nombre,
+.cot-modulo-proximo .cot-modulo-desc {
+    color: var(--text-muted);
+}
+
+.cot-modulo-cab {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.cot-modulo-nombre {
+    color: var(--text-primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+.cot-modulo-precio {
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.cot-modulo-proximo .cot-modulo-precio {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.cot-modulo-desc {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+}
+
+.cot-modulo-estado {
+    justify-self: start;
+    margin-top: 0.25rem;
+    padding: 0.125rem 0.625rem;
+    background: var(--bg-subtle);
+    border-radius: var(--radius-pill);
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.cot-modulo[aria-pressed="true"] .cot-modulo-estado {
+    background: var(--success-soft);
+    color: var(--success);
+}
+
+/* Casilla del pago anual: toda la fila se puede pulsar */
+.cot-check {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.cot-check input {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* Tarjeta de resultado: borde de 2 px en tinta (compensado para no mover el contenido) */
+.cot-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: calc(1.5rem - 1px);
+    border: 2px solid var(--text-primary);
+}
+
+@media (min-width: 768px) {
+    .cot-resultado {
+        padding: calc(1.75rem - 1px);
+    }
+}
+
+.cot-total {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.125rem 0.625rem;
+}
+
+.cot-total-monto {
+    color: var(--text-primary);
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+}
+
+.cot-total-unidad {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.cot-anual-total {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.cot-promedio {
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+}
+
+.cot-lista {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.cot-subtitulo {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+}
+
+.cot-filas {
+    margin-top: 0.25rem;
+    list-style: none;
+}
+
+.cot-fila {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+
+.cot-fila-importe {
+    flex: none;
+    color: var(--text-primary);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.cot-fila-descuento,
+.cot-fila-descuento .cot-fila-importe {
+    color: var(--success);
+}
+
+.cot-hablemos-titulo {
+    color: var(--text-primary);
+    font-size: clamp(2rem, 1.4rem + 2.5vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+.cot-hablemos {
+    display: grid;
+    gap: 0.5rem;
+}
+
+.cot-demo {
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
+.cot-implementacion {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+/* ---------- Cómo baja el precio ---------- */
+.volumen-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .volumen-rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: start;
+    }
+}
+
+.volumen-titulo {
+    margin-bottom: 0.75rem;
+    font-size: 1.0625rem;
+}
+
+/* Tablas cortas: caben en su columna, sin el ancho mínimo de la tabla general */
+.volumen-rejilla .tabla,
+.ia-tarjeta .tabla {
+    min-width: 0;
+}
+
+.volumen-reglas {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    list-style: none;
+}
+
+@media (min-width: 768px) {
+    .volumen-reglas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem;
+    }
+}
+
+.volumen-reglas li {
+    padding: 1rem 1.25rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+}
+
+/* ---------- Comparación de planes ---------- */
+.tabla-planes {
+    min-width: 46rem;
+}
+
+.tabla-planes thead th:not(:first-child) {
+    width: 15%;
+}
+
+/* La primera columna lleva la descripción: no se deja encoger en teléfono (la tabla se desplaza sola) */
+.tabla-planes tbody th {
+    min-width: 15rem;
+}
+
+.tabla-sub {
+    display: block;
+    margin-top: 0.25rem;
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+.tabla-planes thead .tabla-sub {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* "Incluido" y "No incluido" siempre en texto: el color solo refuerza */
+.inc {
+    display: inline-block;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.inc-si {
+    color: var(--success);
+}
+
+.inc-no {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+/* ---------- IA y créditos ---------- */
+.ia-rejilla {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+}
+
+@media (min-width: 900px) {
+    .ia-rejilla {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3rem;
+        align-items: start;
+    }
+}
+
+.ia-tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.ia-aparte {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+@media (forced-colors: active) {
+    .cot-modulo[aria-pressed="true"],
+    .plan-card[aria-pressed="true"] {
+        border-color: Highlight;
+    }
+}
