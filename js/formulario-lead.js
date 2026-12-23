@@ -132,6 +132,8 @@ if (formulario) {
         confirmacion.append(titulo, agenda);
         formulario.replaceWith(confirmacion);
         confirmacion.focus();
+        // avisa a la analítica (banner-cookies.js lo cuenta como lead solo si hay consentimiento)
+        document.dispatchEvent(new CustomEvent('formulario-enviado'));
         return;
       }
 

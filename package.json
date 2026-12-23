@@ -5,6 +5,7 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "comunes": "node herramientas/sincronizar-comunes.mjs",
-    "servir": "node herramientas/servidor-local.mjs"
+    "servir": "node herramientas/servidor-local.mjs",
+    "sitemap": "node herramientas/generar-sitemap.mjs"
   }
 }
