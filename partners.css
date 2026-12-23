@@ -1,0 +1,389 @@
+/* ============================================
+   Página de partners: lo propio de partners.html.
+   Solo lee los tokens de style.css; ningún color escrito directo.
+   ============================================ */
+
+/* ---------- Portada ---------- */
+.partners-hero-cta {
+    margin-top: 1.5rem;
+}
+
+/* ---------- Cómo funciona ---------- */
+.partners-pasos,
+.partners-niveles,
+.partners-perfiles,
+.partners-reglas {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+}
+
+@media (min-width: 768px) {
+    .partners-pasos,
+    .partners-niveles,
+    .partners-perfiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+
+    .partners-reglas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .partners-reglas {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+.partners-pasos > li > * + *,
+.partners-perfiles > li > * + * {
+    margin-top: 0.625rem;
+}
+
+.partners-paso-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--primary);
+    border-radius: var(--radius-pill);
+    color: var(--text-light);
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* ---------- Niveles ---------- */
+.partners-nivel {
+    display: flex;
+    flex-direction: column;
+}
+
+.partners-nivel > * + * {
+    margin-top: 0.375rem;
+}
+
+.partners-pct {
+    margin-top: 0.75rem;
+    color: var(--text-primary);
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.025em;
+}
+
+.partners-pct-nota {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.partners-rol {
+    margin-top: 1rem;
+}
+
+.partners-ejemplo {
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+.partners-ejemplo-titulo {
+    display: block;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.partners-ejemplo-monto {
+    margin-top: 0.25rem;
+    color: var(--text-primary);
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.partners-ejemplo-monto small {
+    color: var(--text-muted);
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.partners-ejemplo-anual {
+    color: var(--text-secondary);
+}
+
+.partners-base {
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+}
+
+/* ---------- Calculadora ---------- */
+.partners-calc {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (min-width: 900px) {
+    .partners-calc {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+
+    /* Sin JavaScript no hay controles: el resultado ocupa todo el ancho de lectura */
+    .partners-calc > :only-child {
+        grid-column: 1 / -1;
+        max-width: 36rem;
+    }
+}
+
+.partners-calc-controles {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.partners-calc-etiqueta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+}
+
+.partners-calc-etiqueta label {
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.partners-calc-etiqueta output {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+/* Deslizador: 44 px de alto para el dedo; pista y pulgar con tokens */
+.partners-slider {
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.partners-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    background: var(--border-strong);
+    border-radius: var(--radius-pill);
+}
+
+.partners-slider::-moz-range-track {
+    height: 6px;
+    background: var(--border-strong);
+    border-radius: var(--radius-pill);
+}
+
+.partners-slider::-webkit-slider-thumb {
+    width: 28px;
+    height: 28px;
+    margin-top: -11px;
+    background: var(--primary);
+    border: 3px solid var(--bg-white);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.partners-slider::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    background: var(--primary);
+    border: 3px solid var(--bg-white);
+    border-radius: var(--radius-pill);
+    box-shadow: var(--shadow-sm);
+}
+
+.partners-calc-nivel {
+    display: grid;
+    gap: 0.5rem;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.partners-calc-nivel legend {
+    margin-bottom: 0.5rem;
+    padding: 0;
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+.partners-opcion {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.5rem 0.875rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.partners-opcion:hover {
+    border-color: var(--text-primary);
+}
+
+.partners-opcion input {
+    flex: none;
+    width: 1.25rem;
+    height: 1.25rem;
+    margin: 0;
+    accent-color: var(--primary);
+}
+
+.partners-opcion:has(input:checked) {
+    padding: calc(0.5rem - 1px) calc(0.875rem - 1px);
+    background: var(--bg-light);
+    border: 2px solid var(--text-primary);
+}
+
+.partners-opcion:has(input:focus-visible) {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.partners-opcion-pct {
+    margin-inline-start: 0.375rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* Resultado */
+.partners-calc-resultado > * + * {
+    margin-top: 1rem;
+}
+
+.partners-calc-contexto {
+    color: var(--text-muted);
+    font-size: 0.9375rem;
+}
+
+.partners-calc-principal > * + * {
+    margin-top: 0.25rem;
+}
+
+.partners-calc-monto {
+    color: var(--text-primary);
+    font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+}
+
+.partners-calc-monto small {
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.partners-calc-anual {
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    font-weight: 600;
+}
+
+.partners-calc-niveles {
+    display: grid;
+    list-style: none;
+    border-top: 1px solid var(--border);
+}
+
+.partners-calc-niveles > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.125rem 1rem;
+    padding: 0.75rem 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+}
+
+.partners-calc-niveles > li.is-selected {
+    background: var(--bg-light);
+    border-bottom-color: var(--text-primary);
+}
+
+.calc-fila-nombre {
+    grid-row: span 2;
+    align-self: center;
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.calc-fila-pct {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.calc-fila-monto {
+    color: var(--text-primary);
+    font-weight: 600;
+    text-align: right;
+}
+
+.calc-fila-anual {
+    color: var(--text-muted);
+    text-align: right;
+}
+
+.partners-calc-base {
+    font-size: 0.875rem;
+}
+
+/* ---------- Partner ideal ---------- */
+.partners-perfiles > li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* ---------- Reglas ---------- */
+.partners-regla {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    align-items: start;
+}
+
+.partners-icono {
+    grid-row: span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    color: var(--primary);
+    font-size: 1.375rem;
+}
+
+.partners-regla h3 {
+    font-size: 1.0625rem;
+    align-self: center;
+}
+
+.partners-regla p {
+    grid-column: 2;
+}
