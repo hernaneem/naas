@@ -3,10 +3,11 @@
    Depende de los tokens de style.css.
    ============================================ */
 :root {
-    --calc-danger: #B42318;
-    --calc-danger-soft: #FEF3F2;
-    --calc-warning-text: #7A4100;
-    --calc-warning-soft: #FFF7E6;
+    /* Todo sale de los tokens de style.css; el borde del aviso es la única excepción (no hay token de borde ámbar) */
+    --calc-danger: var(--danger);
+    --calc-danger-soft: var(--danger-soft);
+    --calc-warning-text: var(--warning-text);
+    --calc-warning-soft: var(--warning-soft);
     --calc-warning-border: #F5D9A8;
     /* El mismo azul de foco de todo el sitio (4.5:1 sobre blanco) */
     --calc-focus: var(--focus);
@@ -44,14 +45,6 @@
 }
 
 /* ---------- Hero ---------- */
-.calc-hero .eyebrow {
-    justify-content: center;
-    color: var(--accent-text);
-    font-size: 0.8rem;
-    margin-bottom: 1rem;
-    line-height: 1.4;
-}
-
 .calc-hero h1 {
     font-size: clamp(2rem, 4.2vw, 2.9rem);
     text-wrap: balance;
@@ -85,21 +78,13 @@
 
 .calc-hero-link a span {
     text-decoration: underline;
-    text-decoration-color: currentColor;
     text-underline-offset: 0.2em;
-    transition: text-decoration-color 150ms var(--calc-ease);
 }
 
 .calc-hero-link :is(.bx, .icono) {
     margin-inline-start: 0.25rem;
     font-size: 1.2rem;
     vertical-align: -0.2em;
-}
-
-@media (hover: hover) {
-    .calc-hero-link a:hover span {
-        text-decoration-color: currentColor;
-    }
 }
 
 .calc-hero-link a:focus-visible {
@@ -126,8 +111,7 @@
     container-type: inline-size;
     background: var(--bg-white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-md);
+    border-radius: var(--radius);
     padding: 2rem;
     display: grid;
     gap: 2rem;
@@ -159,8 +143,8 @@
     width: 26px;
     height: 26px;
     border-radius: 50%;
-    background: var(--bg-subtle);
-    color: var(--primary);
+    background: var(--accent-soft);
+    color: var(--accent-text);
     font-family: var(--font-sans);
     font-size: 0.8rem;
     font-weight: 700;
@@ -205,8 +189,8 @@
     font-variant-numeric: tabular-nums;
     color: var(--text-primary);
     background: var(--bg-white);
-    border: 1.5px solid var(--border-control);
-    border-radius: 10px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
     transition-property: border-color, box-shadow;
     transition-duration: 150ms;
     transition-timing-function: var(--calc-ease);
@@ -237,7 +221,7 @@
     outline: 3px solid var(--calc-focus);
     outline-offset: 2px;
     border-color: var(--primary);
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
 }
 
 .calc-input-affix {
@@ -309,8 +293,8 @@
     grid-auto-columns: minmax(0, 1fr);
     gap: 4px;
     padding: 4px;
-    border-radius: 12px;
-    background: var(--bg-light);
+    border-radius: var(--radius);
+    background: var(--bg-subtle);
     border: 1px solid var(--border);
     margin-bottom: 1rem;
     min-width: 14rem;
@@ -343,9 +327,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 42px;
+    min-height: 44px;
     padding: 0.4rem 0.9rem;
-    border-radius: 8px;
+    border-radius: var(--radius-sm);
     font-size: 0.92rem;
     font-weight: 600;
     color: var(--text-secondary);
@@ -363,7 +347,7 @@
 .calc-seg-option input:checked + span {
     background: var(--bg-white);
     color: var(--text-primary);
-    box-shadow: 0 1px 2px rgba(16, 27, 51, 0.10), 0 0 0 1px rgba(16, 27, 51, 0.08);
+    box-shadow: var(--shadow-xs);
 }
 
 .calc-seg-option input:focus-visible + span {
@@ -448,6 +432,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+    min-height: 44px;
     cursor: pointer;
 }
 
@@ -487,8 +472,7 @@
     width: 22px;
     height: 22px;
     border-radius: 50%;
-    background: #fff;
-    box-shadow: 0 1px 3px rgba(16, 27, 51, 0.3);
+    background: var(--bg-white);
     transition: translate 200ms var(--calc-ease);
 }
 
@@ -540,8 +524,7 @@
 .calc-result-card {
     background: var(--bg-white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-lg);
+    border-radius: var(--radius);
     /* clip (no hidden) para no crear un contenedor de scroll que anule el sticky del total */
     overflow: clip;
 }
@@ -556,8 +539,9 @@
     top: 72px; /* alto del header fijo: sin hueco por donde asome el desglose */
     z-index: 1;
     padding: 1.6rem 1.75rem 1.5rem;
-    background: var(--primary);
-    color: var(--text-light);
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+    color: var(--text-primary);
     overflow: hidden;
 }
 
@@ -567,14 +551,14 @@
     font-weight: 700;
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--accent-text);
 }
 
 .calc-total-label {
     margin-top: 0.5rem;
     font-size: 0.9rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--text-secondary);
 }
 
 .calc-total {
@@ -585,17 +569,17 @@
     line-height: 1.1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
-    color: var(--text-light);
+    color: var(--text-primary);
     overflow-wrap: anywhere;
 }
 
 .calc-result:not(.is-ready) .calc-total {
-    color: var(--on-dark-subtle);
+    color: var(--text-muted);
 }
 
 .calc-total-sub {
     font-size: 0.88rem;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--text-muted);
     font-variant-numeric: tabular-nums;
     text-wrap: balance;
 }
@@ -699,8 +683,8 @@
     margin: 0.5rem -0.75rem 0;
     padding: 0.8rem 0.75rem;
     border-bottom: 0;
-    border-radius: 10px;
-    background: var(--bg-subtle);
+    border-radius: var(--radius-sm);
+    background: var(--accent-soft);
 }
 
 .calc-line-neto .calc-line-amount {
@@ -718,7 +702,7 @@
     align-items: flex-start;
     gap: 0.55rem;
     padding: 0.65rem 0.8rem;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     font-size: 0.85rem;
     line-height: 1.5;
 }
@@ -748,7 +732,7 @@
 .calc-how {
     margin-top: 1rem;
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: var(--radius);
 }
 
 .calc-how summary {
@@ -762,7 +746,7 @@
     color: var(--text-primary);
     cursor: pointer;
     list-style: none;
-    border-radius: 12px;
+    border-radius: var(--radius);
 }
 
 .calc-how-body {
@@ -841,8 +825,8 @@
     font-weight: 600;
     color: var(--primary);
     background: var(--bg-white);
-    border: 1.5px solid var(--border-strong);
-    border-radius: 10px;
+    border: 1px solid var(--border-control);
+    border-radius: var(--radius-sm);
     cursor: pointer;
     transition-property: background-color, color, border-color, scale;
     transition-duration: 150ms;
@@ -925,7 +909,7 @@
     padding: 0.7rem max(16px, env(safe-area-inset-right)) calc(0.7rem + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
     background: var(--primary);
     color: var(--text-light);
-    box-shadow: 0 -8px 24px -12px rgba(16, 27, 51, 0.35);
+    border-top: 1px solid var(--border-on-dark);
 }
 
 .calc-barra-texto {
@@ -938,7 +922,7 @@
 .calc-barra-label {
     font-size: 0.78rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.78);
+    color: var(--on-dark-muted);
 }
 
 .calc-barra-monto {
@@ -955,7 +939,7 @@
     align-items: center;
     min-height: 44px;
     padding: 0.5rem 1rem;
-    border-radius: 10px;
+    border-radius: var(--radius-sm);
     background: var(--accent);
     color: var(--on-accent);
     font-weight: 700;
@@ -986,9 +970,8 @@
 .calc-scope-card {
     background: var(--bg-white);
     border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius);
     padding: 1.75rem 2rem;
-    box-shadow: var(--shadow-sm);
 }
 
 .calc-scope-card h3 {
@@ -1099,10 +1082,6 @@
 }
 
 @media (max-width: 48rem) {
-    .calc-hero {
-        padding: 7.5rem 0 5.5rem;
-    }
-
     .calc-scope-grid {
         grid-template-columns: minmax(0, 1fr);
     }
