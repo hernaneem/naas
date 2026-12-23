@@ -307,6 +307,17 @@ strong {
     margin-top: 0.75rem;
 }
 
+/* Variante alineada a la izquierda (inicio, precios y partners); las calculadoras usan la centrada */
+.section-header-start {
+    max-width: none;
+    margin-inline: 0;
+    text-align: start;
+}
+
+.section-header-start > :not(.eyebrow) {
+    max-width: 47.5rem;    /* ancho de lectura, unos 760 px */
+}
+
 /* Encabezado de una página interior */
 .page-hero {
     padding-block: clamp(2.5rem, 1.5rem + 4vw, 4rem) clamp(1.5rem, 1rem + 2vw, 2.5rem);
@@ -322,6 +333,19 @@ strong {
     margin-inline: auto;
     font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.1875rem);
     text-wrap: pretty;
+}
+
+/* Variante alineada a la izquierda: título y entradilla con ancho de lectura */
+.page-hero-start {
+    text-align: start;
+}
+
+.page-hero-start > .container > :not(.eyebrow) {
+    max-width: 47.5rem;
+}
+
+.page-hero-start p:not(.eyebrow) {
+    margin-inline: 0;
 }
 
 /* ---------- Botones ---------- */
@@ -341,6 +365,7 @@ strong {
     line-height: 1.25;
     text-align: center;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition);
 }
@@ -764,9 +789,24 @@ textarea.input {
     }
 
     .site-nav.is-collapsible .nav-links a {
+        display: flex;
+        width: 100%;
         min-height: 48px;
-        padding: 0 0.25rem;
+        padding: 0 0.75rem;
         font-size: 1rem;
+    }
+
+    .site-nav.is-collapsible .nav-links a:hover,
+    .site-nav.is-collapsible .nav-links a:focus-visible {
+        background: var(--bg-subtle);
+    }
+
+    /* La página actual se distingue sin depender del color: barra a la izquierda y negrita */
+    .site-nav.is-collapsible .nav-links a[aria-current="page"] {
+        background: var(--bg-light);
+        box-shadow: inset 4px 0 0 var(--accent);
+        font-weight: 700;
+        text-decoration: none;
     }
 
     .site-nav.is-collapsible ~ .nav-toggle {
@@ -807,7 +847,7 @@ textarea.input {
 
 @media (min-width: 1024px) {
     .footer-grid {
-        grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr));
+        grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr)) minmax(max-content, 1fr);
         gap: 2.5rem;
     }
 }
@@ -827,6 +867,8 @@ textarea.input {
 }
 
 .footer-col ul {
+    display: grid;
+    gap: 0.25rem;
     list-style: none;
 }
 
@@ -834,6 +876,8 @@ textarea.input {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
+    padding-block: 0.25rem;
+    line-height: 1.35;
     color: var(--on-dark-muted);
     text-decoration: none;
 }
@@ -841,6 +885,10 @@ textarea.input {
 .site-footer a:not(.btn-primary):hover {
     color: var(--text-light);
     text-decoration: underline;
+}
+
+.footer-col .btn-primary {
+    justify-self: start;
 }
 
 .site-footer :focus-visible {

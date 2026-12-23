@@ -318,3 +318,12 @@ test('las calculadoras, el aviso y los términos de Teams ya no usan clases de B
     assert.doesNotMatch(leer(pagina), /class=["'][^"']*\bbx\b/, `${pagina}: queda un icono de Boxicons`);
   }
 });
+
+test('style.css define los encabezados alineados a la izquierda y el botón del pie no se parte', () => {
+  const css = leer('style.css');
+  assert.match(css, /\.section-header-start\s*[{,]/);
+  assert.match(css, /\.page-hero-start\s*[{,]/);
+  const reglas = [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)];
+  const nowrapEnBoton = reglas.some(([, selector, cuerpo]) => /\.btn-primary/.test(selector) && /white-space:\s*nowrap/.test(cuerpo));
+  assert.ok(nowrapEnBoton, 'ninguna regla de .btn-primary declara white-space: nowrap');
+});

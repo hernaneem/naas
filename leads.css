@@ -4,6 +4,7 @@
    Solo lee los tokens de style.css; los nombres de clase y de campo son contrato con js/formulario-lead.js.
    ============================================ */
 .cta-section {
+    padding-block: clamp(3.5rem, 2rem + 6vw, 4.5rem);    /* igual que .section: también cierra las secciones sin esa clase */
     text-align: center;
 }
 

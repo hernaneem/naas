@@ -10,7 +10,7 @@
     <style>
         /* Solo para esta guía: la rejilla de muestras. Los colores salen de los tokens. */
         .guia-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 1rem; list-style: none; }
-        .guia-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+        .guia-nav a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding-inline: 0.5rem; }
         .guia-bloque + .guia-bloque { margin-top: 2.5rem; }
         .guia-bloque > h3 { margin-bottom: 0.75rem; }
         .guia-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
@@ -40,6 +40,7 @@
                 <li><a href="#colores">Colores</a></li>
                 <li><a href="#tipografia">Tipografía</a></li>
                 <li><a href="#botones">Botones</a></li>
+                <li><a href="#encabezados">Encabezados</a></li>
                 <li><a href="#tarjetas">Tarjetas</a></li>
                 <li><a href="#tabla">Tabla</a></li>
                 <li><a href="#campos">Campos</a></li>
@@ -85,7 +86,7 @@
             </div>
             <div class="card guia-escala">
                 <div><span class="etiqueta">Antetítulo · 13 px, 600, mayúsculas, 0.08em</span><span class="eyebrow">Recursos Humanos y nómina</span></div>
-                <div><span class="etiqueta">h1 · hasta 52 px, 700, interlineado 1.08</span><h1>Recursos Humanos y nómina en una sola plataforma</h1></div>
+                <div><span class="etiqueta">h1 · hasta 52 px, 700, interlineado 1.08 (aquí se muestra con un div para que la página conserve un solo h1)</span><div role="presentation" style="font-size: clamp(2rem, 1.2rem + 3.4vw, 3.25rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; color: var(--text-primary); text-wrap: balance">Recursos Humanos y nómina en una sola plataforma</div></div>
                 <div><span class="etiqueta">h2 · hasta 30 px, 700</span><h2>Todo lo que tu equipo necesita</h2></div>
                 <div><span class="etiqueta">h3 · 20 px, 600</span><h3>Asistencia en vivo</h3></div>
                 <div><span class="etiqueta">h4 · 17 px, 600</span><h4>Expediente digital</h4></div>
@@ -124,6 +125,21 @@
             <div class="guia-bloque">
                 <h3>Sobre marino (pie)</h3>
                 <div class="guia-oscuro"><a class="btn-primary" href="#botones">Solicita una demo</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="encabezados">
+        <div class="container">
+            <div class="section-header section-header-start">
+                <p class="eyebrow">Encabezados</p>
+                <h2>Encabezado de sección alineado a la izquierda</h2>
+                <p class="lead">Clase <code>.section-header-start</code>; en una página interior, <code>.page-hero-start</code>. Inicio, precios y partners usan la variante alineada a la izquierda. Sin la variante, el encabezado se centra, como en las calculadoras.</p>
+            </div>
+            <div class="section-header">
+                <p class="eyebrow">Por omisión</p>
+                <h2>Encabezado de sección centrado</h2>
+                <p class="lead">Clase <code>.section-header</code> sola.</p>
             </div>
         </div>
     </section>
