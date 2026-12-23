@@ -165,12 +165,13 @@ el punto queda en amarillo y no bloquea.
 Después: logos de clientes, los cinco módulos, la IA y cómo se cobra, asistencia y la reforma de 40 horas,
 cifras, testimonios, quiénes somos y el formulario.
 
-**D23 — Contenido que hay que confirmar.** Se conserva solo lo que Hernán confirme como vigente:
-- Cifras: "+50 empresas", "+5,000 colaboradores", "+10,000 recibos timbrados" y "99.9 % de disponibilidad".
-- Los tres testimonios y los seis logos de clientes.
-- La pestaña Beneficios (seguros, vales flexibles, adelanto de nómina).
-- "Asistencia legal con IA", el bot con más de 1,000 horas de entrenamiento.
-Lo no confirmado se quita; no se publica con una marca de pendiente.
+**D23 — Contenido vigente.** Se conserva solo lo que Hernán confirme como vigente; lo no confirmado se
+quita, no se publica con una marca de pendiente.
+- Confirmado el 2026-12-23, con cifras nuevas: "+100 empresas", "+10,000 colaboradores" y "+50,000 recibos
+  timbrados".
+- Sin confirmar todavía, así que quedan fuera salvo que Hernán diga lo contrario antes de construir el
+  inicio: "99.9 % de disponibilidad", los tres testimonios, los seis logos de clientes, la pestaña
+  Beneficios (seguros, vales flexibles, adelanto de nómina) y "Asistencia legal con IA".
 
 **D24 — Capturas de V2.** Las imágenes de producto se toman de la app de V2 con datos de demostración, no de
 maquetas. Reemplazan a la maqueta dibujada en HTML del inicio actual. Se necesitan unas ocho: tablero,
@@ -321,8 +322,30 @@ Las olas son orden de construcción, no recortes.
 
 ## Preguntas abiertas
 
-- Contenido por confirmar (D23): cuáles cifras, testimonios y logos siguen vigentes, y si la pestaña
-  Beneficios y "Asistencia legal con IA" existen en V2. Lo que Hernán no confirme se quita.
+- Contenido por confirmar (D23): la disponibilidad de 99.9 %, los testimonios, los logos, la pestaña
+  Beneficios y "Asistencia legal con IA". Las tres cifras ya están confirmadas.
 - Datos que solo tiene Hernán: el ID de Google Analytics (D7), el widget de Turnstile (D21) y el visto bueno
   de un abogado a los textos legales (T8).
 - Fecha de publicación de los precios, que es la fecha desde la que aplican a contratos nuevos (D13).
+
+## Tickets
+
+Issues de GitHub, con la etiqueta `ready-for-agent`. La spec es el #31.
+
+| Ticket | Issue | Bloqueado por |
+|---|---|---|
+| 01 `.vercelignore` en `main` y Vercel conectado | #32 | nada |
+| 02 Sistema visual, encabezado y pie | #33 | nada |
+| 03 Cotizador como módulo puro | #34 | nada |
+| 04 `vercel.json`, redirecciones y 404 | #35 | #33 |
+| 05 Página de precios con cotizador | #36 | #33, #34 |
+| 06 Capturas reales del producto | #37 | nada |
+| 07 Inicio nuevo | #38 | #33, #37 |
+| 08 Partners con la lista nueva | #39 | #33 |
+| 09 Calculadoras con piel nueva | #40 | #33 |
+| 10 Aviso de privacidad y términos | #41 | #33 |
+| 11 Cookies, sitemap, robots, imagen y favicon | #42 | #33, #35 |
+| 12 Cierre de la ola 1 | #43 | #32 a #42 |
+| 13 Segunda ola: páginas de módulo y Turnstile | #44 | #38, #43 |
+
+El repo es público: los issues no llevan precios ni datos internos, remiten a las decisiones de esta spec.
