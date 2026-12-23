@@ -65,3 +65,19 @@ test('el aviso de privacidad dirige al formulario de contacto', () => {
   const html = readFileSync(new URL('../aviso-privacidad.html', import.meta.url), 'utf8');
   assert.match(html, /href="index\.html#contact"/);
 });
+
+// Vercel (issue #32): mientras el sitio se muda de GitHub Pages, lo interno tampoco se publica ahí.
+test('.vercelignore deja fuera de Vercel lo que no es el sitio', () => {
+  const ignorados = readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8')
+    .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  const esperados = ['/docs/', '/tests/', '/leads/', '/NaaS Info/', '/NAASV2/', '/Propuestas/', '/.claude/', '/*.md', '/package.json', '/_config.yml', '/CNAME'];
+  for (const e of esperados) assert.ok(ignorados.includes(e), `falta ${e}`);
+});
+
+test('.vercelignore no excluye ninguna página ni recurso del sitio', () => {
+  const ignorados = readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8')
+    .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
+  for (const publico of ['html', 'css', 'js', 'imagenes']) {
+    assert.ok(!ignorados.some((l) => l.replace(/^\/|\/$/g, '') === publico || l.endsWith(`*.${publico}`)), `excluye ${publico}`);
+  }
+});

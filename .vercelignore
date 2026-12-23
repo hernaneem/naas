@@ -1,0 +1,20 @@
+# Lo que Vercel no publica en nominaas.com. El sitio es solo lo que queda fuera de esta lista:
+# las páginas .html, sus .css, js/ e imagenes/.
+# Vercel solo recibe lo que está en git, así que aquí van archivos versionados, no locales.
+
+# Documentación, pruebas y la función de leads (que vive en su propio proyecto de Vercel)
+/docs/
+/tests/
+/leads/
+
+# Material interno: brief, precios internos, propuestas y trabajo de V2
+/NaaS Info/
+/NAASV2/
+/Propuestas/
+/.claude/
+
+# Archivos del repo y de GitHub Pages
+/*.md
+/package.json
+/_config.yml
+/CNAME
