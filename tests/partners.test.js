@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { LISTA_PRECIOS } from '../js/cotizador.js';
 import {
-  NIVELES, modulosDeReferencia, mensualidadCliente, comisionCartera, normalizarEntrada, modeloVista,
+  NIVELES, LIMITES, modulosDeReferencia, mensualidadCliente, comisionCartera, normalizarEntrada, modeloVista,
 } from '../js/partners.js';
 
 const leer = (ruta) => readFileSync(new URL(`../${ruta}`, import.meta.url), 'utf8');
@@ -93,7 +93,7 @@ test('el modelo de vista trae los textos ya formateados en es-MX', () => {
   assert.equal(v.seleccionado.mensual, '$4,312');
   assert.equal(v.clientesTexto, '5 clientes');
   assert.equal(v.colaboradoresTexto, '50 colaboradores');
-  assert.equal(v.mensualidadCliente, '$5,750');
+  assert.equal('mensualidadCliente' in v, false, 'la vista no trae campos que nadie pinta');
   assert.equal(v.aviso, '');
   assert.equal(modeloVista({ clientes: 1, colaboradores: 10 }).clientesTexto, '1 cliente');
   assert.match(modeloVista({ clientes: 1, colaboradores: 10 }).aviso, /50 colaboradores/);
@@ -149,14 +149,45 @@ test('todos los ids que usa js/ui-partners.js existen en el HTML', () => {
   for (const id of ids) assert.match(html, new RegExp(`id="${id}"`), `falta #${id}`);
 });
 
+/** Atributos de la etiqueta <input> con ese id, ya como objeto. */
+function inputPorId(id) {
+  const etiqueta = sinComunes.match(new RegExp(`<input\\b[^>]*\\bid="${id}"[^>]*>`))?.[0];
+  assert.ok(etiqueta, `no hay <input id="${id}">`);
+  return Object.fromEntries([...etiqueta.matchAll(/\b([a-z-]+)="([^"]*)"/g)].map((m) => [m[1], m[2]]));
+}
+
 test('la calculadora tiene deslizadores con etiqueta, grupo de niveles y región en vivo', () => {
   assert.match(sinComunes, /<label for="calc-clientes"/);
   assert.match(sinComunes, /<label for="calc-colaboradores"/);
-  assert.match(sinComunes, /<input[^>]*id="calc-clientes"[^>]*type="range"[^>]*min="1"[^>]*max="30"[^>]*value="5"|<input[^>]*type="range"[^>]*id="calc-clientes"/);
-  assert.match(sinComunes, /min="10"[^>]*max="500"[^>]*step="10"[^>]*value="50"|id="calc-colaboradores"[^>]*min="10"[^>]*max="500"/);
   assert.equal((sinComunes.match(/type="radio" name="calc-nivel"/g) || []).length, 3);
   assert.match(sinComunes, /<fieldset[^>]*>\s*<legend>/);
   assert.match(sinComunes, /aria-live="polite"/);
+});
+
+test('los deslizadores traen name, rango, paso y valor inicial de LIMITES, y usan el componente .rango', () => {
+  for (const [id, nombre, limites] of [['calc-clientes', 'clientes', LIMITES.clientes], ['calc-colaboradores', 'colaboradores', LIMITES.colaboradores]]) {
+    const input = inputPorId(id);
+    assert.equal(input.type, 'range', id);
+    assert.equal(input.name, nombre, id);
+    assert.equal(Number(input.min), limites.min, `${id}: min`);
+    assert.equal(Number(input.max), limites.max, `${id}: max`);
+    assert.equal(Number(input.step), limites.paso, `${id}: step`);
+    assert.equal(Number(input.value), limites.inicial, `${id}: value`);
+    assert.match(input.class, /(?:^|\s)rango(?:\s|$)/, `${id}: clase rango`);
+  }
+});
+
+test('un solo aspecto de deslizador: partners.css no define uno propio y style.css trae .rango con foco visible', () => {
+  assert.doesNotMatch(leer('partners.css'), /slider|type="range"|::-webkit-slider|::-moz-range/);
+  assert.doesNotMatch(html, /partners-slider/);
+  const sistema = leer('style.css');
+  assert.match(sistema, /\.rango\s*\{[^}]*height:\s*44px/);
+  assert.match(sistema, /\.rango:focus-visible\s*\{[^}]*outline:/);
+});
+
+test('el anuncio en vivo está en una región aparte (con retraso), no en el importe que cambia a cada paso', () => {
+  assert.match(sinComunes, /<p class="sr-only" id="calc-resumen-vivo" aria-live="polite" aria-atomic="true"><\/p>/);
+  assert.doesNotMatch(sinComunes, /class="partners-calc-principal"[^>]*aria-live/);
 });
 
 test('el formulario conserva su contrato', () => {

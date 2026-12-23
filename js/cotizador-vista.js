@@ -23,8 +23,17 @@ export const MAX_COTIZABLE = 2000;
 /** Tope de caracteres del campo Mensaje del formulario (el mismo de `maxlength` en el HTML). */
 export const MAX_MENSAJE = 2000;
 
-/** Primera línea del mensaje cuando viaja una cotización. Sirve también para reconocer una anterior. */
+/** Primera línea del mensaje cuando viaja una cotización. */
 const PREFIJO_RESUMEN = 'Cotización: ';
+
+/**
+ * Reconoce la línea completa que `resumenMensaje` genera (con precio o "a cotizar"), y solo esa: un mensaje de
+ * la persona que empiece con "Cotización: quiero…" no coincide y se conserva.
+ */
+const LINEA_RESUMEN = new RegExp(
+  `^${PREFIJO_RESUMEN}[\\d,]+ colaborador(?:es)? ·[^\\n·]+ · pago (?:mensual|anual) · `
+  + '(?:a cotizar|\\$[\\d,]+(?:\\.\\d{2})? al mes más IVA(?: \\(\\$[\\d,]+(?:\\.\\d{2})? al año\\))?(?: \\(mínimo de \\d+ colaboradores\\))?)$',
+);
 
 /** Estado con el que abre la página: 200 colaboradores, plan Operación, pago mensual. */
 export const ESTADO_INICIAL = Object.freeze({
@@ -38,6 +47,9 @@ export const ESTADO_INICIAL = Object.freeze({
 // ---------------------------------------------------------------------------
 const entero = new Intl.NumberFormat('es-MX', { useGrouping: 'always', maximumFractionDigits: 0 });
 const dosDecimales = new Intl.NumberFormat('es-MX', { useGrouping: 'always', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+/** Espacio sin salto: el signo % nunca se separa de su número al partir una línea. */
+const NBSP = '\u00a0';
 
 /** Número entero con separador de miles: 1500 -> "1,500". */
 const num = (n) => entero.format(n);
@@ -61,14 +73,16 @@ const porClave = (lista = LISTA_PRECIOS) => new Map(lista.modulos.map((m) => [m.
 // ---------------------------------------------------------------------------
 
 /**
- * Módulos que de verdad cuentan: los disponibles que son obligatorios o están elegidos, en el orden de la
- * lista de precios. Capacitación (no disponible) se descarta aunque venga, igual que en `cotizar()`.
+ * Módulos que de verdad cuentan: los que `cotizar()` considera (los disponibles que son obligatorios o están
+ * elegidos, en el orden de la lista de precios). Capacitación (no disponible) se descarta aunque venga. Las
+ * claves desconocidas se ignoran aquí (`cotizar()` las rechazaría con un error).
  * @param {string[]} claves
  * @returns {string[]}
  */
 export function modulosEfectivos(claves) {
-  const elegidas = new Set(Array.isArray(claves) ? claves : []);
-  return LISTA_PRECIOS.modulos.filter((m) => m.disponible && (m.obligatorio || elegidas.has(m.clave))).map((m) => m.clave);
+  const conocidas = porClave();
+  const pedidas = (Array.isArray(claves) ? claves : []).filter((c) => conocidas.has(c));
+  return cotizar({ colaboradores: LISTA_PRECIOS.minimoColaboradores, modulos: pedidas }).modulos;
 }
 
 /**
@@ -121,6 +135,7 @@ const AVISO_NUMERO = `Escribe cuántos colaboradores activos tienes, de ${LIMITE
  * - Vacío, texto o no finito: conserva `anterior` (el último valor válido) y avisa.
  * - Decimal: se redondea al entero más cercano.
  * - Fuera de 1 a 20,000: se ajusta al límite.
+ * En los dos últimos casos el aviso es "Ajustamos el número a N.", con el número que quedó.
  * Acepta comas como separador de miles ("1,250").
  * @param {string|number|null|undefined} entrada
  * @param {number} anterior último valor válido
@@ -139,12 +154,12 @@ export function normalizarColaboradores(entrada, anterior = ESTADO_INICIAL.colab
   let aviso = '';
   if (redondeado < LIMITES.colaboradoresMin) {
     valor = LIMITES.colaboradoresMin;
-    aviso = `El mínimo es ${LIMITES.colaboradoresMin} colaborador. Ajustamos el número.`;
+    aviso = `Ajustamos el número a ${num(valor)}.`;
   } else if (redondeado > LIMITES.colaboradoresMax) {
     valor = LIMITES.colaboradoresMax;
-    aviso = `El máximo del cotizador es ${num(LIMITES.colaboradoresMax)} colaboradores. Ajustamos el número.`;
+    aviso = `Ajustamos el número a ${num(valor)}.`;
   } else if (redondeado !== numero) {
-    aviso = `Usamos números enteros: ajustamos el valor a ${num(valor)}.`;
+    aviso = `Ajustamos el número a ${num(valor)}.`;
   }
   return { valor, valido: true, ajustado: valor !== numero, aviso };
 }
@@ -173,8 +188,8 @@ function nombreSeleccion(claves) {
 /** Texto de un tramo del desglose: "350 colab. × $86.25 · tramo 151 a 500, 25 % menos". */
 function textoTramo(tramo) {
   const rango = tramo.hasta === null ? `${num(tramo.desde)} en adelante` : `${num(tramo.desde)} a ${num(tramo.hasta)}`;
-  const menos = tramo.factor < 1 ? `, ${porcentajeMenos(tramo.factor)} % menos` : '';
-  return `${tramo.colaboradores} colab. × ${pesosPersona(tramo.precioPorPersona)} · tramo ${rango}${menos}`;
+  const menos = tramo.factor < 1 ? `, ${porcentajeMenos(tramo.factor)}${NBSP}% menos` : '';
+  return `${num(tramo.colaboradores)} colab. × ${pesosPersona(tramo.precioPorPersona)} · tramo ${rango}${menos}`;
 }
 
 const FRASE_HABLEMOS = `Con más de ${num(MAX_COTIZABLE)} colaboradores armamos una propuesta a tu medida.`;
@@ -209,26 +224,28 @@ export function construirVista(estado) {
     filas.push({
       tipo: 'descuento',
       concepto: 'Descuento por pago anual',
-      importe: `−${Math.round(LISTA_PRECIOS.descuentoAnual * 100)} %`,
+      importe: `−${Math.round(LISTA_PRECIOS.descuentoAnual * 100)}${NBSP}%`,
     });
   }
 
   const totalTexto = pesos(mensualEquivalente);
+  const notaMinimo = cot.aplicoMinimo ? `La mensualidad mínima equivale a ${LISTA_PRECIOS.minimoColaboradores} colaboradores.` : '';
   return {
     ...base,
     modo: 'total',
     totalTexto,
     totalUnidad: 'MXN al mes, más IVA',
     totalAnualTexto: anual ? `${pesos(cot.totalAnual)} al año, en un solo pago, más IVA` : '',
-    promedioTexto: `${pesosPersona(cot.precioEfectivoPorColaborador)} por colaborador, en promedio`,
+    // Con el mínimo aplicado el promedio sería engañoso (se paga la mensualidad mínima): no se muestra.
+    promedioTexto: cot.aplicoMinimo ? '' : `${pesosPersona(cot.precioEfectivoPorColaborador)} por colaborador, en promedio`,
     listaTexto: `Precio de lista: ${pesosPersona(cot.precioListaPorPersona)} por colaborador`,
     filas,
-    notaMinimo: cot.aplicoMinimo ? `La mensualidad mínima equivale a ${LISTA_PRECIOS.minimoColaboradores} colaboradores.` : '',
+    notaMinimo,
     creditos: cot.creditosIA,
     creditosTexto: cot.creditosIA > 0
       ? `${num(cot.creditosIA)} créditos al mes, para analizar CVs.`
       : 'Agrega Talento para recibir créditos de IA cada mes.',
-    resumenVivo: `${base.colaboradoresTexto}, ${planTexto(modulos)}, pago ${estado.ciclo}: ${totalTexto} al mes, más IVA.`,
+    resumenVivo: `${base.colaboradoresTexto}, ${planTexto(modulos)}, pago ${estado.ciclo}: ${totalTexto} al mes, más IVA.${notaMinimo ? ` ${notaMinimo}` : ''}`,
   };
 }
 
@@ -244,7 +261,7 @@ function planTexto(modulos) {
 /**
  * Resumen de una línea de la cotización, para escribirlo en el mensaje del formulario.
  * Ej.: "Cotización: 250 colaboradores · Suite · pago mensual · $25,875 al mes más IVA".
- * Con más de 2,000 colaboradores no hay precio: "· a cotizar".
+ * Con más de 2,000 colaboradores no hay precio: "Cotización: 3,500 colaboradores · Suite · pago mensual · a cotizar".
  * @param {{colaboradores: number, modulos: string[], ciclo: 'mensual'|'anual'}} estado
  * @returns {string}
  */
@@ -254,7 +271,7 @@ export function resumenMensaje(estado) {
   const pago = `pago ${estado.ciclo}`;
 
   if (estado.colaboradores > MAX_COTIZABLE) {
-    return `${PREFIJO_RESUMEN}más de ${num(MAX_COTIZABLE)} colaboradores · ${seleccion} · ${pago} · a cotizar`;
+    return `${PREFIJO_RESUMEN}${textoColaboradores(estado.colaboradores)} · ${seleccion} · ${pago} · a cotizar`;
   }
 
   const vista = construirVista(estado);
@@ -268,7 +285,7 @@ export function resumenMensaje(estado) {
 /**
  * Mezcla el resumen con lo que la persona ya escribió en el mensaje, sin borrarle nada suyo:
  * - mensaje vacío: queda solo el resumen;
- * - empieza con una cotización anterior ("Cotización: …"): se sustituye esa primera línea;
+ * - su primera línea es una cotización anterior (la que genera `resumenMensaje`): se sustituye esa línea;
  * - si no: el resumen va antepuesto, en su propia línea.
  * Si no cabe en `max`, se recorta el texto de la persona, nunca la cotización.
  * @param {string|undefined} mensaje contenido actual del campo
@@ -279,10 +296,9 @@ export function resumenMensaje(estado) {
 export function fusionarResumen(mensaje, resumen, max = MAX_MENSAJE) {
   const actual = String(mensaje ?? '');
   let resto = actual;
-  if (actual.startsWith(PREFIJO_RESUMEN)) {
-    const salto = actual.indexOf('\n');
-    resto = salto === -1 ? '' : actual.slice(salto + 1);
-  }
+  const salto = actual.indexOf('\n');
+  const primera = salto === -1 ? actual : actual.slice(0, salto);
+  if (LINEA_RESUMEN.test(primera)) resto = salto === -1 ? '' : actual.slice(salto + 1);
   if (resto.trim() === '') return resumen.slice(0, max);
   const cabeza = `${resumen}\n`;
   const lugar = max - cabeza.length;

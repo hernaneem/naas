@@ -219,9 +219,62 @@ describe('texto que exige la spec', () => {
     assert.doesNotMatch(html, /id="comparison"|id="roi"/);
   });
 
-  test('una sola h1 y las secciones llevan un título propio', () => {
+  test('una sola h1 y cada sección del contenido tiene su encabezado, con un id al que apunta aria-labelledby', () => {
     assert.equal((html.match(/<h1\b/g) || []).length, 1);
     assert.match(elemento(html, '<h1'), /Paga solo los módulos que usas/);
+    const principal = html.slice(html.indexOf('<main'), html.indexOf('</main>'));
+    const secciones = [...principal.matchAll(/<section\b([^>]*)>/g)];
+    assert.ok(secciones.length >= 6, `solo ${secciones.length} secciones`);
+    for (const [apertura, atributos] of secciones) {
+      const desde = principal.indexOf(apertura);
+      const cuerpo = principal.slice(desde, principal.indexOf('</section>', desde));
+      const encabezado = cuerpo.match(/<h[12]\b[^>]*>([\s\S]*?)<\/h[12]>/);
+      assert.ok(encabezado, `sección sin encabezado: ${apertura}`);
+      assert.ok(sinEtiquetas(encabezado[1]).length > 0, `encabezado vacío en ${apertura}`);
+      const etiquetada = atributos.match(/aria-labelledby="([^"]+)"/)?.[1];
+      if (etiquetada) assert.match(cuerpo, new RegExp(`<h[12]\\b[^>]*\\bid="${etiquetada}"`), `aria-labelledby="${etiquetada}" no apunta a un encabezado`);
+    }
+  });
+});
+
+describe('detalles de la ronda de revisión', () => {
+  test('el porcentaje nunca se separa de su número (15&nbsp;%, 25&nbsp;%…) ni en el HTML ni en el texto que arma el script', () => {
+    assert.doesNotMatch(html.slice(html.indexOf('<main'), html.indexOf('</main>')), /\d %/);
+    assert.match(readFileSync(new URL('../js/cotizador-vista.js', import.meta.url), 'utf8'), /NBSP/);
+  });
+  test('el texto usa el mismo verbo que los botones: "agrega o quita módulos"', () => {
+    assert.ok(texto.includes('agrega o quita módulos'));
+    assert.doesNotMatch(texto, /prende|apaga/i);
+  });
+  test('los tres deslizadores del sitio usan el componente .rango de style.css', () => {
+    assert.match(elemento(html, 'id="cot-deslizador"'), /class="rango"/);
+    assert.doesNotMatch(css, /\.cot-deslizador\s*[{,:]/);
+    assert.match(leer('style.css'), /\.rango\s*\{/);
+  });
+  test('barra fija del teléfono: total, liga "Ver desglose" a la tarjeta, oculta por defecto y sin duplicar el anuncio', () => {
+    const barra = elemento(html, 'id="cot-barra"');
+    assert.match(barra.slice(0, barra.indexOf('>')), /\bhidden\b/);
+    assert.match(elemento(barra, 'class="cot-barra-texto"'), /aria-hidden="true"/);
+    const liga = elemento(barra, 'class="cot-barra-liga"');
+    assert.match(liga, /href="#cot-resultado"/);
+    assert.match(sinEtiquetas(liga), /Ver desglose/);
+    assert.doesNotMatch(barra, /aria-live/);
+    assert.match(css, /\.cot-barra\s*\{[^}]*position:\s*fixed/);
+    assert.match(css, /\.cot-barra\s*\{[^}]*env\(safe-area-inset-bottom\)/);
+    assert.match(css, /@media \(min-width: 960px\)\s*\{\s*\.cot-barra\s*\{\s*display:\s*none/);
+  });
+  test('comparación de planes en teléfono: primera columna fija y angosta; tablas cortas con menos relleno', () => {
+    const movil = css.slice(css.indexOf('@media (max-width: 639px)'));
+    assert.match(movil, /\.tabla-planes tbody th\s*\{[^}]*position:\s*sticky;[^}]*left:\s*0/);
+    assert.match(movil, /width:\s*9rem/);
+    assert.match(movil, /\.ia-tarjeta \.tabla td\s*\{[^}]*padding-inline/);
+  });
+  test('las tarjetas de plan sin elegir usan el borde de control, y la fila de la etiqueta tiene la misma altura', () => {
+    assert.match(css, /\.plan-card\s*\{[^}]*border-color:\s*var\(--border-control\)/);
+    assert.match(css, /\.plan-etiqueta\s*\{[^}]*min-height:/);
+  });
+  test('los créditos de IA tienen el mismo tamaño de texto que el resto de la tarjeta (15 px)', () => {
+    assert.match(css, /#cot-creditos\s*\{[^}]*font-size:\s*0\.9375rem/);
   });
 });
 

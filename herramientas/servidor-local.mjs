@@ -2,6 +2,8 @@
 // Servidor estático local que imita a Vercel para revisar el sitio antes de publicar.
 //   /          sirve index.html
 //   /precios   sirve precios.html (direcciones limpias)
+//   /precios/  redirige (308) a /precios, como Vercel con trailingSlash: false
+//   Las rutas distinguen mayúsculas y minúsculas aunque el disco no (macOS): /Precios y /DOCS/... dan 404
 //   inexistente -> 404.html con estado 404 si existe; si no, un 404 simple
 // Aplica lo mismo que vercel.json: las redirecciones (308) y las cabeceras (seguridad y caché).
 // No sirve vercel.json ni lo que .vercelignore excluye (responden 404), igual que Vercel.
@@ -9,7 +11,7 @@
 // No sale de la raíz del repo ni sirve archivos ocultos (.git, .vercelignore...). Sin dependencias.
 // Uso: npm run servir   (puerto 4173, o el de la variable PUERTO); npm run servir -- --con-herramientas
 import { createServer } from 'node:http';
-import { existsSync, readFileSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { extname, join, resolve, sep, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -37,6 +39,24 @@ const TIPOS = {
 const esArchivo = (ruta) => existsSync(ruta) && statSync(ruta).isFile();
 
 /**
+ * ¿La ruta pedida es el archivo con sus mayúsculas y minúsculas exactas? En macOS (y Windows) el disco no distingue
+ * mayúsculas: sin esta comprobación "/DOCS/HANDOFF.md" encontraría docs/HANDOFF.md y saltaría la lista de ignorados,
+ * y "/Precios" serviría la página que Vercel (Linux) no encuentra. Solo rechaza cuando la ruta real difiere en
+ * mayúsculas; un enlace simbólico con otro nombre no se toca.
+ * @param {string} base raíz del sitio, absoluta
+ * @param {string} candidato archivo o carpeta absoluta dentro de la raíz
+ */
+function mismaMayuscula(base, candidato) {
+  try {
+    const esperada = join(realpathSync.native(base), candidato.slice(base.length));
+    const real = realpathSync.native(candidato);
+    return real === esperada || real.toLowerCase() !== esperada.toLowerCase();
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Decide qué archivo sirve una dirección, o null si no hay.
  * @param {string} raiz carpeta del sitio
  * @param {string} direccion lo que llega en la petición (con o sin query)
@@ -55,9 +75,14 @@ export function resolverArchivo(raiz, direccion) {
   if (destino !== base && !destino.startsWith(base + sep)) return null; // no salir de la raíz
   if (destino.slice(base.length).split(sep).some((parte) => parte.startsWith('.'))) return null; // archivos ocultos
   if (destino === base) return esArchivo(join(base, 'index.html')) ? join(base, 'index.html') : null;
-  if (esArchivo(destino)) return destino;
-  if (esArchivo(`${destino}.html`)) return `${destino}.html`; // dirección limpia
-  if (existsSync(destino) && statSync(destino).isDirectory() && esArchivo(join(destino, 'index.html'))) return join(destino, 'index.html');
+  const candidatos = [
+    destino,
+    `${destino}.html`, // dirección limpia
+    existsSync(destino) && statSync(destino).isDirectory() ? join(destino, 'index.html') : null,
+  ];
+  for (const candidato of candidatos) {
+    if (candidato && esArchivo(candidato) && mismaMayuscula(base, candidato)) return candidato;
+  }
   return null;
 }
 
@@ -138,6 +163,8 @@ function estaIgnorado(raiz, relativa, conHerramientas) {
 export function resolverRuta(raiz, direccion, { config = cargarConfiguracion(raiz), conHerramientas = false } = {}) {
   const base = resolve(raiz);
   const { ruta, query } = partir(direccion);
+  // trailingSlash: false en vercel.json: una diagonal final se quita con un 308 (la raíz "/" no)
+  if (ruta.length > 1 && ruta.endsWith('/')) return { tipo: 'redireccion', estado: 308, destino: `${ruta.replace(/\/+$/, '') || '/'}${query}` };
   const regla = (config.redirects ?? []).find((r) => r.source === ruta);
   if (regla) return { tipo: 'redireccion', estado: regla.permanent === false ? 307 : 308, destino: `${regla.destination}${query}` };
   const pagina404 = join(base, '404.html');

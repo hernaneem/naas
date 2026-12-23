@@ -27,6 +27,8 @@ if (app) {
   const detalle = $('cot-detalle');
   const hablemos = $('cot-hablemos');
   const resumenVivo = $('cot-resumen-vivo');
+  const promedio = $('cot-promedio');
+  const barra = $('cot-barra');
   const botonesModulo = [...document.querySelectorAll('[data-modulo]')];
   const botonesPlan = [...document.querySelectorAll('[data-plan]')];
 
@@ -96,7 +98,8 @@ if (app) {
       poner($('cot-total-unidad'), vista.totalUnidad);
       poner($('cot-anual-total'), vista.totalAnualTexto);
       mostrar($('cot-anual-total'), Boolean(vista.totalAnualTexto));
-      poner($('cot-promedio'), vista.promedioTexto);
+      poner(promedio, vista.promedioTexto);
+      mostrar(promedio, Boolean(vista.promedioTexto)); // con el mínimo no hay promedio que mostrar
       poner($('cot-lista'), vista.listaTexto);
       pintarFilas(vista.filas);
       poner($('cot-creditos'), vista.creditosTexto);
@@ -104,6 +107,9 @@ if (app) {
       poner($('cot-hablemos-titulo'), vista.titulo);
       poner($('cot-hablemos-frase'), vista.frase);
     }
+    // Barra fija del teléfono: repite el total, o "Hablemos" arriba de 2,000
+    poner($('cot-barra-monto'), modoTotal ? vista.totalTexto : vista.titulo);
+    mostrar($('cot-barra-unidad'), modoTotal);
     anunciar(vista.resumenVivo);
   }
 
@@ -118,13 +124,18 @@ if (app) {
     pintar();
   });
 
+  /**
+   * Al salir del campo el navegador dispara `change` (si se editó) y luego `blur`. Corrige el valor y, solo si
+   * hubo algo que decir, pone el aviso. Un `blur` que ya encuentra el valor corregido no trae aviso y NO lo
+   * borra: el aviso se quita cuando la persona vuelve a escribir o mueve el deslizador. El valor que queda
+   * siempre es válido, así que el campo nunca se marca como inválido.
+   */
   function alSalirDelCampo() {
-    const { valor, valido, aviso: texto } = normalizarColaboradores(campo.value, estado.colaboradores);
+    const { valor, aviso: texto } = normalizarColaboradores(campo.value, estado.colaboradores);
     estado = { ...estado, colaboradores: valor };
     campo.value = String(valor);
-    poner(aviso, texto);
-    if (texto) campo.setAttribute('aria-invalid', 'true');
-    else campo.removeAttribute('aria-invalid');
+    if (texto) poner(aviso, texto);
+    campo.removeAttribute('aria-invalid');
     pintar();
   }
   campo.addEventListener('change', alSalirDelCampo);
@@ -156,6 +167,35 @@ if (app) {
     pintar();
   });
 
+  // --- Barra fija con el total (teléfono) ---
+  // Visible solo si: la pantalla es angosta (la tarjeta del total no acompaña el desplazamiento), la sección del
+  // cotizador está en pantalla, la tarjeta del total no se ve y no hay banner de cookies (se encimarían).
+  // Sin IntersectionObserver (navegadores muy viejos) la barra simplemente no aparece.
+  function conectarBarra() {
+    if (!barra || typeof window === 'undefined' || !window.matchMedia || typeof IntersectionObserver === 'undefined') return;
+    const angosto = window.matchMedia('(max-width: 959px)');
+    const estadoBarra = { seccion: false, tarjeta: true };
+    const hayBanner = () => Boolean(document.querySelector('[data-banner-cookies]'));
+    function actualizar() {
+      mostrar(barra, angosto.matches && estadoBarra.seccion && !estadoBarra.tarjeta && !hayBanner());
+    }
+    // 64 px de arriba: encabezado fijo; 76 px de abajo: lo que ocupa la propia barra.
+    const margen = '-64px 0px -76px 0px';
+    const observar = (id, clave, opciones) => {
+      const nodo = $(id);
+      if (!nodo) return;
+      new IntersectionObserver(([entrada]) => {
+        estadoBarra[clave] = entrada.isIntersecting;
+        actualizar();
+      }, opciones).observe(nodo);
+    };
+    observar('cotizador', 'seccion', { rootMargin: margen });
+    observar('cot-resultado', 'tarjeta', { rootMargin: margen });
+    angosto.addEventListener('change', actualizar);
+    // El banner de cookies se agrega y se quita del <body>: la barra cede el lugar mientras esté.
+    if (typeof MutationObserver !== 'undefined') new MutationObserver(actualizar).observe(document.body, { childList: true });
+  }
+
   // --- D20: "Solicita una demo" escribe la cotización en el mensaje del formulario ---
   // El clic sigue su camino: formulario-lead.js (a nivel de documento) lo lleva al formulario y lo enfoca.
   $('cot-demo').addEventListener('click', () => {
@@ -165,6 +205,8 @@ if (app) {
     mensaje.value = fusionarResumen(mensaje.value, resumenMensaje(estado), tope);
     mensaje.dispatchEvent(new Event('input', { bubbles: true }));
   });
+
+  conectarBarra();
 
   // Los atajos de plan (otra sección) y el cotizador existen solo con JavaScript: sin él queda el aviso del <noscript>.
   for (const elemento of document.querySelectorAll('[data-requiere-js]')) elemento.hidden = false;

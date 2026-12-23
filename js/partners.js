@@ -96,7 +96,7 @@ const entero = new Intl.NumberFormat('es-MX');
 /**
  * Modelo de vista: todo el texto que pinta la calculadora, ya formateado en es-MX.
  * @returns {{clientes: number, colaboradores: number, clientesTexto: string, colaboradoresTexto: string,
- *   mensualidadCliente: string, aviso: string,
+ *   aviso: string,
  *   niveles: {clave: string, nombre: string, porcentaje: number, porcentajeTexto: string,
  *             mensual: string, anual: string, seleccionado: boolean}[],
  *   seleccionado: object}}
@@ -121,7 +121,6 @@ export function modeloVista(entrada = {}, lista = LISTA_PRECIOS) {
     colaboradores,
     clientesTexto: `${entero.format(clientes)} ${clientes === 1 ? 'cliente' : 'clientes'}`,
     colaboradoresTexto: `${entero.format(colaboradores)} colaboradores`,
-    mensualidadCliente: moneda.format(base.mensualidadCliente),
     aviso: base.aplicoMinimo
       ? `Con menos de ${lista.minimoColaboradores} colaboradores cada cliente paga la mensualidad mínima, la de ${lista.minimoColaboradores}.`
       : '',

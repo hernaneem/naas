@@ -18,7 +18,7 @@ const config = JSON.parse(leer('vercel.json'));
 const ignorados = () => leer('.vercelignore').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 
 test('.vercelignore excluye todo lo de T6 y también herramientas/', () => {
-  const esperados = ['/docs/', '/tests/', '/leads/', '/herramientas/', '/NaaS Info/', '/NAASV2/', '/Propuestas/', '/.claude/', '/*.md', '/package.json', '/_config.yml', '/CNAME'];
+  const esperados = ['/docs/', '/tests/', '/leads/', '/herramientas/', '/NaaS Info/', '/NAASV2/', '/Propuestas/', '/.claude/', '/.worktrees/', '/.scratch/', '/*.md', '/package.json', '/_config.yml', '/CNAME'];
   for (const e of esperados) assert.ok(ignorados().includes(e), `falta ${e}`);
 });
 
@@ -260,4 +260,24 @@ test('servidor: cabeceras por ruta (las seis para todas, caché larga para fuent
   assert.equal(cabecerasPara(conf, '/imagenes/logos/naas-logo.svg')['Cache-Control'], 'public, max-age=2592000');
   assert.ok(cabecerasPara(conf, '/fuentes/inter-latin.woff2?v=1')['X-Frame-Options'], 'las globales también aplican a los recursos');
   assert.equal(cabecerasPara(conf, '/fuentesx')['Cache-Control'], undefined);
+});
+
+// ---------------------------------------------------------------------------
+// Ronda R1 (D1): mayúsculas y diagonal final, como Vercel
+// ---------------------------------------------------------------------------
+test('servidor: la ruta pedida debe coincidir con el archivo con mayúsculas y minúsculas (en macOS no se salta lo ignorado)', () => {
+  for (const d of ['/DOCS/HANDOFF.md', '/Package.json', '/VERCEL.JSON', '/Precios', '/PRECIOS', '/Index.html', '/STYLE.css', '/Imagenes/logos/naas-logo.svg', '/imagenes/LOGOS/naas-logo.svg', '/Docs/HANDOFF.md', '/TESTS/vercel.test.js']) {
+    assert.equal(ruta(d).tipo, 'no-encontrado', `${d} no debe servirse`);
+  }
+  assert.equal(archivoDe(ruta('/precios')), 'precios.html');
+  assert.equal(archivoDe(ruta('/style.css')), 'style.css');
+  assert.equal(archivoDe(ruta('/imagenes/logos/naas-logo.svg')), 'imagenes/logos/naas-logo.svg');
+});
+
+test('servidor: una diagonal final redirige (308) a la dirección sin ella, conservando la query; la raíz no', () => {
+  assert.deepEqual({ tipo: ruta('/precios/').tipo, estado: ruta('/precios/').estado, destino: ruta('/precios/').destino }, { tipo: 'redireccion', estado: 308, destino: '/precios' });
+  assert.equal(ruta('/precios/?utm_source=x').destino, '/precios?utm_source=x');
+  assert.equal(ruta('/partners//').destino, '/partners');
+  assert.equal(ruta('/').tipo, 'archivo');
+  assert.equal(ruta('/?a=1').tipo, 'archivo');
 });

@@ -13,6 +13,7 @@ import {
   conCiclo,
   elegirPlan,
   fusionarResumen,
+  modulosEfectivos,
   normalizarColaboradores,
   resumenMensaje,
   valorDeslizador,
@@ -51,6 +52,18 @@ describe('criterio 3: menos de 50 colaboradores', () => {
     assert.equal(v.totalTexto, '$5,750');
     assert.equal(v.filas[0].concepto.startsWith('50 colab.'), true);
   });
+  test('con el mínimo no se dice un promedio por colaborador (se paga la mensualidad mínima)', () => {
+    assert.equal(construirVista(estado(10)).promedioTexto, '');
+    assert.equal(construirVista(estado(49)).promedioTexto, '');
+    assert.match(construirVista(estado(50)).promedioTexto, /^\$\d+\.\d{2} por colaborador, en promedio$/);
+  });
+  test('el resumen que se anuncia incluye la nota del mínimo cuando aplica', () => {
+    assert.equal(
+      construirVista(estado(10)).resumenVivo,
+      '10 colaboradores, plan Suite, pago mensual: $5,750 al mes, más IVA. La mensualidad mínima equivale a 50 colaboradores.',
+    );
+    assert.equal(construirVista(estado(250)).resumenVivo.includes('mínima'), false);
+  });
   test('con 50 o más no hay nota', () => {
     assert.equal(construirVista(estado(50)).notaMinimo, '');
     assert.equal(construirVista(estado(300)).notaMinimo, '');
@@ -64,16 +77,21 @@ describe('criterio 4: 800 colaboradores', () => {
     assert.equal(tramos.length, 3);
     assert.deepEqual(tramos.map((f) => f.concepto), [
       '150 colab. × $115.00 · tramo 1 a 150',
-      '350 colab. × $86.25 · tramo 151 a 500, 25 % menos',
-      '300 colab. × $74.75 · tramo 501 a 1,500, 35 % menos',
+      '350 colab. × $86.25 · tramo 151 a 500, 25\u00a0% menos',
+      '300 colab. × $74.75 · tramo 501 a 1,500, 35\u00a0% menos',
     ]);
     assert.deepEqual(tramos.map((f) => f.importe), ['$17,250', '$30,187.50', '$22,425']);
     assert.equal(v.totalTexto, '$69,862.50');
   });
+  test('los colaboradores de cada tramo llevan separador de miles', () => {
+    const tramos = construirVista(estado(2000)).filas.filter((f) => f.tipo === 'tramo');
+    assert.equal(tramos[2].concepto, '1,000 colab. × $74.75 · tramo 501 a 1,500, 35\u00a0% menos');
+    assert.match(tramos[3].concepto, /^500 colab\. /);
+  });
   test('el último tramo dice "en adelante"', () => {
     const tramos = construirVista(estado(2000)).filas.filter((f) => f.tipo === 'tramo');
     assert.equal(tramos.length, 4);
-    assert.match(tramos[3].concepto, /tramo 1,501 en adelante, 45 % menos$/);
+    assert.match(tramos[3].concepto, /tramo 1,501 en adelante, 45\u00a0% menos$/);
   });
 });
 
@@ -93,7 +111,7 @@ describe('criterio 5: elegir un plan', () => {
       assert.equal(v.planElegido, plan.clave);
     }
   });
-  test('el plan elegido se deriva de los módulos: al quitar uno deja de haber plan', () => {
+  test('el plan elegido se deriva de los módulos: Operación sin Asistencia es Nómina y sin Nómina ya no hay plan', () => {
     const e = alternarModulo(ESTADO_INICIAL, 'asistencia'); // Operación sin Asistencia = plan Nómina
     assert.equal(construirVista(e).planElegido, 'nomina');
     const e2 = alternarModulo(e, 'nomina'); // solo Plataforma: ningún plan
@@ -177,7 +195,7 @@ describe('pago anual', () => {
   test('el desglose queda a precio de lista por tramo y suma la fila del descuento', () => {
     const v = construirVista(estado(250, SUITE, 'anual'));
     const descuento = v.filas.find((f) => f.tipo === 'descuento');
-    assert.deepEqual(descuento, { tipo: 'descuento', concepto: 'Descuento por pago anual', importe: '−15 %' });
+    assert.deepEqual(descuento, { tipo: 'descuento', concepto: 'Descuento por pago anual', importe: '−15\u00a0%' });
     assert.equal(v.filas.filter((f) => f.tipo === 'tramo').length, 2);
   });
   test('en mensual no hay total del año ni fila de descuento', () => {
@@ -210,8 +228,9 @@ describe('criterio 7: resumen para el mensaje del formulario', () => {
   test('con el mínimo lo dice', () => {
     assert.match(resumenMensaje(estado(30)), /^Cotización: 30 colaboradores · Suite · pago mensual · \$5,750 al mes más IVA \(mínimo de 50 colaboradores\)$/);
   });
-  test('más de 2,000: a cotizar', () => {
-    assert.equal(resumenMensaje(estado(3500)), 'Cotización: más de 2,000 colaboradores · Suite · pago mensual · a cotizar');
+  test('más de 2,000: lleva el número real y dice a cotizar', () => {
+    assert.equal(resumenMensaje(estado(3500)), 'Cotización: 3,500 colaboradores · Suite · pago mensual · a cotizar');
+    assert.equal(resumenMensaje(estado(20000)), 'Cotización: 20,000 colaboradores · Suite · pago mensual · a cotizar');
   });
   test('un colaborador va en singular', () => {
     assert.match(resumenMensaje(estado(1)), /^Cotización: 1 colaborador · /);
@@ -235,6 +254,18 @@ describe('fusionar el resumen con el mensaje que ya hay', () => {
   });
   test('si solo había una cotización anterior, queda la nueva', () => {
     assert.equal(fusionarResumen(R1, R2), R2);
+  });
+  test('un mensaje de la persona que empieza con "Cotización:" no es una cotización anterior: se conserva', () => {
+    const suyo = 'Cotización: quiero saber si incluye el timbrado\ny también el IDSE.';
+    assert.equal(fusionarResumen(suyo, R1), `${R1}\n${suyo}`);
+    assert.equal(fusionarResumen('Cotización: ', R1), `${R1}\nCotización: `);
+  });
+  test('reconoce todas las formas de la línea que genera resumenMensaje (mínimo, anual, a cotizar)', () => {
+    const nueva = 'Cotización: 120 colaboradores · Suite · pago mensual · $12,000 al mes más IVA';
+    for (const e of [estado(30), estado(250, SUITE, 'anual'), estado(3500), estado(120, ['plataforma', 'talento']), estado(1)]) {
+      const linea = resumenMensaje(e);
+      assert.equal(fusionarResumen(`${linea}\nNota.`, nueva), `${nueva}\nNota.`, linea);
+    }
   });
   test('es idempotente: aplicarlo dos veces da lo mismo', () => {
     const una = fusionarResumen('Hola', R1);
@@ -295,6 +326,28 @@ describe('entrada de colaboradores', () => {
       const { valor } = norm(x);
       assert.doesNotThrow(() => cotizar({ colaboradores: valor, modulos: SUITE }), String(x));
     }
+  });
+});
+
+describe('avisos del ajuste del campo de colaboradores', () => {
+  test('dicen a qué número se ajustó, sin hablar del "mínimo" del cobro', () => {
+    assert.equal(normalizarColaboradores('0').aviso, 'Ajustamos el número a 1.');
+    assert.equal(normalizarColaboradores('-4').aviso, 'Ajustamos el número a 1.');
+    assert.equal(normalizarColaboradores('99999').aviso, 'Ajustamos el número a 20,000.');
+    assert.equal(normalizarColaboradores('120.6').aviso, 'Ajustamos el número a 121.');
+    assert.equal(normalizarColaboradores('1,250').aviso, '');
+  });
+});
+
+describe('módulos efectivos', () => {
+  test('salen de lo que cotizar() cuenta: obligatorios, elegidos y disponibles, en orden de la lista', () => {
+    assert.deepEqual(modulosEfectivos(['talento', 'nomina']), ['plataforma', 'nomina', 'talento']);
+    assert.deepEqual(modulosEfectivos([]), ['plataforma']);
+    assert.deepEqual(modulosEfectivos(['capacitacion', 'nomina', 'nomina']), ['plataforma', 'nomina']);
+  });
+  test('una clave desconocida o una entrada que no es lista se ignora sin error', () => {
+    assert.deepEqual(modulosEfectivos(['nomina', 'no-existe']), ['plataforma', 'nomina']);
+    assert.deepEqual(modulosEfectivos(undefined), ['plataforma']);
   });
 });
 

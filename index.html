@@ -25,7 +25,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
-    <link rel="stylesheet" href="/leads.css?v=20261025">
+    <link rel="stylesheet" href="/leads.css?v=20261223">
     <link rel="stylesheet" href="/inicio.css">
     <script src="/banner-cookies.js" data-ga4-id="" defer></script>
 </head>
@@ -80,7 +80,7 @@
             <div class="container">
                 <div class="section-header section-header-start">
                     <span class="eyebrow">La plataforma</span>
-                    <h2 id="modulos-titulo">Cinco módulos sobre una misma base</h2>
+                    <h2 id="modulos-titulo">Una base de RH y los módulos que necesites</h2>
                     <p class="lead">Empieza con la Plataforma de RH y suma los módulos que tu empresa necesite. Todos usan la misma información de tu gente.</p>
                 </div>
                 <div class="inicio-modulos">
@@ -170,7 +170,7 @@
                     </div>
                     <div>
                         <dt>Incluido en la plataforma</dt>
-                        <dd>Redactar vacantes, cargar tu plantilla y leer tu constancia fiscal no tienen costo adicional.</dd>
+                        <dd>Redactar vacantes, cargar a tu plantilla y leer tu constancia fiscal no gastan créditos.</dd>
                     </div>
                     <div>
                         <dt>El análisis de CV usa créditos</dt>
@@ -225,53 +225,58 @@
         </section>
 
         <!-- Formulario -->
-        <section id="contact" class="section section-alt cta-section" aria-labelledby="contacto-titulo">
+        <section id="contact" class="section section-alt cta-section cta-section-columnas" aria-labelledby="contacto-titulo">
             <div class="container">
-                <span class="eyebrow">Solicita una demo</span>
-                <h2 id="contacto-titulo">Cuéntanos de tu empresa</h2>
-                <p>Te contactamos para conocer cómo llevas hoy tus procesos de Recursos Humanos y nómina, y para agendar una demo.</p>
-                <form id="formulario-lead" class="lead-form" novalidate>
-                    <div class="lead-field">
-                        <label for="lead-nombre">Nombre</label>
-                        <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                <div class="cta-texto">
+                    <span class="eyebrow">Solicita una demo</span>
+                    <h2 id="contacto-titulo">Cuéntanos de tu empresa</h2>
+                    <p>Te contactamos para conocer cómo llevas hoy tus procesos de Recursos Humanos y nómina, y para agendar una demo.</p>
+                    <div class="cta-contact-info">
+                        <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></p>
                     </div>
-                    <div class="lead-field">
-                        <label for="lead-empresa">Empresa</label>
-                        <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-correo">Correo de trabajo</label>
-                        <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-whatsapp">WhatsApp</label>
-                        <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
-                    </div>
-                    <div class="lead-field lead-field-wide">
-                        <label for="lead-colaboradores">Número de colaboradores</label>
-                        <select id="lead-colaboradores" name="colaboradores" required>
-                            <option value="">Selecciona</option>
-                            <option value="1–50">1–50</option>
-                            <option value="51–200">51–200</option>
-                            <option value="201–1000">201–1000</option>
-                            <option value="Más de 1000">Más de 1000</option>
-                        </select>
-                    </div>
-                    <div class="lead-field lead-field-wide">
-                        <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
-                        <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
-                    </div>
-                    <div class="lead-honeypot" aria-hidden="true">
-                        <label for="lead-sitio-web">No llenar este campo</label>
-                        <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    </div>
-                    <div class="lead-submit-wrap">
-                        <button class="btn-primary btn-primary-lg" type="submit">Quiero que me contacten</button>
-                    </div>
-                    <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
-                </form>
-                <div class="cta-contact-info">
-                    <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></p>
+                </div>
+                <div class="cta-formulario">
+                    <form id="formulario-lead" class="lead-form" novalidate>
+                        <div class="lead-field">
+                            <label for="lead-nombre">Nombre</label>
+                            <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                        </div>
+                        <div class="lead-field">
+                            <label for="lead-empresa">Empresa</label>
+                            <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
+                        </div>
+                        <div class="lead-field">
+                            <label for="lead-correo">Correo de trabajo</label>
+                            <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+                        </div>
+                        <div class="lead-field">
+                            <label for="lead-whatsapp">WhatsApp</label>
+                            <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+                        </div>
+                        <div class="lead-field lead-field-wide">
+                            <label for="lead-colaboradores">Número de colaboradores</label>
+                            <select id="lead-colaboradores" name="colaboradores" required>
+                                <option value="">Selecciona</option>
+                                <option value="1–50">1–50</option>
+                                <option value="51–200">51–200</option>
+                                <option value="201–1000">201–1000</option>
+                                <option value="Más de 1000">Más de 1000</option>
+                            </select>
+                        </div>
+                        <div class="lead-field lead-field-wide">
+                            <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
+                            <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
+                        </div>
+                        <div class="lead-honeypot" aria-hidden="true">
+                            <label for="lead-sitio-web">No llenar este campo</label>
+                            <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        </div>
+                        <div class="lead-submit-wrap">
+                            <noscript><p class="lead-nota-sin-js">Este formulario necesita JavaScript para enviarse. Actívalo o escríbenos a hernan&#64;nominaas&#46;com.</p></noscript>
+                            <button class="btn-primary btn-primary-lg" type="submit" disabled>Quiero que me contacten</button>
+                        </div>
+                        <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
+                    </form>
                 </div>
             </div>
         </section>
@@ -315,7 +320,7 @@
             <div class="footer-col">
                 <h2 class="footer-title" id="pie-contacto">Contacto</h2>
                 <ul>
-                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></li>
+                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></li>
                     <li><a class="btn-primary" href="/#contact" data-cta="final">Solicita una demo</a></li>
                 </ul>
             </div>
@@ -328,6 +333,6 @@
 <script src="/script.js" defer></script>
 <script src="/js/contacto-oculto.js" defer></script>
 <!-- /comun:pie -->
-<script type="module" src="/js/formulario-lead.js?v=20261025"></script>
+<script type="module" src="/js/formulario-lead.js?v=20261223"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
 // (o calculadora.css), sube la versión en todos esos lugares a la vez para que nunca se mezclen
 // un módulo nuevo y uno viejo en caché.
 
-import { UMA_2026, SALARIO_MINIMO_2026, DIAS_PERIODO_ISR, redondear } from './calculos-laborales.js?v=20261025';
+import { UMA_2026, SALARIO_MINIMO_2026, DIAS_PERIODO_ISR, redondear } from './calculos-laborales.js?v=20261223';
 
 export const $ = (id) => document.getElementById(id);
 

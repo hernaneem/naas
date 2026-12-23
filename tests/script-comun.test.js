@@ -32,7 +32,7 @@ class Elemento {
   focus() { this.enfocado = true; }
 }
 
-function montar({ ruta = '/', conContact = false } = {}) {
+function montar({ ruta = '/', conContact = false, tablas = [], ventana = {} } = {}) {
   const enlaces = [
     new Elemento({ href: '/#modulos' }), new Elemento({ href: '/precios' }),
     new Elemento({ href: '/partners' }), new Elemento({ href: '/#nosotros' }),
@@ -47,10 +47,10 @@ function montar({ ruta = '/', conContact = false } = {}) {
   const documento = new Elemento();
   documento.documentElement = new Elemento();
   documento.readyState = 'complete';
-  documento.querySelectorAll = (s) => ({ '#menu-principal a': enlaces, '[data-cta]': [ctaPrincipal, ctaFinal] }[s] || []);
+  documento.querySelectorAll = (s) => ({ '#menu-principal a': enlaces, '[data-cta]': [ctaPrincipal, ctaFinal], '.table-wrap': tablas }[s] || []);
   documento.querySelector = (s) => ({ '.nav-toggle': boton, '.site-nav': nav }[s] || null);
   documento.getElementById = (id) => (id === 'menu-principal' ? menu : id === 'contact' && conContact ? new Elemento() : null);
-  const contexto = vm.createContext({ document: documento, location: { pathname: ruta, hash: '' }, window: {} });
+  const contexto = vm.createContext({ document: documento, location: { pathname: ruta, hash: '' }, window: ventana });
   vm.runInContext(codigo, contexto);
   return { enlaces, ctaPrincipal, ctaFinal, boton, nav, menu, documento };
 }
@@ -127,4 +127,61 @@ test('script.js ya no trae lo viejo: pestañas, contadores, calculadora de partn
   for (const viejo of ['tab-btn', 'metric-number', 'calcClients', 'pbEmployees', 'IntersectionObserver', 'hamburger']) {
     assert.ok(!codigo.includes(viejo), `script.js todavía menciona ${viejo}`);
   }
+});
+
+// ---------------------------------------------------------------------------
+// Ronda R1 (E): el menú se cierra al sacar el foco del encabezado y las tablas solo entran al teclado si desbordan
+// ---------------------------------------------------------------------------
+test('el menú abierto se cierra cuando el foco sale del encabezado con Tab, y no cuando se mueve dentro', () => {
+  const { boton, enlaces, nav } = montar();
+  boton.disparar('click');
+  nav.disparar('focusout', { relatedTarget: enlaces[1] });
+  assert.ok(nav.classList.contains('is-open'), 'mover el foco entre las ligas no lo cierra');
+  nav.disparar('focusout', { relatedTarget: null });
+  assert.ok(nav.classList.contains('is-open'), 'sin destino (salió de la ventana) no se cierra');
+  nav.disparar('focusout', { relatedTarget: new Elemento({ id: 'otra-parte' }) });
+  assert.equal(nav.classList.contains('is-open'), false);
+  assert.equal(boton.getAttribute('aria-expanded'), 'false');
+  assert.equal(boton.enfocado, false, 'al salir con Tab no se le devuelve el foco al botón');
+});
+
+test('cerrado, el menú no hace nada al perder el foco', () => {
+  const { boton, nav } = montar();
+  nav.disparar('focusout', { relatedTarget: new Elemento() });
+  assert.equal(boton.getAttribute('aria-expanded'), 'false');
+});
+
+test('.table-wrap lleva tabindex="0" solo cuando desborda, al cargar y al cambiar el tamaño', () => {
+  const ancha = new Elemento({ role: 'region' });
+  Object.assign(ancha, { scrollWidth: 900, clientWidth: 400 });
+  const cabe = new Elemento({ role: 'region', tabindex: '0' });
+  Object.assign(cabe, { scrollWidth: 400, clientWidth: 400 });
+  const escuchas = {};
+  montar({ tablas: [ancha, cabe], ventana: { addEventListener: (tipo, fn) => { (escuchas[tipo] ||= []).push(fn); } } });
+  assert.equal(ancha.getAttribute('tabindex'), '0');
+  assert.equal(cabe.getAttribute('tabindex'), null, 'si ya no desborda se quita');
+  Object.assign(ancha, { scrollWidth: 300 });
+  Object.assign(cabe, { scrollWidth: 800 });
+  for (const fn of escuchas.resize) fn();
+  assert.equal(ancha.getAttribute('tabindex'), null);
+  assert.equal(cabe.getAttribute('tabindex'), '0');
+  assert.equal(ancha.getAttribute('role'), 'region', 'role="region" se queda');
+});
+
+test('en el HTML, .table-wrap ya no trae tabindex ni dice "se desplaza horizontalmente"', () => {
+  for (const pagina of ['precios.html', 'aviso-de-privacidad.html']) {
+    const html = readFileSync(new URL(`../${pagina}`, import.meta.url), 'utf8');
+    const contenedores = [...html.matchAll(/<div class="table-wrap"[^>]*>/g)].map((m) => m[0]);
+    assert.ok(contenedores.length >= 2, pagina);
+    for (const c of contenedores) {
+      assert.doesNotMatch(c, /tabindex/, `${pagina}: ${c}`);
+      assert.match(c, /role="region"/);
+      assert.match(c, /aria-label="[^"]+"/);
+      assert.doesNotMatch(c, /desplaza/);
+    }
+  }
+});
+
+test('404.html: el <main> lleva tabindex="-1" como las demás páginas', () => {
+  assert.match(readFileSync(new URL('../404.html', import.meta.url), 'utf8'), /<main id="contenido" tabindex="-1">/);
 });

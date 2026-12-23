@@ -4,7 +4,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 
 const raiz = new URL('..', import.meta.url);
@@ -26,11 +25,15 @@ function cuerpo(html) {
   return html.slice(antes + '<!-- /comun:encabezado -->'.length, despues);
 }
 
-/** Texto visible de <main>: sin etiquetas y con los espacios normalizados. */
+/** Texto visible de <main>: sin etiquetas, con las entidades decodificadas y los espacios normalizados. */
 function textoDeMain(html) {
   const m = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/);
   assert.ok(m, 'no hay <main>');
-  return m[1].replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+  const decodificado = m[1].replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&');
+  return decodificado.replace(/\s+/g, ' ').trim();
 }
 
 test('existen el aviso y los términos, y el nombre viejo del aviso no existe', () => {
@@ -146,18 +149,14 @@ test('el aviso dirige al formulario de contacto y el correo del contacto es el m
 // ---------------------------------------------------------------------------
 // Términos de Teams: el texto no cambia ni una palabra
 // ---------------------------------------------------------------------------
-const HUELLA_TEXTO_TEAMS = 'af4a823960977d6ed2719760ed37922216e5f84fbf30f3581d309c14c1f4e942';
+// SHA-256 del texto visible del <main> de terminos-teams.html tal como está publicado en nominaas.com
+// (git show origin/main:terminos-teams.html, entidades decodificadas y espacios normalizados), calculado una sola vez
+// el 2026-12-23. No se recalcula desde el texto nuevo: si esta prueba falla, el texto publicado cambió.
+const HUELLA_TEXTO_PUBLICADO_TEAMS = '27c82366f5266397189ae059dc741db0040ed96fff2d48b307c185bac79a6faa';
 
 test('terminos-teams conserva el texto visible de su <main> respecto del publicado', () => {
-  const nuevo = textoDeMain(leer('terminos-teams.html'));
-  assert.equal(createHash('sha256').update(nuevo).digest('hex'), HUELLA_TEXTO_TEAMS, 'el texto de Teams cambió');
-  let publicado = null;
-  try {
-    publicado = execFileSync('git', ['show', 'HEAD:terminos-teams.html'], { cwd: raiz, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
-  } catch {
-    publicado = null; // sin repositorio (por ejemplo, un empaquetado): basta con la huella
-  }
-  if (publicado !== null) assert.equal(nuevo, textoDeMain(publicado));
+  const actual = textoDeMain(leer('terminos-teams.html'));
+  assert.equal(createHash('sha256').update(actual).digest('hex'), HUELLA_TEXTO_PUBLICADO_TEAMS, 'el texto de Teams cambió');
 });
 
 test('terminos-teams no lleva caja de borrador ni marcas: su texto ya está publicado', () => {
@@ -198,4 +197,9 @@ test('ninguna página legal publicable trae marcas ni caja de borrador', { todo:
     const html = leer(pagina);
     assert.doesNotMatch(html, /\[FALTA DATO|\[VERIFICAR|\[DECISIÓN|data-borrador-legal/, `${pagina}: quedan marcas o la caja de borrador`);
   }
+});
+
+test('el botón de regreso dice «Volver al inicio» en el aviso y los términos; en Teams conserva su texto publicado', () => {
+  for (const pagina of BORRADOR) assert.match(leer(pagina), /class="legal-volver"><a href="\/" class="btn-secondary">Volver al inicio<\/a>/, pagina);
+  assert.match(leer('terminos-teams.html'), /class="legal-volver"><a href="\/" class="btn-secondary">Regresar al Inicio<\/a>/);
 });

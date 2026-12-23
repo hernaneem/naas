@@ -513,6 +513,24 @@ strong {
     }
 }
 
+/* ---------- Deslizador (input range) ---------- */
+/* Un solo aspecto en todo el sitio (cotizador de precios y calculadora de partners): pista delgada con la
+   parte recorrida rellena y pulgar redondo, todo en el color de marca por `accent-color` (el navegador pinta
+   el relleno sin hojas ni degradados). 44 px de alto para el dedo. Foco visible igual que el resto. */
+.rango {
+    display: block;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+.rango:focus-visible {
+    outline: 3px solid var(--focus);
+    outline-offset: 2px;
+}
+
 /* ---------- Campos de formulario ---------- */
 .field {
     display: flex;

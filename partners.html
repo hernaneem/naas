@@ -26,7 +26,7 @@
     <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/partners.css?v=20261223">
-    <link rel="stylesheet" href="/leads.css?v=20261025">
+    <link rel="stylesheet" href="/leads.css?v=20261223">
     <script src="/banner-cookies.js" data-ga4-id="" defer></script>
 </head>
 <body>
@@ -152,14 +152,14 @@
                         <label for="calc-clientes">Clientes referidos</label>
                         <output id="calc-clientes-valor" for="calc-clientes" class="num">5 clientes</output>
                     </div>
-                    <input class="partners-slider" type="range" id="calc-clientes" min="1" max="30" step="1" value="5">
+                    <input class="rango" type="range" id="calc-clientes" name="clientes" min="1" max="30" step="1" value="5">
                 </div>
                 <div class="field">
                     <div class="partners-calc-etiqueta">
                         <label for="calc-colaboradores">Colaboradores por cliente</label>
                         <output id="calc-colaboradores-valor" for="calc-colaboradores" class="num">50 colaboradores</output>
                     </div>
-                    <input class="partners-slider" type="range" id="calc-colaboradores" min="10" max="500" step="10" value="50">
+                    <input class="rango" type="range" id="calc-colaboradores" name="colaboradores" min="10" max="500" step="10" value="50">
                 </div>
                 <fieldset class="partners-calc-nivel">
                     <legend>Tu nivel</legend>
@@ -170,11 +170,12 @@
             </form>
             <div class="card partners-calc-resultado">
                 <p class="partners-calc-contexto" id="calc-resumen">5 clientes de 50 colaboradores cada uno</p>
-                <div class="partners-calc-principal" aria-live="polite" aria-atomic="true">
+                <div class="partners-calc-principal">
                     <span class="eyebrow" id="calc-nivel-nombre">Partner Activo · 20&nbsp;%</span>
                     <p class="partners-calc-monto num"><span id="calc-mensual">$5,750</span><small> al mes</small></p>
                     <p class="partners-calc-anual num"><span id="calc-anual">$69,000</span> al año</p>
                 </div>
+                <p class="sr-only" id="calc-resumen-vivo" aria-live="polite" aria-atomic="true"></p>
                 <ul class="partners-calc-niveles" id="calc-niveles" aria-label="Comparativo de los tres niveles">
                     <li data-nivel="referidor">
                         <span class="calc-fila-nombre">Referidor <span class="calc-fila-pct">10&nbsp;%</span></span>
@@ -209,12 +210,12 @@
             <li class="card">
                 <span class="badge badge-accent">Máxima afinidad</span>
                 <h3>Distribuidores de software de nómina</h3>
-                <p>Distribuidores de software de nómina, consultores ERP (CONTPAQi, SAP Business One, Odoo) y empresas de TI que atienden pymes.</p>
+                <p>Consultores ERP (CONTPAQi, SAP Business One, Odoo) y empresas de TI que atienden pymes.</p>
             </li>
             <li class="card">
                 <span class="badge">Alta afinidad</span>
                 <h3>Servicios profesionales</h3>
-                <p>Brokers de seguros empresariales, despachos legales laborales, empresas de RRHH, headhunting y consultores de negocios.</p>
+                <p>Brokers de seguros empresariales, despachos legales laborales, empresas de RH, headhunting y consultores de negocios.</p>
             </li>
             <li class="card">
                 <span class="badge">Acceso institucional</span>
@@ -239,12 +240,12 @@
             <li class="partners-regla">
                 <span class="partners-icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>
                 <h3>Pago mensual</h3>
-                <p>Con el ciclo de facturación, sin retrasos ni complicaciones.</p>
+                <p>Con el ciclo de facturación.</p>
             </li>
             <li class="partners-regla">
                 <span class="partners-icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span>
                 <h3>Sin exclusividad territorial</h3>
-                <p>Opera en cualquier estado de México. NaaS es 100 % en la nube.</p>
+                <p>Opera en cualquier estado de México.</p>
             </li>
             <li class="partners-regla">
                 <span class="partners-icono"><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></span>
@@ -265,52 +266,58 @@
     </div>
 </section>
 
-<section id="contact" class="section section-alt cta-section">
+<section id="contact" class="section section-alt cta-section cta-section-columnas">
     <div class="container">
-        <h2>Conviértete en partner hoy</h2>
-        <p>Déjanos tus datos para platicar sobre el programa y cómo puedes generar ingresos recurrentes con NaaS.</p>
-        <form id="formulario-lead" class="lead-form" novalidate>
-            <div class="lead-field">
-                <label for="lead-nombre">Nombre</label>
-                <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+        <div class="cta-texto">
+            <span class="eyebrow">Programa de partners</span>
+            <h2>Conviértete en partner hoy</h2>
+            <p>Déjanos tus datos para platicar sobre el programa y cómo puedes generar ingresos recurrentes con NaaS.</p>
+            <div class="cta-contact-info">
+                <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></p>
             </div>
-            <div class="lead-field">
-                <label for="lead-empresa">Empresa</label>
-                <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
-            </div>
-            <div class="lead-field">
-                <label for="lead-correo">Correo de trabajo</label>
-                <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
-            </div>
-            <div class="lead-field">
-                <label for="lead-whatsapp">WhatsApp</label>
-                <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
-            </div>
-            <div class="lead-field lead-field-wide">
-                <label for="lead-colaboradores">Número de colaboradores</label>
-                <select id="lead-colaboradores" name="colaboradores" required>
-                    <option value="">Selecciona</option>
-                    <option value="1–50">1–50</option>
-                    <option value="51–200">51–200</option>
-                    <option value="201–1000">201–1000</option>
-                    <option value="Más de 1000">Más de 1000</option>
-                </select>
-            </div>
-            <div class="lead-field lead-field-wide">
-                <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
-                <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
-            </div>
-            <div class="lead-honeypot" aria-hidden="true">
-                <label for="lead-sitio-web">No llenar este campo</label>
-                <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-            </div>
-            <div class="lead-submit-wrap">
-                <button class="btn-primary btn-primary-lg" type="submit">Quiero que me contacten</button>
-            </div>
-            <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
-        </form>
-        <div class="cta-contact-info">
-            <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></p>
+        </div>
+        <div class="cta-formulario">
+            <form id="formulario-lead" class="lead-form" novalidate>
+                <div class="lead-field">
+                    <label for="lead-nombre">Nombre</label>
+                    <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                </div>
+                <div class="lead-field">
+                    <label for="lead-empresa">Empresa</label>
+                    <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
+                </div>
+                <div class="lead-field">
+                    <label for="lead-correo">Correo de trabajo</label>
+                    <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+                </div>
+                <div class="lead-field">
+                    <label for="lead-whatsapp">WhatsApp</label>
+                    <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+                </div>
+                <div class="lead-field lead-field-wide">
+                    <label for="lead-colaboradores">Número de colaboradores</label>
+                    <select id="lead-colaboradores" name="colaboradores" required>
+                        <option value="">Selecciona</option>
+                        <option value="1–50">1–50</option>
+                        <option value="51–200">51–200</option>
+                        <option value="201–1000">201–1000</option>
+                        <option value="Más de 1000">Más de 1000</option>
+                    </select>
+                </div>
+                <div class="lead-field lead-field-wide">
+                    <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
+                    <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
+                </div>
+                <div class="lead-honeypot" aria-hidden="true">
+                    <label for="lead-sitio-web">No llenar este campo</label>
+                    <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                </div>
+                <div class="lead-submit-wrap">
+                    <noscript><p class="lead-nota-sin-js">Este formulario necesita JavaScript para enviarse. Actívalo o escríbenos a hernan&#64;nominaas&#46;com.</p></noscript>
+                    <button class="btn-primary btn-primary-lg" type="submit" disabled>Quiero que me contacten</button>
+                </div>
+                <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
+            </form>
         </div>
     </div>
 </section>
@@ -355,7 +362,7 @@
             <div class="footer-col">
                 <h2 class="footer-title" id="pie-contacto">Contacto</h2>
                 <ul>
-                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></li>
+                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></li>
                     <li><a class="btn-primary" href="/#contact" data-cta="final">Solicita una demo</a></li>
                 </ul>
             </div>
@@ -368,7 +375,7 @@
 <script src="/script.js" defer></script>
 <script src="/js/contacto-oculto.js" defer></script>
 <!-- /comun:pie -->
-<script type="module" src="/js/formulario-lead.js?v=20261025"></script>
+<script type="module" src="/js/formulario-lead.js?v=20261223"></script>
 <script type="module" src="/js/ui-partners.js?v=20261223"></script>
 
 </body>

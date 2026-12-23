@@ -18,9 +18,9 @@ Marco: LFPDPPP publicada en el DOF el 20-mar-2025; autoridad: Secretaría Antico
 | A6 | VERIFICAR | 5. Cookies (tabla) | Nombres y duraciones de las cookies de GA4 según la documentación vigente de Google |
 | A7 | VERIFICAR | 5. Cómo deshabilitarlas | Banner con Aceptar y Rechazar del mismo peso; nada se envía a Google antes de aceptar |
 | A8 | VERIFICAR | 5. Cómo deshabilitarlas | Si el deber de informar sobre cookies (Reglamento 2011, Lineamientos 2013) sigue vigente bajo la Ley 2025 |
-| A9 | FALTA DATO | 6. Proveedores (tabla) | Proveedor que envía WhatsApp y la secuencia de seguimiento |
+| A9 | FALTA DATO | 6. Proveedores (tabla) | Proveedor que envía WhatsApp y la secuencia de seguimiento. Por confirmar con el dueño del negocio: el proveedor de WhatsApp, el agente automático de seguimiento y la agenda en línea que se ofrece tras enviar el formulario (cal.com). |
 | A10 | VERIFICAR | 6. Proveedores | Ubicación y papel contractual de cada proveedor (encargado o tercero); transferencia internacional |
-| A11 | VERIFICAR | 6. Transferencias | Que no haya otras transferencias; estándar vigente sobre transferencias en el aviso |
+| A11 | VERIFICAR | 6. Transferencias | Que no haya otras transferencias (ver A9: la tabla debe nombrar a todos los proveedores del seguimiento); estándar vigente sobre transferencias en el aviso |
 | A12 | FALTA DATO | 6. Transferencias | Proveedores que tratan datos de trabajadores por cuenta de NaaS (alojamiento, timbrado, otros) |
 | A13 | VERIFICAR | 7. Trabajadores | Fuentes de los datos de las personas trabajadoras |
 | A14 | VERIFICAR | 7. Trabajadores | Otros datos sensibles que trate la plataforma (p. ej. incapacidades) y deban listarse |
@@ -68,9 +68,8 @@ Para que el abogado revise solo lo que cambió. Todo el aviso se re-estructuró 
 - [ ] Si la secuencia de seguimiento resulta voluntaria (A3), agregar casilla sin marcar al formulario.
 - [ ] Turnstile (Cloudflare) llega en una segunda etapa: no está declarado; al encenderlo, agregarlo a la tabla de proveedores y a las finalidades de seguridad.
 - [ ] Al encender GA4, revisar A4, A6 y la tabla de proveedores (Google).
-- [ ] Cuando se cierre el ticket de Omar para dejar de guardar plantillas biométricas, actualizar la sección 8 ("NaaS no recibe ni conserva datos biométricos").
+- [ ] Si cambia el tratamiento de datos biométricos que describe la sección 8, actualizarla.
 - [ ] Ventana de exportación al terminar la suscripción, cuando el contrato la fije (sección 8, plazo de conservación).
-- [ ] Mover `/aviso-privacidad.html` (nombre viejo) con redirección 301 en `vercel.json` (otro ticket).
 
 ### Propuesta de aviso simplificado para el formulario
 

@@ -34,6 +34,7 @@
     width: 100%;
     text-align: left;
     color: inherit;
+    border-color: var(--border-control);    /* el borde de un control se ve a 3:1 sobre el fondo */
     transition: border-color var(--transition), background-color var(--transition);
 }
 
@@ -46,6 +47,9 @@
 }
 
 .plan-etiqueta {
+    display: flex;
+    align-items: center;
+    min-height: 1.5rem;            /* misma altura de la fila de la etiqueta en todas las tarjetas */
     padding-inline-end: 4.5rem;    /* deja lugar a "Elegido" */
     color: var(--text-muted);
     font-size: 0.875rem;
@@ -53,11 +57,27 @@
     line-height: 1.35;
 }
 
+/* Con cuatro columnas la etiqueta puede partirse en dos líneas: se reservan las dos en todas */
+@media (min-width: 1024px) {
+    .plan-etiqueta {
+        min-height: 2.5rem;
+    }
+}
+
+/* La etiqueta destacada es una pastilla (1.43 rem de alto): el margen la centra en la fila reservada */
 .plan-etiqueta-destacada {
+    min-height: 0;
+    margin-block: 0.035rem;
     padding: 0.125rem 0.625rem;
     background: var(--bg-highlight);
     border-radius: var(--radius-pill);
     color: var(--accent-text);
+}
+
+@media (min-width: 1024px) {
+    .plan-etiqueta-destacada {
+        margin-block: 0.535rem;
+    }
 }
 
 .plan-elegido {
@@ -161,14 +181,6 @@
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
-}
-
-.cot-deslizador {
-    width: 100%;
-    height: 44px;
-    margin: 0;
-    accent-color: var(--primary);
-    cursor: pointer;
 }
 
 .cot-escala {
@@ -349,6 +361,11 @@ button.cot-modulo:hover {
     font-size: 0.875rem;
 }
 
+/* Créditos de IA: el mismo cuerpo de texto que el promedio y los demás renglones de la tarjeta */
+#cot-creditos {
+    font-size: 0.9375rem;
+}
+
 .cot-subtitulo {
     margin-top: 1rem;
     font-size: 0.9375rem;
@@ -403,6 +420,82 @@ button.cot-modulo:hover {
 .cot-implementacion {
     color: var(--text-muted);
     font-size: 0.875rem;
+}
+
+/* Barra fija inferior del teléfono: el total a la vista mientras se mueven los controles.
+   Contrato con js/ui-cotizador.js: #cot-barra, #cot-barra-monto, #cot-barra-unidad. El script la muestra
+   solo con la sección del cotizador en pantalla, la tarjeta del total fuera de vista y sin banner de cookies.
+   Con z-index 80 queda debajo del menú móvil (overlay 90, encabezado 100). */
+.cot-barra {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 80;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.7rem max(16px, env(safe-area-inset-right)) calc(0.7rem + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+    background: var(--primary);
+    color: var(--text-light);
+    border-top: 1px solid var(--border-on-dark);
+}
+
+.cot-barra-texto {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    line-height: 1.2;
+}
+
+.cot-barra-etiqueta {
+    color: var(--on-dark-muted);
+    font-size: 0.8125rem;
+    font-weight: 500;
+}
+
+/* Importe y unidad en una línea; si no caben, la unidad baja completa (nunca se parte a la mitad) */
+.cot-barra-linea {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 0.375rem;
+}
+
+.cot-barra-monto {
+    font-size: 1.375rem;
+    font-weight: 700;
+}
+
+.cot-barra-unidad {
+    color: var(--on-dark-muted);
+    font-size: 0.8125rem;
+    white-space: nowrap;
+}
+
+.cot-barra-liga {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    background: var(--accent);
+    border-radius: var(--radius-sm);
+    color: var(--on-accent);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.cot-barra-liga:focus-visible {
+    outline: 3px solid var(--text-light);
+    outline-offset: 2px;
+}
+
+@media (min-width: 960px) {
+    .cot-barra {
+        display: none;
+    }
 }
 
 /* ---------- Cómo baja el precio ---------- */
@@ -462,9 +555,68 @@ button.cot-modulo:hover {
     width: 15%;
 }
 
-/* La primera columna lleva la descripción: no se deja encoger en teléfono (la tabla se desplaza sola) */
+/* La primera columna lleva la descripción: no se deja encoger (en teléfono se fija, ver más abajo) */
 .tabla-planes tbody th {
     min-width: 15rem;
+}
+
+/* Teléfono: la primera columna queda fija al desplazar la tabla y los planes se compactan.
+   La tabla sigue desplazándose dentro de su contenedor; la página nunca. */
+@media (max-width: 639px) {
+    .tabla-planes {
+        min-width: 0;
+        font-size: 0.8125rem;
+    }
+
+    .tabla-planes th,
+    .tabla-planes td {
+        padding: 0.625rem 0.5rem;
+    }
+
+    .tabla-planes thead th:not(:first-child),
+    .tabla-planes td {
+        min-width: 5.75rem;
+    }
+
+    .tabla-planes thead th:first-child,
+    .tabla-planes tbody th {
+        position: sticky;
+        left: 0;
+        z-index: 1;
+        width: 9rem;
+        min-width: 9rem;
+        max-width: 9rem;
+        box-shadow: 1px 0 0 var(--border-strong), 4px 0 6px -3px var(--border);
+    }
+
+    .tabla-planes thead th:first-child {
+        background: var(--bg-light);
+    }
+
+    .tabla-planes tbody th {
+        background: var(--bg-white);
+    }
+
+    .tabla-planes .tabla-sub {
+        font-size: 0.75rem;
+    }
+
+    /* "$55 por colaborador al mes" puede partirse en varias líneas en lugar de ensanchar la columna */
+    .tabla-planes .num {
+        white-space: normal;
+    }
+
+    .tabla-planes .inc {
+        font-size: 0.8125rem;
+    }
+
+    /* Tablas cortas (descuento, lista y paquetes): relleno menor para que quepan sin desplazarse */
+    .volumen-rejilla .tabla th,
+    .volumen-rejilla .tabla td,
+    .ia-tarjeta .tabla th,
+    .ia-tarjeta .tabla td {
+        padding-inline: 0.5rem;
+    }
 }
 
 .tabla-sub {

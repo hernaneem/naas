@@ -13,6 +13,8 @@
 /NAASV2/
 /Propuestas/
 /.claude/
+/.worktrees/
+/.scratch/
 
 # Archivos del repo y de GitHub Pages
 /*.md

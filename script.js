@@ -90,13 +90,42 @@
             });
         }
 
+        // Si el foco sale del encabezado con Tab (relatedTarget vacío = salió de la ventana: no se cierra), el menú se cierra.
+        var encabezado = (nav.closest && nav.closest('header')) || nav;
+        encabezado.addEventListener('focusout', function (evento) {
+            var destino = evento.relatedTarget;
+            if (abierto() && destino && !encabezado.contains(destino)) cerrar(false);
+        });
+
         // Un toque fuera del encabezado también lo cierra.
         document.addEventListener('click', function (evento) {
             if (abierto() && !nav.contains(evento.target) && !boton.contains(evento.target)) cerrar(false);
         });
     }
 
+    // ------------------------------------------------------------
+    // Tablas con desplazamiento: solo entran al orden del teclado (tabindex="0") cuando de verdad desbordan,
+    // para que quien navega con teclado pueda moverlas. Se revisa al cargar y al cambiar el tamaño.
+    // ------------------------------------------------------------
+    function iniciarTablas() {
+        var contenedores = document.querySelectorAll('.table-wrap');
+        if (!contenedores.length) return;
+
+        function revisar() {
+            for (var i = 0; i < contenedores.length; i++) {
+                var c = contenedores[i];
+                if (c.scrollWidth > c.clientWidth) c.setAttribute('tabindex', '0');
+                else c.removeAttribute('tabindex');
+            }
+        }
+
+        revisar();
+        if (window.addEventListener) window.addEventListener('resize', revisar);
+        if (window.addEventListener) window.addEventListener('load', revisar);
+    }
+
     marcarPaginaActual();
     ajustarCta();
     iniciarMenu();
+    iniciarTablas();
 })();

@@ -19,7 +19,7 @@ test('.gitignore deja fuera del repo la carpeta Propuestas (precios de clientes)
 });
 
 test('_config.yml sigue excluyendo docs, pruebas y archivos del repo', () => {
-  for (const e of ['docs/', 'tests/', 'leads/', 'herramientas/', 'CLAUDE.md', 'CONTEXT.md', 'README.md', 'package.json']) {
+  for (const e of ['docs/', 'tests/', 'leads/', 'herramientas/', 'CLAUDE.md', 'CONTEXT.md', 'README.md', 'package.json', 'vercel.json', '.vercelignore']) {
     assert.ok(excluidos.includes(e), `falta ${e}`);
   }
 });

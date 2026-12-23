@@ -1,6 +1,6 @@
 /* ============================================
    Inicio (index.html). Solo lee los tokens de style.css; no redefine componentes del sistema.
-   Secciones: .inicio-hero, .inicio-modulos, .inicio-dos-columnas (IA, jornada, nosotros) y el formulario (#contact).
+   Secciones: .inicio-hero, .inicio-modulos, .inicio-dos-columnas (IA, jornada, nosotros).
    ============================================ */
 
 /* ---------- Captura de producto (todavía sin imágenes) ----------
@@ -141,6 +141,7 @@
 
 .inicio-funciones {
     display: grid;
+    align-content: start;    /* sin esto la lista se estira a la altura del encabezado y reparte las filas con huecos */
     gap: 0.5rem 1.5rem;
     list-style: none;
 }
@@ -275,40 +276,6 @@
     gap: 1.5rem;
     justify-items: start;
     max-width: 36rem;
-}
-
-/* ---------- Formulario: se alinea a la izquierda como el resto de la página ---------- */
-#contact.cta-section {
-    text-align: start;
-}
-
-#contact .container > p {
-    margin-inline: 0;
-}
-
-#contact .lead-form {
-    margin: 2rem 0 0;
-}
-
-@media (min-width: 960px) {
-    #contact .container {
-        display: grid;
-        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-        column-gap: 3rem;
-        align-content: start;
-        align-items: start;
-    }
-
-    #contact .container > :not(.lead-form) {
-        grid-column: 1;
-    }
-
-    #contact .lead-form {
-        grid-column: 2;
-        grid-row: 1 / span 6;
-        max-width: none;
-        margin: 0;
-    }
 }
 
 /* Primera pantalla ancha: texto a la izquierda y cifras en columna a la derecha, para que no quede vacía sin captura.

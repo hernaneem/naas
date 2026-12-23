@@ -121,6 +121,13 @@
     border-color: var(--danger);
 }
 
+/* Con foco, :focus-visible (que pone el borde neutro) tiene la misma especificidad: el borde de error se reafirma aquí */
+.lead-field input[aria-invalid="true"]:focus-visible,
+.lead-field select[aria-invalid="true"]:focus-visible,
+.lead-field textarea[aria-invalid="true"]:focus-visible {
+    border-color: var(--danger);
+}
+
 .lead-error {
     color: var(--danger);
     font-size: 0.9375rem;
@@ -144,6 +151,16 @@
     cursor: wait;
     opacity: 0.7;
     transform: none;
+}
+
+.lead-nota-sin-js {
+    margin: 0 0 0.75rem;
+    padding: 0.875rem 1rem;
+    border-radius: var(--radius-sm);
+    background: var(--bg-highlight);
+    color: var(--text-primary);
+    font-size: 0.9375rem;
+    line-height: 1.5;
 }
 
 .lead-privacidad {
@@ -206,6 +223,55 @@
 .cta-contact-info {
     margin-top: 1.5rem;
     font-size: 0.9375rem;
+}
+
+/* ---------- Variante en dos columnas (inicio, precios, partners) ----------
+   Texto a la izquierda y formulario a la derecha desde 960 px; una columna debajo.
+   La confirmación del envío reemplaza al formulario dentro de .cta-formulario, así que queda en la misma columna. */
+.cta-section-columnas {
+    text-align: start;
+}
+
+.cta-section-columnas .container > * + * {
+    margin-top: 0;
+}
+
+.cta-section-columnas .cta-texto > * + * {
+    margin-top: 0.75rem;
+}
+
+.cta-section-columnas .cta-texto > p {
+    max-width: 36rem;
+    text-wrap: pretty;
+}
+
+.cta-section-columnas .cta-texto .cta-contact-info {
+    margin-top: 1.5rem;
+}
+
+.cta-section-columnas .lead-form,
+.cta-section-columnas .lead-confirmacion {
+    max-width: none;
+    margin: 2rem 0 0;
+}
+
+.cta-section-columnas .lead-confirmacion {
+    justify-items: start;
+    text-align: start;
+}
+
+@media (min-width: 960px) {
+    .cta-section-columnas .container {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+        align-items: start;
+    }
+
+    .cta-section-columnas .lead-form,
+    .cta-section-columnas .lead-confirmacion {
+        margin: 0;
+    }
 }
 
 @media (max-width: 600px) {

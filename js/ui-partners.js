@@ -5,8 +5,9 @@
 // Contrato con partners.html (ids): calc-formulario (oculto hasta que este módulo corre, así sin JS
 // solo se ve el ejemplo escrito), calc-clientes, calc-colaboradores (deslizadores),
 // calc-clientes-valor, calc-colaboradores-valor (su valor en texto), radios name="calc-nivel",
-// calc-resumen, calc-nivel-nombre, calc-mensual, calc-anual (región aria-live), calc-niveles (lista
-// con un <li data-nivel> por nivel y [data-mensual] / [data-anual] dentro), calc-aviso.
+// calc-resumen, calc-nivel-nombre, calc-mensual, calc-anual, calc-resumen-vivo (la región aria-live: se
+// actualiza con retraso), calc-niveles (lista con un <li data-nivel> por nivel y [data-mensual] /
+// [data-anual] dentro), calc-aviso.
 //
 // Caché entre deploys: este módulo y partners.js se versionan juntos con ?v=AAAAMMDD
 // (en partners.html y en el import de abajo). Si cambias uno, sube la versión en los dos lugares.
@@ -30,6 +31,17 @@ function leer() {
   });
 }
 
+let temporizadorVivo = null;
+
+/**
+ * Anuncia el resultado a lectores de pantalla sin ruido: espera ~500 ms tras el último cambio (igual que el
+ * cotizador de precios), así arrastrar un deslizador no lee cada paso. La región viva es aparte del importe.
+ */
+function anunciar(texto) {
+  clearTimeout(temporizadorVivo);
+  temporizadorVivo = setTimeout(() => { $('calc-resumen-vivo').textContent = texto; }, 500);
+}
+
 function pintar() {
   const v = modeloVista(leer());
   $('calc-clientes-valor').textContent = v.clientesTexto;
@@ -49,11 +61,16 @@ function pintar() {
     fila.querySelector('[data-mensual]').textContent = n.mensual;
     fila.querySelector('[data-anual]').textContent = n.anual;
     fila.classList.toggle('is-selected', n.seleccionado);
+    // La fila elegida no depende solo del fondo: también se marca para tecnologías de apoyo.
+    if (n.seleccionado) fila.setAttribute('aria-current', 'true');
+    else fila.removeAttribute('aria-current');
   }
 
   const aviso = $('calc-aviso');
   aviso.textContent = v.aviso;
   aviso.hidden = v.aviso === '';
+
+  anunciar(`${v.seleccionado.nombre}, ${v.seleccionado.porcentajeTexto}: ${v.seleccionado.mensual} al mes y ${v.seleccionado.anual} al año, con ${v.clientesTexto} de ${v.colaboradores} colaboradores cada uno.`);
 }
 
 if (formulario && clientes && colaboradores) {

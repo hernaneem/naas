@@ -1,4 +1,4 @@
-import { armarMailto, armarUtm, LONGITUDES, validarLead } from './lead-validacion.js?v=20261025';
+import { armarMailto, armarUtm, CORREO_CONTACTO, LONGITUDES, validarLead } from './lead-validacion.js?v=20261223';
 
 const API_LEAD = 'https://naas-leads.vercel.app/api/lead';
 const MENSAJES_ERROR = {
@@ -13,6 +13,10 @@ const MENSAJES_ERROR = {
 const formulario = document.querySelector('#formulario-lead');
 
 if (formulario) {
+  // El botón viene deshabilitado en el HTML para que, sin este módulo, nadie envíe un formulario que no va a ninguna parte.
+  const boton = formulario.querySelector('[type="submit"]');
+  if (boton) boton.disabled = false;
+
   function enfocarFormulario() {
     const seccion = document.querySelector('#contact');
     const nombre = document.querySelector('#lead-nombre');
@@ -37,7 +41,6 @@ if (formulario) {
     else window.addEventListener('load', () => setTimeout(enfocarFormulario, 0), { once: true });
   }
 
-  const boton = formulario.querySelector('[type="submit"]');
   const campos = ['nombre', 'empresa', 'correo', 'whatsapp', 'colaboradores', 'mensaje'];
   const tocados = new Set();
 
@@ -114,6 +117,9 @@ if (formulario) {
         body: JSON.stringify({
           ...datos,
         }),
+        // sin respuesta en 15 s se aborta: cae en el catch y muestra el respaldo por correo.
+        // Un navegador sin AbortSignal.timeout (Safari anterior a 16) envía sin tiempo límite, como antes.
+        signal: typeof AbortSignal.timeout === 'function' ? AbortSignal.timeout(15000) : undefined,
       });
 
       if (respuesta.status === 201) {
@@ -175,7 +181,7 @@ if (formulario) {
     const alerta = crearAlertaTexto('No pudimos enviar tus datos. Escríbenos a ');
     const enlace = document.createElement('a');
     enlace.href = armarMailto(datos);
-    enlace.textContent = 'hernan@nominaas.com';
+    enlace.textContent = CORREO_CONTACTO;
     alerta.append(enlace);
     insertarAlerta(alerta);
   }

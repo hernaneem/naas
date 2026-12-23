@@ -99,3 +99,15 @@ test('inicio.css no escribe colores ni degradados directo', () => {
   assert.doesNotMatch(css, /gradient/);
   assert.match(css, /\.inicio-captura\b/);
 });
+
+// Ronda R1 (F): el título de módulos no fija un número y la IA dice lo mismo que /precios
+test('el título de módulos no cuenta módulos y la sección de IA dice que lo gratis no gasta créditos', () => {
+  assert.match(texto(seccion('modulos')), /Una base de RH y los módulos que necesites/);
+  assert.doesNotMatch(texto(seccion('modulos')), /Cinco módulos/);
+  assert.ok(textoMain.includes('Redactar vacantes, cargar a tu plantilla y leer tu constancia fiscal no gastan créditos.'));
+  assert.doesNotMatch(textoMain, /no tienen costo adicional/);
+});
+
+test('las listas de funciones de los módulos no se estiran a la altura del encabezado', () => {
+  assert.match(css, /\.inicio-funciones\s*\{[^}]*align-content:\s*start/);
+});

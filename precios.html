@@ -26,7 +26,7 @@
     <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/precios.css">
-    <link rel="stylesheet" href="/leads.css?v=20261025">
+    <link rel="stylesheet" href="/leads.css?v=20261223">
     <script src="/banner-cookies.js" data-ga4-id="" defer></script>
 </head>
 <body>
@@ -111,7 +111,7 @@
             <div class="container">
                 <div class="section-header section-header-start">
                     <h2 id="cot-titulo">Calcula tu mensualidad</h2>
-                    <p class="lead">Mueve el número de colaboradores, prende los módulos que necesitas y mira el desglose al instante. Todos los importes son más IVA.</p>
+                    <p class="lead">Mueve el número de colaboradores, agrega o quita módulos y mira el desglose al instante. Todos los importes son más IVA.</p>
                 </div>
                 <noscript><p class="note">El cotizador necesita JavaScript. Sin él, consulta los precios de lista en «Cómo baja el precio conforme creces» y en «Compara los planes».</p></noscript>
                 <div class="cot-layout" id="cot-app" hidden>
@@ -122,7 +122,7 @@
                                 <input class="input num" id="cot-colaboradores" type="number" inputmode="numeric" min="1" max="20000" step="1" value="200" aria-describedby="cot-ayuda cot-aviso">
                             </div>
                             <div class="cot-deslizador-caja">
-                                <input class="cot-deslizador" id="cot-deslizador" type="range" min="10" max="2000" step="10" value="200" aria-label="Colaboradores activos, deslizador de 10 a 2,000">
+                                <input class="rango" id="cot-deslizador" type="range" min="10" max="2000" step="10" value="200" aria-label="Colaboradores activos, deslizador de 10 a 2,000">
                                 <div class="cot-escala" aria-hidden="true"><span>10</span><span>2,000</span></div>
                             </div>
                             <p class="field-hint" id="cot-ayuda">Con más de 2,000 colaboradores armamos una propuesta a tu medida.</p>
@@ -160,7 +160,7 @@
                         <div class="card cot-bloque">
                             <label class="cot-check" for="cot-anual">
                                 <input type="checkbox" id="cot-anual">
-                                <span>Pago anual por adelantado, 15 % de descuento</span>
+                                <span>Pago anual por adelantado, 15&nbsp;% de descuento</span>
                             </label>
                         </div>
                     </div>
@@ -185,6 +185,16 @@
                         <p class="cot-implementacion">Implementación: un pago único equivalente a 2 meses de servicio.</p>
                         <p class="sr-only" id="cot-resumen-vivo" aria-live="polite" aria-atomic="true"></p>
                     </div>
+
+                    <!-- Barra fija del teléfono: el total a la vista mientras se mueven los controles.
+                         El importe va oculto a lectores de pantalla porque ya lo anuncia #cot-resumen-vivo. -->
+                    <div class="cot-barra" id="cot-barra" hidden>
+                        <p class="cot-barra-texto" aria-hidden="true">
+                            <span class="cot-barra-etiqueta">Tu mensualidad</span>
+                            <span class="cot-barra-linea"><span class="cot-barra-monto num" id="cot-barra-monto"></span> <span class="cot-barra-unidad" id="cot-barra-unidad">al mes, más IVA</span></span>
+                        </p>
+                        <a class="cot-barra-liga" href="#cot-resultado">Ver desglose</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -199,7 +209,7 @@
                 <div class="volumen-rejilla">
                     <div>
                         <h3 class="volumen-titulo">Descuento por tramo</h3>
-                        <div class="table-wrap" tabindex="0" role="region" aria-label="Descuento por tramo, se desplaza horizontalmente">
+                        <div class="table-wrap" role="region" aria-label="Descuento por tramo">
                             <table class="tabla" id="tabla-tramos">
                                 <caption class="sr-only">Descuento por volumen, por tramo de colaboradores</caption>
                                 <thead>
@@ -207,16 +217,16 @@
                                 </thead>
                                 <tbody>
                                     <tr><th scope="row">1 a 150</th><td>Precio de lista</td></tr>
-                                    <tr><th scope="row">151 a 500</th><td>25 % menos</td></tr>
-                                    <tr><th scope="row">501 a 1,500</th><td>35 % menos</td></tr>
-                                    <tr><th scope="row">1,501 en adelante</th><td>45 % menos</td></tr>
+                                    <tr><th scope="row">151 a 500</th><td>25&nbsp;% menos</td></tr>
+                                    <tr><th scope="row">501 a 1,500</th><td>35&nbsp;% menos</td></tr>
+                                    <tr><th scope="row">1,501 en adelante</th><td>45&nbsp;% menos</td></tr>
                                 </tbody>
                             </table>
                         </div>
                     </div>
                     <div>
                         <h3 class="volumen-titulo">Precio de lista por módulo</h3>
-                        <div class="table-wrap" tabindex="0" role="region" aria-label="Precio de lista por módulo, se desplaza horizontalmente">
+                        <div class="table-wrap" role="region" aria-label="Precio de lista por módulo">
                             <table class="tabla" id="tabla-lista">
                                 <caption class="sr-only">Precio de lista por colaborador al mes, más IVA</caption>
                                 <thead>
@@ -235,7 +245,7 @@
                 </div>
                 <ul class="volumen-reglas">
                     <li><strong>Mínimo.</strong> La mensualidad mínima equivale a 50 colaboradores, aunque tengas menos.</li>
-                    <li><strong>Pago anual.</strong> Si pagas el año por adelantado, tienes 15 % de descuento.</li>
+                    <li><strong>Pago anual.</strong> Si pagas el año por adelantado, tienes 15&nbsp;% de descuento.</li>
                     <li><strong>Implementación.</strong> Es un pago único equivalente a 2 meses de servicio.</li>
                 </ul>
             </div>
@@ -248,7 +258,7 @@
                     <h2 id="comparar-titulo">Compara los planes</h2>
                     <p class="lead">Lo que incluye cada plan armado. Todos llevan la Plataforma de RH.</p>
                 </div>
-                <div class="table-wrap" tabindex="0" role="region" aria-label="Comparación de planes, se desplaza horizontalmente">
+                <div class="table-wrap" role="region" aria-label="Comparación de planes">
                     <table class="tabla tabla-planes" id="tabla-planes">
                         <caption class="sr-only">Qué incluye cada plan</caption>
                         <thead>
@@ -313,7 +323,7 @@
                     <div class="card ia-tarjeta">
                         <h3>Si necesitas más</h3>
                         <p>Al terminarse tus créditos del mes, la IA se pausa y lo demás sigue funcionando. Compras un paquete y sigues; dura 12 meses y nunca hay cargos automáticos.</p>
-                        <div class="table-wrap" tabindex="0" role="region" aria-label="Paquetes de créditos, se desplaza horizontalmente">
+                        <div class="table-wrap" role="region" aria-label="Paquetes de créditos">
                             <table class="tabla" id="tabla-paquetes">
                                 <caption class="sr-only">Paquetes de créditos de IA, más IVA</caption>
                                 <thead>
@@ -334,53 +344,58 @@
         </section>
 
         <!-- Formulario -->
-        <section id="contact" class="section section-alt cta-section">
+        <section id="contact" class="section section-alt cta-section cta-section-columnas">
             <div class="container">
-                <span class="eyebrow">Empieza hoy</span>
-                <h2>¿Listo para verlo con tus datos?</h2>
-                <p>Te enseñamos la plataforma con un caso como el tuyo.</p>
-                <form id="formulario-lead" class="lead-form" novalidate>
-                    <div class="lead-field">
-                        <label for="lead-nombre">Nombre</label>
-                        <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                <div class="cta-texto">
+                    <span class="eyebrow">Solicita una demo</span>
+                    <h2>¿Listo para verlo con tus datos?</h2>
+                    <p>Te enseñamos la plataforma con un caso como el tuyo.</p>
+                    <div class="cta-contact-info">
+                        <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></p>
                     </div>
-                    <div class="lead-field">
-                        <label for="lead-empresa">Empresa</label>
-                        <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-correo">Correo de trabajo</label>
-                        <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-whatsapp">WhatsApp</label>
-                        <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
-                    </div>
-                    <div class="lead-field lead-field-wide">
-                        <label for="lead-colaboradores">Número de colaboradores</label>
-                        <select id="lead-colaboradores" name="colaboradores" required>
-                            <option value="">Selecciona</option>
-                            <option value="1–50">1–50</option>
-                            <option value="51–200">51–200</option>
-                            <option value="201–1000">201–1000</option>
-                            <option value="Más de 1000">Más de 1000</option>
-                        </select>
-                    </div>
-                    <div class="lead-field lead-field-wide">
-                        <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
-                        <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
-                    </div>
-                    <div class="lead-honeypot" aria-hidden="true">
-                        <label for="lead-sitio-web">No llenar este campo</label>
-                        <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    </div>
-                    <div class="lead-submit-wrap">
-                        <button class="btn-primary btn-primary-lg" type="submit">Quiero que me contacten</button>
-                    </div>
-                    <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
-                </form>
-                <div class="cta-contact-info">
-                    <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></p>
+                </div>
+                <div class="cta-formulario">
+                    <form id="formulario-lead" class="lead-form" novalidate>
+                        <div class="lead-field">
+                            <label for="lead-nombre">Nombre</label>
+                            <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
+                        </div>
+                        <div class="lead-field">
+                            <label for="lead-empresa">Empresa</label>
+                            <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
+                        </div>
+                        <div class="lead-field">
+                            <label for="lead-correo">Correo de trabajo</label>
+                            <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
+                        </div>
+                        <div class="lead-field">
+                            <label for="lead-whatsapp">WhatsApp</label>
+                            <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
+                        </div>
+                        <div class="lead-field lead-field-wide">
+                            <label for="lead-colaboradores">Número de colaboradores</label>
+                            <select id="lead-colaboradores" name="colaboradores" required>
+                                <option value="">Selecciona</option>
+                                <option value="1–50">1–50</option>
+                                <option value="51–200">51–200</option>
+                                <option value="201–1000">201–1000</option>
+                                <option value="Más de 1000">Más de 1000</option>
+                            </select>
+                        </div>
+                        <div class="lead-field lead-field-wide">
+                            <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
+                            <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
+                        </div>
+                        <div class="lead-honeypot" aria-hidden="true">
+                            <label for="lead-sitio-web">No llenar este campo</label>
+                            <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+                        </div>
+                        <div class="lead-submit-wrap">
+                            <noscript><p class="lead-nota-sin-js">Este formulario necesita JavaScript para enviarse. Actívalo o escríbenos a hernan&#64;nominaas&#46;com.</p></noscript>
+                            <button class="btn-primary btn-primary-lg" type="submit" disabled>Quiero que me contacten</button>
+                        </div>
+                        <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
+                    </form>
                 </div>
             </div>
         </section>
@@ -424,7 +439,7 @@
             <div class="footer-col">
                 <h2 class="footer-title" id="pie-contacto">Contacto</h2>
                 <ul>
-                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></li>
+                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></li>
                     <li><a class="btn-primary" href="/#contact" data-cta="final">Solicita una demo</a></li>
                 </ul>
             </div>
@@ -438,6 +453,6 @@
 <script src="/js/contacto-oculto.js" defer></script>
 <!-- /comun:pie -->
 <script type="module" src="/js/ui-cotizador.js"></script>
-<script type="module" src="/js/formulario-lead.js?v=20261025"></script>
+<script type="module" src="/js/formulario-lead.js?v=20261223"></script>
 </body>
 </html>
