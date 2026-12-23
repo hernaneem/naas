@@ -1,0 +1,3329 @@
+{
+  "descripcion": "Casos del cotizador de NaaS (D8-D16). Importes en pesos MXN antes de IVA. Cada caso trae la entrada y el resultado esperado completo, con el desglose por tramo. Calculados de forma independiente de js/cotizador.js. Capacitación no se vende aún: aunque venga en modulos, no suma. La Plataforma de RH siempre cuenta. Reglas: cobrables = max(colaboradores, 50); tramos 1-150 x1, 151-500 x0.75, 501-1500 x0.65, 1501+ x0.55; anual = mensual x 12 x 0.85; créditos de IA = Talento ? max(150, 2 x colaboradores) : 0; redondeo a centavos (mitad hacia arriba) al final de cada importe.",
+  "casos": [
+    {
+      "nombre": "Operación (sin Talento), 10 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 10,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 10,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 4500,
+        "totalAnual": 45900,
+        "ciclo": "mensual",
+        "totalAPagar": 4500,
+        "precioEfectivoPorColaborador": 90,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 10 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 10,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 10,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "mensual",
+        "totalAPagar": 5750,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 4500,
+        "totalAnual": 45900,
+        "ciclo": "mensual",
+        "totalAPagar": 4500,
+        "precioEfectivoPorColaborador": 90,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "mensual",
+        "totalAPagar": 5750,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 50 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 50,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 50,
+        "cobrables": 50,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 4500,
+        "totalAnual": 45900,
+        "ciclo": "mensual",
+        "totalAPagar": 4500,
+        "precioEfectivoPorColaborador": 90,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 50 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 50,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 50,
+        "cobrables": 50,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "mensual",
+        "totalAPagar": 5750,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 100 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 100,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 100,
+        "cobrables": 100,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 100,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 9000
+          }
+        ],
+        "totalMensual": 9000,
+        "totalAnual": 91800,
+        "ciclo": "mensual",
+        "totalAPagar": 9000,
+        "precioEfectivoPorColaborador": 90,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 100 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 100,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 100,
+        "cobrables": 100,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 100,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 11500
+          }
+        ],
+        "totalMensual": 11500,
+        "totalAnual": 117300,
+        "ciclo": "mensual",
+        "totalAPagar": 11500,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 200
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 150 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 150,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 150,
+        "cobrables": 150,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          }
+        ],
+        "totalMensual": 13500,
+        "totalAnual": 137700,
+        "ciclo": "mensual",
+        "totalAPagar": 13500,
+        "precioEfectivoPorColaborador": 90,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 150 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 150,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 150,
+        "cobrables": 150,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          }
+        ],
+        "totalMensual": 17250,
+        "totalAnual": 175950,
+        "ciclo": "mensual",
+        "totalAPagar": 17250,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 300
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 151 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 151,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 151,
+        "cobrables": 151,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 1,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 67.5
+          }
+        ],
+        "totalMensual": 13567.5,
+        "totalAnual": 138388.5,
+        "ciclo": "mensual",
+        "totalAPagar": 13567.5,
+        "precioEfectivoPorColaborador": 89.85,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 151 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 151,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 151,
+        "cobrables": 151,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 1,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 86.25
+          }
+        ],
+        "totalMensual": 17336.25,
+        "totalAnual": 176829.75,
+        "ciclo": "mensual",
+        "totalAPagar": 17336.25,
+        "precioEfectivoPorColaborador": 114.81,
+        "creditosIA": 302
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 6750
+          }
+        ],
+        "totalMensual": 20250,
+        "totalAnual": 206550,
+        "ciclo": "mensual",
+        "totalAPagar": 20250,
+        "precioEfectivoPorColaborador": 81,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 8625
+          }
+        ],
+        "totalMensual": 25875,
+        "totalAnual": 263925,
+        "ciclo": "mensual",
+        "totalAPagar": 25875,
+        "precioEfectivoPorColaborador": 103.5,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 500 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 500,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 500,
+        "cobrables": 500,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          }
+        ],
+        "totalMensual": 37125,
+        "totalAnual": 378675,
+        "ciclo": "mensual",
+        "totalAPagar": 37125,
+        "precioEfectivoPorColaborador": 74.25,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 500 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 500,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 500,
+        "cobrables": 500,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          }
+        ],
+        "totalMensual": 47437.5,
+        "totalAnual": 483862.5,
+        "ciclo": "mensual",
+        "totalAPagar": 47437.5,
+        "precioEfectivoPorColaborador": 94.88,
+        "creditosIA": 1000
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 501 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 501,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 501,
+        "cobrables": 501,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 58.5
+          }
+        ],
+        "totalMensual": 37183.5,
+        "totalAnual": 379271.7,
+        "ciclo": "mensual",
+        "totalAPagar": 37183.5,
+        "precioEfectivoPorColaborador": 74.22,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 501 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 501,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 501,
+        "cobrables": 501,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 74.75
+          }
+        ],
+        "totalMensual": 47512.25,
+        "totalAnual": 484624.95,
+        "ciclo": "mensual",
+        "totalAPagar": 47512.25,
+        "precioEfectivoPorColaborador": 94.83,
+        "creditosIA": 1002
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 1000 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 1000,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 1000,
+        "cobrables": 1000,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 500,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 29250
+          }
+        ],
+        "totalMensual": 66375,
+        "totalAnual": 677025,
+        "ciclo": "mensual",
+        "totalAPagar": 66375,
+        "precioEfectivoPorColaborador": 66.38,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 1000 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 1000,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 1000,
+        "cobrables": 1000,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 500,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 37375
+          }
+        ],
+        "totalMensual": 84812.5,
+        "totalAnual": 865087.5,
+        "ciclo": "mensual",
+        "totalAPagar": 84812.5,
+        "precioEfectivoPorColaborador": 84.81,
+        "creditosIA": 2000
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 1500 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 1500,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 1500,
+        "cobrables": 1500,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1000,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 58500
+          }
+        ],
+        "totalMensual": 95625,
+        "totalAnual": 975375,
+        "ciclo": "mensual",
+        "totalAPagar": 95625,
+        "precioEfectivoPorColaborador": 63.75,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 1500 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 1500,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 1500,
+        "cobrables": 1500,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1000,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 74750
+          }
+        ],
+        "totalMensual": 122187.5,
+        "totalAnual": 1246312.5,
+        "ciclo": "mensual",
+        "totalAPagar": 122187.5,
+        "precioEfectivoPorColaborador": 81.46,
+        "creditosIA": 3000
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 1501 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 1501,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 1501,
+        "cobrables": 1501,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1000,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 58500
+          },
+          {
+            "desde": 1501,
+            "hasta": null,
+            "colaboradores": 1,
+            "factor": 0.55,
+            "precioPorPersona": 49.5,
+            "importe": 49.5
+          }
+        ],
+        "totalMensual": 95674.5,
+        "totalAnual": 975879.9,
+        "ciclo": "mensual",
+        "totalAPagar": 95674.5,
+        "precioEfectivoPorColaborador": 63.74,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 1501 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 1501,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 1501,
+        "cobrables": 1501,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1000,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 74750
+          },
+          {
+            "desde": 1501,
+            "hasta": null,
+            "colaboradores": 1,
+            "factor": 0.55,
+            "precioPorPersona": 63.25,
+            "importe": 63.25
+          }
+        ],
+        "totalMensual": 122250.75,
+        "totalAnual": 1246957.65,
+        "ciclo": "mensual",
+        "totalAPagar": 122250.75,
+        "precioEfectivoPorColaborador": 81.45,
+        "creditosIA": 3002
+      }
+    },
+    {
+      "nombre": "Operación (sin Talento), 2000 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 2000,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 2000,
+        "cobrables": 2000,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1000,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 58500
+          },
+          {
+            "desde": 1501,
+            "hasta": null,
+            "colaboradores": 500,
+            "factor": 0.55,
+            "precioPorPersona": 49.5,
+            "importe": 24750
+          }
+        ],
+        "totalMensual": 120375,
+        "totalAnual": 1227825,
+        "ciclo": "mensual",
+        "totalAPagar": 120375,
+        "precioEfectivoPorColaborador": 60.19,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Suite (con Talento), 2000 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 2000,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 2000,
+        "cobrables": 2000,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 1000,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 74750
+          },
+          {
+            "desde": 1501,
+            "hasta": null,
+            "colaboradores": 500,
+            "factor": 0.55,
+            "precioPorPersona": 63.25,
+            "importe": 31625
+          }
+        ],
+        "totalMensual": 153812.5,
+        "totalAnual": 1568887.5,
+        "ciclo": "mensual",
+        "totalAPagar": 153812.5,
+        "precioEfectivoPorColaborador": 76.91,
+        "creditosIA": 4000
+      }
+    },
+    {
+      "nombre": "Plan asistencia, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 55,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 55,
+            "importe": 2750
+          }
+        ],
+        "totalMensual": 2750,
+        "totalAnual": 28050,
+        "ciclo": "mensual",
+        "totalAPagar": 2750,
+        "precioEfectivoPorColaborador": 55,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan asistencia + Talento, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 80,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 80,
+            "importe": 4000
+          }
+        ],
+        "totalMensual": 4000,
+        "totalAnual": 40800,
+        "ciclo": "mensual",
+        "totalAPagar": 4000,
+        "precioEfectivoPorColaborador": 80,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan asistencia, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 55,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 55,
+            "importe": 2750
+          }
+        ],
+        "totalMensual": 2750,
+        "totalAnual": 28050,
+        "ciclo": "anual",
+        "totalAPagar": 28050,
+        "precioEfectivoPorColaborador": 46.75,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan asistencia + Talento, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 80,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 80,
+            "importe": 4000
+          }
+        ],
+        "totalMensual": 4000,
+        "totalAnual": 40800,
+        "ciclo": "anual",
+        "totalAPagar": 40800,
+        "precioEfectivoPorColaborador": 68,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan asistencia, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 55,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 55,
+            "importe": 8250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 41.25,
+            "importe": 4125
+          }
+        ],
+        "totalMensual": 12375,
+        "totalAnual": 126225,
+        "ciclo": "mensual",
+        "totalAPagar": 12375,
+        "precioEfectivoPorColaborador": 49.5,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan asistencia + Talento, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 80,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 80,
+            "importe": 12000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 60,
+            "importe": 6000
+          }
+        ],
+        "totalMensual": 18000,
+        "totalAnual": 183600,
+        "ciclo": "mensual",
+        "totalAPagar": 18000,
+        "precioEfectivoPorColaborador": 72,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan asistencia, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 55,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 55,
+            "importe": 8250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 41.25,
+            "importe": 4125
+          }
+        ],
+        "totalMensual": 12375,
+        "totalAnual": 126225,
+        "ciclo": "anual",
+        "totalAPagar": 126225,
+        "precioEfectivoPorColaborador": 42.08,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan asistencia + Talento, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 80,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 80,
+            "importe": 12000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 60,
+            "importe": 6000
+          }
+        ],
+        "totalMensual": 18000,
+        "totalAnual": 183600,
+        "ciclo": "anual",
+        "totalAPagar": 183600,
+        "precioEfectivoPorColaborador": 61.2,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan asistencia, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 55,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 55,
+            "importe": 8250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 41.25,
+            "importe": 14437.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 35.75,
+            "importe": 10725
+          }
+        ],
+        "totalMensual": 33412.5,
+        "totalAnual": 340807.5,
+        "ciclo": "mensual",
+        "totalAPagar": 33412.5,
+        "precioEfectivoPorColaborador": 41.77,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan asistencia + Talento, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 80,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 80,
+            "importe": 12000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 60,
+            "importe": 21000
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 52,
+            "importe": 15600
+          }
+        ],
+        "totalMensual": 48600,
+        "totalAnual": 495720,
+        "ciclo": "mensual",
+        "totalAPagar": 48600,
+        "precioEfectivoPorColaborador": 60.75,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan asistencia, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 55,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 55,
+            "importe": 8250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 41.25,
+            "importe": 14437.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 35.75,
+            "importe": 10725
+          }
+        ],
+        "totalMensual": 33412.5,
+        "totalAnual": 340807.5,
+        "ciclo": "anual",
+        "totalAPagar": 340807.5,
+        "precioEfectivoPorColaborador": 35.5,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan asistencia + Talento, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 80,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 80,
+            "importe": 12000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 60,
+            "importe": 21000
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 52,
+            "importe": 15600
+          }
+        ],
+        "totalMensual": 48600,
+        "totalAnual": 495720,
+        "ciclo": "anual",
+        "totalAPagar": 495720,
+        "precioEfectivoPorColaborador": 51.64,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan nomina, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 3000
+          }
+        ],
+        "totalMensual": 3000,
+        "totalAnual": 30600,
+        "ciclo": "mensual",
+        "totalAPagar": 3000,
+        "precioEfectivoPorColaborador": 60,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan nomina + Talento, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 85,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 85,
+            "importe": 4250
+          }
+        ],
+        "totalMensual": 4250,
+        "totalAnual": 43350,
+        "ciclo": "mensual",
+        "totalAPagar": 4250,
+        "precioEfectivoPorColaborador": 85,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan nomina, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 3000
+          }
+        ],
+        "totalMensual": 3000,
+        "totalAnual": 30600,
+        "ciclo": "anual",
+        "totalAPagar": 30600,
+        "precioEfectivoPorColaborador": 51,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan nomina + Talento, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 85,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 85,
+            "importe": 4250
+          }
+        ],
+        "totalMensual": 4250,
+        "totalAnual": 43350,
+        "ciclo": "anual",
+        "totalAPagar": 43350,
+        "precioEfectivoPorColaborador": 72.25,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan nomina, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 9000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 45,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 13500,
+        "totalAnual": 137700,
+        "ciclo": "mensual",
+        "totalAPagar": 13500,
+        "precioEfectivoPorColaborador": 54,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan nomina + Talento, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 85,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 85,
+            "importe": 12750
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 63.75,
+            "importe": 6375
+          }
+        ],
+        "totalMensual": 19125,
+        "totalAnual": 195075,
+        "ciclo": "mensual",
+        "totalAPagar": 19125,
+        "precioEfectivoPorColaborador": 76.5,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan nomina, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 9000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 45,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 13500,
+        "totalAnual": 137700,
+        "ciclo": "anual",
+        "totalAPagar": 137700,
+        "precioEfectivoPorColaborador": 45.9,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan nomina + Talento, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 85,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 85,
+            "importe": 12750
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 63.75,
+            "importe": 6375
+          }
+        ],
+        "totalMensual": 19125,
+        "totalAnual": 195075,
+        "ciclo": "anual",
+        "totalAPagar": 195075,
+        "precioEfectivoPorColaborador": 65.03,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan nomina, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 9000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 45,
+            "importe": 15750
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 39,
+            "importe": 11700
+          }
+        ],
+        "totalMensual": 36450,
+        "totalAnual": 371790,
+        "ciclo": "mensual",
+        "totalAPagar": 36450,
+        "precioEfectivoPorColaborador": 45.56,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan nomina + Talento, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 85,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 85,
+            "importe": 12750
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 63.75,
+            "importe": 22312.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 55.25,
+            "importe": 16575
+          }
+        ],
+        "totalMensual": 51637.5,
+        "totalAnual": 526702.5,
+        "ciclo": "mensual",
+        "totalAPagar": 51637.5,
+        "precioEfectivoPorColaborador": 64.55,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan nomina, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 9000
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 45,
+            "importe": 15750
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 39,
+            "importe": 11700
+          }
+        ],
+        "totalMensual": 36450,
+        "totalAnual": 371790,
+        "ciclo": "anual",
+        "totalAPagar": 371790,
+        "precioEfectivoPorColaborador": 38.73,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan nomina + Talento, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 85,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 85,
+            "importe": 12750
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 63.75,
+            "importe": 22312.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 55.25,
+            "importe": 16575
+          }
+        ],
+        "totalMensual": 51637.5,
+        "totalAnual": 526702.5,
+        "ciclo": "anual",
+        "totalAPagar": 526702.5,
+        "precioEfectivoPorColaborador": 54.86,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan operacion, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 4500,
+        "totalAnual": 45900,
+        "ciclo": "mensual",
+        "totalAPagar": 4500,
+        "precioEfectivoPorColaborador": 90,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan operacion + Talento, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "mensual",
+        "totalAPagar": 5750,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan operacion, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 4500
+          }
+        ],
+        "totalMensual": 4500,
+        "totalAnual": 45900,
+        "ciclo": "anual",
+        "totalAPagar": 45900,
+        "precioEfectivoPorColaborador": 76.5,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan operacion + Talento, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "anual",
+        "totalAPagar": 58650,
+        "precioEfectivoPorColaborador": 97.75,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan operacion, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 6750
+          }
+        ],
+        "totalMensual": 20250,
+        "totalAnual": 206550,
+        "ciclo": "mensual",
+        "totalAPagar": 20250,
+        "precioEfectivoPorColaborador": 81,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan operacion + Talento, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 8625
+          }
+        ],
+        "totalMensual": 25875,
+        "totalAnual": 263925,
+        "ciclo": "mensual",
+        "totalAPagar": 25875,
+        "precioEfectivoPorColaborador": 103.5,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan operacion, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 6750
+          }
+        ],
+        "totalMensual": 20250,
+        "totalAnual": 206550,
+        "ciclo": "anual",
+        "totalAPagar": 206550,
+        "precioEfectivoPorColaborador": 68.85,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan operacion + Talento, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 8625
+          }
+        ],
+        "totalMensual": 25875,
+        "totalAnual": 263925,
+        "ciclo": "anual",
+        "totalAPagar": 263925,
+        "precioEfectivoPorColaborador": 87.98,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan operacion, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 17550
+          }
+        ],
+        "totalMensual": 54675,
+        "totalAnual": 557685,
+        "ciclo": "mensual",
+        "totalAPagar": 54675,
+        "precioEfectivoPorColaborador": 68.34,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan operacion + Talento, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 22425
+          }
+        ],
+        "totalMensual": 69862.5,
+        "totalAnual": 712597.5,
+        "ciclo": "mensual",
+        "totalAPagar": 69862.5,
+        "precioEfectivoPorColaborador": 87.33,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan operacion, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 90,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 90,
+            "importe": 13500
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 67.5,
+            "importe": 23625
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 58.5,
+            "importe": 17550
+          }
+        ],
+        "totalMensual": 54675,
+        "totalAnual": 557685,
+        "ciclo": "anual",
+        "totalAPagar": 557685,
+        "precioEfectivoPorColaborador": 58.09,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Plan operacion + Talento, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 22425
+          }
+        ],
+        "totalMensual": 69862.5,
+        "totalAnual": 712597.5,
+        "ciclo": "anual",
+        "totalAPagar": 712597.5,
+        "precioEfectivoPorColaborador": 74.23,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan suite, 30 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "mensual",
+        "totalAPagar": 5750,
+        "precioEfectivoPorColaborador": 115,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan suite, 30 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 30,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 30,
+        "cobrables": 50,
+        "aplicoMinimo": true,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 50,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 5750
+          }
+        ],
+        "totalMensual": 5750,
+        "totalAnual": 58650,
+        "ciclo": "anual",
+        "totalAPagar": 58650,
+        "precioEfectivoPorColaborador": 97.75,
+        "creditosIA": 150
+      }
+    },
+    {
+      "nombre": "Plan suite, 250 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 8625
+          }
+        ],
+        "totalMensual": 25875,
+        "totalAnual": 263925,
+        "ciclo": "mensual",
+        "totalAPagar": 25875,
+        "precioEfectivoPorColaborador": 103.5,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan suite, 250 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 250,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 250,
+        "cobrables": 250,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 100,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 8625
+          }
+        ],
+        "totalMensual": 25875,
+        "totalAnual": 263925,
+        "ciclo": "anual",
+        "totalAPagar": 263925,
+        "precioEfectivoPorColaborador": 87.98,
+        "creditosIA": 500
+      }
+    },
+    {
+      "nombre": "Plan suite, 800 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 22425
+          }
+        ],
+        "totalMensual": 69862.5,
+        "totalAnual": 712597.5,
+        "ciclo": "mensual",
+        "totalAPagar": 69862.5,
+        "precioEfectivoPorColaborador": 87.33,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Plan suite, 800 colaboradores, anual",
+      "entrada": {
+        "colaboradores": 800,
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "ciclo": "anual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina",
+          "asistencia",
+          "talento"
+        ],
+        "colaboradores": 800,
+        "cobrables": 800,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 115,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 150,
+            "factor": 1,
+            "precioPorPersona": 115,
+            "importe": 17250
+          },
+          {
+            "desde": 151,
+            "hasta": 500,
+            "colaboradores": 350,
+            "factor": 0.75,
+            "precioPorPersona": 86.25,
+            "importe": 30187.5
+          },
+          {
+            "desde": 501,
+            "hasta": 1500,
+            "colaboradores": 300,
+            "factor": 0.65,
+            "precioPorPersona": 74.75,
+            "importe": 22425
+          }
+        ],
+        "totalMensual": 69862.5,
+        "totalAnual": 712597.5,
+        "ciclo": "anual",
+        "totalAPagar": 712597.5,
+        "precioEfectivoPorColaborador": 74.23,
+        "creditosIA": 1600
+      }
+    },
+    {
+      "nombre": "Solo Plataforma de RH (lista vacía), 100 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 100,
+        "modulos": [],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma"
+        ],
+        "colaboradores": 100,
+        "cobrables": 100,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 25,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 100,
+            "factor": 1,
+            "precioPorPersona": 25,
+            "importe": 2500
+          }
+        ],
+        "totalMensual": 2500,
+        "totalAnual": 25500,
+        "ciclo": "mensual",
+        "totalAPagar": 2500,
+        "precioEfectivoPorColaborador": 25,
+        "creditosIA": 0
+      }
+    },
+    {
+      "nombre": "Capacitación pedida no suma, 100 colaboradores, mensual",
+      "entrada": {
+        "colaboradores": 100,
+        "modulos": [
+          "nomina",
+          "capacitacion"
+        ],
+        "ciclo": "mensual"
+      },
+      "esperado": {
+        "modulos": [
+          "plataforma",
+          "nomina"
+        ],
+        "colaboradores": 100,
+        "cobrables": 100,
+        "aplicoMinimo": false,
+        "precioListaPorPersona": 60,
+        "tramos": [
+          {
+            "desde": 1,
+            "hasta": 150,
+            "colaboradores": 100,
+            "factor": 1,
+            "precioPorPersona": 60,
+            "importe": 6000
+          }
+        ],
+        "totalMensual": 6000,
+        "totalAnual": 61200,
+        "ciclo": "mensual",
+        "totalAPagar": 6000,
+        "precioEfectivoPorColaborador": 60,
+        "creditosIA": 0
+      }
+    }
+  ]
+}
