@@ -1,4 +1,7 @@
-// Qué publica GitHub Pages: nada interno (brief, precios internos, tokens) llega a nominaas.com.
+// Qué publica el sitio: nada interno (brief, precios internos, tokens) llega a nominaas.com.
+// Lo de Vercel (vercel.json, .vercelignore, la 404, la política de contenido y el servidor local)
+// está en tests/vercel.test.js. Aquí quedan _config.yml (GitHub Pages sigue sirviendo main hasta
+// el cambio de DNS), el contrato del formulario, el encabezado y el pie, y el sistema visual.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -30,6 +33,19 @@ test('inicio, precios, partners y calculadoras publican el formulario de leads y
     assert.match(html, /id="contact"/, `${pagina}: falta sección de contacto`);
     assert.match(html, /name="sitio_web"/, `${pagina}: falta honeypot`);
     assert.match(html, /<a href="\/aviso-de-privacidad">aviso de privacidad<\/a>/, `${pagina}: falta enlace al aviso en el formulario`);
+  }
+});
+
+test('el formulario de leads conserva sus seis campos y los cuatro rangos de colaboradores', () => {
+  const rangos = ['1–50', '51–200', '201–1000', 'Más de 1000'];
+  for (const pagina of paginasFormulario) {
+    const html = readFileSync(new URL(`../${pagina}`, import.meta.url), 'utf8');
+    for (const campo of ['nombre', 'empresa', 'correo', 'whatsapp', 'colaboradores', 'mensaje']) {
+      assert.match(html, new RegExp(`\\bname="${campo}"`), `${pagina}: falta el campo ${campo}`);
+    }
+    const select = html.match(/<select\b[^>]*name="colaboradores"[^>]*>([\s\S]*?)<\/select>/)?.[1] ?? '';
+    const valores = [...select.matchAll(/<option\s+value="([^"]+)"/g)].map((m) => m[1]);
+    assert.deepEqual(valores, rangos, `${pagina}: opciones de colaboradores`);
   }
 });
 
@@ -66,22 +82,6 @@ test('el aviso de privacidad dirige al formulario de contacto', () => {
   assert.match(html, /href="\/#contact"/);
 });
 
-// Vercel (issue #32): mientras el sitio se muda de GitHub Pages, lo interno tampoco se publica ahí.
-test('.vercelignore deja fuera de Vercel lo que no es el sitio', () => {
-  const ignorados = readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8')
-    .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
-  const esperados = ['/docs/', '/tests/', '/leads/', '/herramientas/', '/NaaS Info/', '/NAASV2/', '/Propuestas/', '/.claude/', '/*.md', '/package.json', '/_config.yml', '/CNAME'];
-  for (const e of esperados) assert.ok(ignorados.includes(e), `falta ${e}`);
-});
-
-test('.vercelignore no excluye ninguna página ni recurso del sitio', () => {
-  const ignorados = readFileSync(new URL('../.vercelignore', import.meta.url), 'utf8')
-    .split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
-  for (const publico of ['html', 'css', 'js', 'imagenes']) {
-    assert.ok(!ignorados.some((l) => l.replace(/^\/|\/$/g, '') === publico || l.endsWith(`*.${publico}`)), `excluye ${publico}`);
-  }
-});
-
 // ---------------------------------------------------------------------------
 // Sistema visual, encabezado y pie comunes (ticket #33)
 // ---------------------------------------------------------------------------
@@ -90,6 +90,8 @@ const paginasRaiz = readdirSync(new URL('..', import.meta.url)).filter((a) => a.
 const scriptsSitio = readdirSync(new URL('../js', import.meta.url)).filter((a) => a.endsWith('.js')).map((a) => `js/${a}`);
 const hojasSitio = readdirSync(new URL('..', import.meta.url)).filter((a) => a.endsWith('.css'));
 const parcial = (nombre) => leer(`herramientas/comunes/${nombre}.html`).trimEnd();
+// La 404 no es una página de conversión: lleva los mismos parciales, sin las marcas data-cta
+const parcialPara = (pagina, nombre) => (pagina === '404.html' ? parcial(nombre).replace(/\s+data-cta="[^"]*"/g, '') : parcial(nombre));
 
 function bloqueComun(html, nombre) {
   const inicio = `<!-- comun:${nombre} -->`;
@@ -100,18 +102,18 @@ function bloqueComun(html, nombre) {
   return html.slice(desde, html.indexOf(fin)).replace(/^\n/, '').replace(/\n$/, '');
 }
 
-test('el sitio tiene las siete páginas esperadas con sus nombres limpios', () => {
+test('el sitio tiene las nueve páginas esperadas con sus nombres limpios', () => {
   assert.deepEqual(paginasRaiz, [
-    'aviso-de-privacidad.html', 'calculadora-aguinaldo.html', 'calculadora-finiquito.html',
-    'index.html', 'partners.html', 'precios.html', 'terminos-teams.html',
+    '404.html', 'aviso-de-privacidad.html', 'calculadora-aguinaldo.html', 'calculadora-finiquito.html',
+    'index.html', 'partners.html', 'precios.html', 'terminos-teams.html', 'terminos.html',
   ]);
 });
 
 test('cada página de la raíz trae el encabezado y el pie idénticos a los parciales', () => {
   for (const pagina of paginasRaiz) {
     const html = leer(pagina);
-    assert.equal(bloqueComun(html, 'encabezado'), parcial('encabezado'), `${pagina}: encabezado desfasado (corre npm run comunes)`);
-    assert.equal(bloqueComun(html, 'pie'), parcial('pie'), `${pagina}: pie desfasado (corre npm run comunes)`);
+    assert.equal(bloqueComun(html, 'encabezado'), parcialPara(pagina, 'encabezado'), `${pagina}: encabezado desfasado (corre npm run comunes)`);
+    assert.equal(bloqueComun(html, 'pie'), parcialPara(pagina, 'pie'), `${pagina}: pie desfasado (corre npm run comunes)`);
     assert.ok(html.indexOf('<!-- comun:encabezado -->') < html.indexOf('<main'), `${pagina}: el encabezado va antes del <main>`);
     assert.ok(html.indexOf('<!-- /comun:pie -->') > html.indexOf('</main>'), `${pagina}: el pie va después del </main>`);
   }
@@ -219,7 +221,8 @@ test('el pie liga al aviso y a los términos; el encabezado y el pie traen un so
   assert.match(encabezado, /<a\b[^>]*href="\/#contact"[^>]*data-cta="principal"|<a\b[^>]*data-cta="principal"[^>]*href="\/#contact"/);
   assert.match(pie, /<a\b[^>]*href="\/#contact"[^>]*data-cta="final"|<a\b[^>]*data-cta="final"[^>]*href="\/#contact"/);
   for (const pagina of paginasRaiz) {
-    assert.equal((leer(pagina).match(/data-cta=/g) || []).length, 2, `${pagina}: solo el encabezado y el pie llevan data-cta en este ticket`);
+    const esperadas = pagina === '404.html' ? 0 : 2;
+    assert.equal((leer(pagina).match(/data-cta=/g) || []).length, esperadas, `${pagina}: data-cta solo en el encabezado y el pie (la 404 no lleva ninguno)`);
   }
 });
 

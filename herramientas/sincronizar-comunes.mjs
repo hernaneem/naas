@@ -11,8 +11,11 @@
 // Uso:
 //   npm run comunes                      escribe las páginas
 //   node herramientas/sincronizar-comunes.mjs --comprobar   no escribe; sale con 1 si alguna está desfasada
+//   node herramientas/sincronizar-comunes.mjs 404.html      solo esos archivos (por defecto, todas las páginas)
 //   --raiz <carpeta>                     trabaja sobre otra carpeta (las pruebas usan una copia temporal)
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+//
+// La 404 no lleva marcas data-cta (no es una página de conversión): al copiarle los parciales se las quita.
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -52,19 +55,35 @@ export function sincronizarPagina(html, parciales, nombre = 'la página') {
   return resultado;
 }
 
+/** Páginas que no llevan data-cta (marcas de las llamadas a la acción). */
+export const SIN_CTA = ['404.html'];
+
+/** Quita los atributos data-cta="..." de un fragmento de HTML. */
+export function quitarCta(texto) {
+  return texto.replace(/\s+data-cta="[^"]*"/g, '');
+}
+
+/** Los parciales que le tocan a una página: sin data-cta si es de las que no los llevan. */
+export function parcialesPara(nombre, parciales) {
+  if (!SIN_CTA.includes(nombre)) return parciales;
+  return Object.fromEntries(Object.entries(parciales).map(([comun, texto]) => [comun, quitarCta(texto)]));
+}
+
 /**
- * Sincroniza todas las páginas .html de la raíz.
+ * Sincroniza las páginas .html de la raíz (todas, o solo las de `archivos`).
  * @returns {{cambiadas: string[], alDia: string[]}}
  */
-export function sincronizarCarpeta(raiz, { comprobar = false } = {}) {
+export function sincronizarCarpeta(raiz, { comprobar = false, archivos = null } = {}) {
   const parciales = Object.fromEntries(
     PARCIALES.map((comun) => [comun, readFileSync(join(raiz, 'herramientas', 'comunes', `${comun}.html`), 'utf8')]),
   );
   const cambiadas = [];
   const alDia = [];
-  for (const archivo of readdirSync(raiz).filter((a) => a.endsWith('.html')).sort()) {
+  const lista = archivos ?? readdirSync(raiz).filter((a) => a.endsWith('.html')).sort();
+  for (const archivo of lista) {
+    if (!existsSync(join(raiz, archivo))) throw new Error(`${archivo}: no existe en ${raiz}`);
     const actual = readFileSync(join(raiz, archivo), 'utf8');
-    const nuevo = sincronizarPagina(actual, parciales, archivo);
+    const nuevo = sincronizarPagina(actual, parcialesPara(archivo, parciales), archivo);
     if (nuevo === actual) { alDia.push(archivo); continue; }
     cambiadas.push(archivo);
     if (!comprobar) writeFileSync(join(raiz, archivo), nuevo);
@@ -76,8 +95,10 @@ function principal(argv) {
   const comprobar = argv.includes('--comprobar');
   const i = argv.indexOf('--raiz');
   const raiz = i >= 0 ? resolve(argv[i + 1]) : resolve(dirname(fileURLToPath(import.meta.url)), '..');
+  // Lo que no es opción ni el valor de --raiz son nombres de archivo a sincronizar.
+  const nombres = argv.filter((a, j) => !a.startsWith('--') && !(i >= 0 && j === i + 1));
   try {
-    const { cambiadas, alDia } = sincronizarCarpeta(raiz, { comprobar });
+    const { cambiadas, alDia } = sincronizarCarpeta(raiz, { comprobar, archivos: nombres.length ? nombres : null });
     if (comprobar) {
       if (cambiadas.length) {
         console.error(`Páginas desfasadas respecto de herramientas/comunes/ (corre "npm run comunes"):\n  ${cambiadas.join('\n  ')}`);

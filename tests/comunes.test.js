@@ -6,7 +6,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, readFileSync, rmSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { sincronizarPagina } from '../herramientas/sincronizar-comunes.mjs';
+import { sincronizarPagina, quitarCta, parcialesPara } from '../herramientas/sincronizar-comunes.mjs';
 
 const script = fileURLToPath(new URL('../herramientas/sincronizar-comunes.mjs', import.meta.url));
 const parciales = { encabezado: '<header>NUEVO ENCABEZADO</header>', pie: '<footer>NUEVO PIE $& $1</footer>' };
@@ -100,5 +100,41 @@ test('la línea de comandos falla con el nombre de la página cuando le falta un
     assert.equal(r.status, 1);
     assert.match(r.stderr, /rota\.html/);
     assert.match(r.stderr, /marcador/);
+  } finally { rmSync(raiz, { recursive: true, force: true }); }
+});
+
+// ---- la 404 no lleva data-cta, y se puede sincronizar solo unos archivos (ticket #35) ----
+
+test('quitarCta borra los atributos data-cta y deja el resto de la etiqueta intacto', () => {
+  const antes = '<a class="btn-primary" href="/#contact" data-cta="principal">Hola</a><a href="/x" data-cta="final" class="y">Z</a>';
+  assert.equal(quitarCta(antes), '<a class="btn-primary" href="/#contact">Hola</a><a href="/x" class="y">Z</a>');
+  assert.equal(quitarCta('<a href="/">sin marca</a>'), '<a href="/">sin marca</a>');
+});
+
+test('parcialesPara quita los data-cta solo para 404.html', () => {
+  const con = { encabezado: '<a data-cta="principal" href="/">a</a>', pie: '<a href="/" data-cta="final">b</a>' };
+  assert.deepEqual(parcialesPara('404.html', con), { encabezado: '<a href="/">a</a>', pie: '<a href="/">b</a>' });
+  assert.deepEqual(parcialesPara('precios.html', con), con);
+});
+
+test('la línea de comandos con nombres de archivo solo toca esos archivos, y en la 404 quita data-cta', () => {
+  const conCta = { encabezado: '<header><a data-cta="principal" href="/">a</a></header>', pie: '<footer><a href="/" data-cta="final">b</a></footer>' };
+  const raiz = carpetaTemporal({});
+  writeFileSync(join(raiz, 'herramientas', 'comunes', 'encabezado.html'), `${conCta.encabezado}\n`);
+  writeFileSync(join(raiz, 'herramientas', 'comunes', 'pie.html'), `${conCta.pie}\n`);
+  const vieja = pagina('viejo', 'viejo');
+  writeFileSync(join(raiz, 'a.html'), vieja);
+  writeFileSync(join(raiz, '404.html'), vieja);
+  try {
+    const r = correr(raiz, '404.html');
+    assert.equal(r.status, 0, r.stderr);
+    assert.equal(readFileSync(join(raiz, 'a.html'), 'utf8'), vieja, 'a.html no se nombró: no debe cambiar');
+    const nueva = readFileSync(join(raiz, '404.html'), 'utf8');
+    assert.doesNotMatch(nueva, /data-cta/);
+    assert.match(nueva, /<header><a href="\/">a<\/a><\/header>/);
+    assert.match(nueva, /<footer><a href="\/">b<\/a><\/footer>/);
+    const sinArchivo = correr(raiz, 'no-existe.html');
+    assert.equal(sinArchivo.status, 1);
+    assert.match(sinArchivo.stderr, /no-existe\.html/);
   } finally { rmSync(raiz, { recursive: true, force: true }); }
 });
