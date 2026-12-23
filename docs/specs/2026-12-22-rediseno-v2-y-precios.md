@@ -1,5 +1,5 @@
 # Rediseño de nominaas.com con la imagen de V2 y precios nuevos — Spec
-> 2026-12-22 · Estado: **borrador para revisión de Hernán**. D1 a D16 tienen VoBo; P1 a P11 esperan respuesta.
+> 2026-12-22 · Estado: **aprobada (VoBo Hernán 2026-12-23)**. D1 a D16 se aprobaron el 2026-12-22; D17 a D27, al revisar esta spec el 2026-12-23.
 > Rama: `feature/rediseno-v2` (sale de `origin/main` en `e3802bd`)
 > Prototipo aprobado de la página de precios (dirección A, la clara): artefacto "NaaS V2: prototipo de la página de precios".
 > Registro comercial: página "Pricing NaaS" en Decisiones NaaS (Notion).
@@ -115,16 +115,18 @@ anual = mensual × 12 × 0.85
 créditos = Talento ? max(150, 2 × colaboradores) : 0
 ```
 
-### Propuestas, pendientes de VoBo
+### Aprobadas al revisar la spec (VoBo Hernán 2026-12-23)
 
-**P1 — Sin compilación.** El sitio sigue siendo HTML, CSS y JS que el navegador lee tal cual, ahora servido
+Salieron como propuestas de esta spec. Hernán las aprobó todas menos una: D26 se cambió a petición suya.
+
+**D17 — Sin compilación.** El sitio sigue siendo HTML, CSS y JS que el navegador lee tal cual, ahora servido
 por Vercel con direcciones limpias (`/precios` en vez de `/precios.html`).
 Motivo: las calculadoras tienen 302 pruebas y un contrato con su HTML; pasarlas a Next.js es reescribirlas
 sin ganar nada. El costo es que el encabezado y el pie se repiten en cada página; lo cubre una prueba que
 falla si alguna página los tiene distintos.
-Alternativa: Next.js. Da componentes compartidos, pero obliga a migrar las calculadoras.
+Alternativa descartada: Next.js. Da componentes compartidos, pero obliga a migrar las calculadoras.
 
-**P2 — Direcciones.** Cada dirección vieja redirige a la nueva y ninguna deja de abrir:
+**D18 — Direcciones.** Cada dirección vieja redirige a la nueva y ninguna deja de abrir:
 
 | Hoy | Queda |
 |---|---|
@@ -137,7 +139,7 @@ Alternativa: Next.js. Da componentes compartidos, pero obliga a migrar las calcu
 
 La app de Teams trae guardada la liga `/terminos-teams.html`: se prueba que la redirección abre.
 
-**P3 — La función de leads no se toca.** Sigue en su proyecto aparte de Vercel (`naas-leads`), con su
+**D19 — La función de leads no se toca.** Sigue en su proyecto aparte de Vercel (`naas-leads`), con su
 dirección, su reloj y sus variables. El formulario conserva sus campos, sus cuatro rangos de colaboradores y
 su respaldo por correo.
 Motivo: es lo único del sitio que genera dinero; no se mezcla un cambio de imagen con un cambio en la
@@ -145,17 +147,17 @@ captura. Consecuencia: en las vistas previas el formulario no envía (la funció
 `nominaas.com`); se prueba en local, como hoy, y otra vez al publicar.
 El issue #18 (publicar la función desde `main`) sigue abierto y aparte.
 
-**P4 — La cotización viaja en el mensaje.** El botón "Solicita una demo" del cotizador llena el campo
+**D20 — La cotización viaja en el mensaje.** El botón "Solicita una demo" del cotizador llena el campo
 Mensaje del formulario con el resumen ("250 colaboradores · Suite · mensual · $X al mes"). No se agrega
 ningún campo ni se cambia la función ni la base de Notion.
 
-**P5 — Verificación contra robots.** Se agrega Turnstile de Cloudflare al formulario y su verificación en la
-función de leads. Es la única excepción a P3 y va en su propio ticket, con sus pruebas.
+**D21 — Verificación contra robots.** Se agrega Turnstile de Cloudflare al formulario y su verificación en la
+función de leads. Es la única excepción a D19 y va en su propio ticket, con sus pruebas.
 Motivo: es el punto 18 de `website-creator`. Hoy solo hay un campo trampa.
 Requiere que Hernán cree el widget en Cloudflare y cargue la llave secreta en Vercel. Mientras no exista,
 el punto queda en amarillo y no bloquea.
 
-**P6 — Mensaje del inicio.** Primera pantalla:
+**D22 — Mensaje del inicio.** Primera pantalla:
 - Título: "Recursos Humanos y nómina en una sola plataforma".
 - Texto: "Expediente, asistencia, nómina, reclutamiento y canal de denuncias para empresas en México. Con IA
   donde ahorra horas y con expertos en nómina cuando los necesitas."
@@ -163,26 +165,31 @@ el punto queda en amarillo y no bloquea.
 Después: logos de clientes, los cinco módulos, la IA y cómo se cobra, asistencia y la reforma de 40 horas,
 cifras, testimonios, quiénes somos y el formulario.
 
-**P7 — Contenido que hay que confirmar.** Se conserva solo lo que Hernán confirme como vigente:
+**D23 — Contenido que hay que confirmar.** Se conserva solo lo que Hernán confirme como vigente:
 - Cifras: "+50 empresas", "+5,000 colaboradores", "+10,000 recibos timbrados" y "99.9 % de disponibilidad".
 - Los tres testimonios y los seis logos de clientes.
 - La pestaña Beneficios (seguros, vales flexibles, adelanto de nómina).
 - "Asistencia legal con IA", el bot con más de 1,000 horas de entrenamiento.
 Lo no confirmado se quita; no se publica con una marca de pendiente.
 
-**P8 — Capturas de V2.** Las imágenes de producto se toman de la app de V2 con datos de demostración, no de
+**D24 — Capturas de V2.** Las imágenes de producto se toman de la app de V2 con datos de demostración, no de
 maquetas. Reemplazan a la maqueta dibujada en HTML del inicio actual. Se necesitan unas ocho: tablero,
 expediente, asistencia en vivo, nómina, reclutamiento con análisis de CV, organigrama, canal de denuncias y
 portal del colaborador.
 
-**P9 — Partners con la lista nueva.** Se conservan los tres niveles (10 %, 15 % y 20 %). Los ejemplos y la
+**D25 — Partners con la lista nueva.** Se conservan los tres niveles (10 %, 15 % y 20 %). Los ejemplos y la
 calculadora usan un solo precio: la Suite a $115. Con 5 clientes de 50 colaboradores: $2,875, $4,312 y
 $5,750 al mes. El perfil "Distribuidores ASPEL NOI" pasa a "Distribuidores de software de nómina".
 
-**P10 — "Iniciar sesión".** El botón del menú sigue llevando a V1 mientras los clientes estén ahí. Cuando
-V2 tenga dirección propia, el botón ofrece las dos.
+**D26 — Sin botón "Iniciar sesión".** El menú no lleva botón de inicio de sesión por ahora, y ninguna
+página liga a la app de V1. Hoy las siete páginas lo traen, apuntando a V1.
+Motivo: NaaS ya decidió pasar a V2 y no mandar a nadie más a V1 (Hernán, 2026-12-23). El botón vuelve
+cuando V2 tenga su dirección definitiva, apuntando solo a V2.
+Consecuencia: los clientes que siguen en V1 y entraban desde el sitio necesitan la liga directa; hay que
+avisarles antes de publicar.
+Alternativa descartada: conservar el botón hacia V1 mientras haya clientes ahí (era la propuesta original).
 
-**P11 — Una página por módulo, en la segunda ola.** Cinco páginas (`/plataforma-rh`, `/nomina`,
+**D27 — Una página por módulo, en la segunda ola.** Cinco páginas (`/plataforma-rh`, `/nomina`,
 `/asistencia`, `/talento`, `/capacitacion`) con lo que hace cada módulo, sus capturas y su precio. En la
 primera ola cada módulo es una sección del inicio.
 Motivo: son las páginas que encuentra quien busca "reloj checador" o "canal de denuncias", pero no deben
@@ -214,7 +221,7 @@ el mismo que usará el paquete de precios de V2 para que el sitio y el sistema n
   la nota del mínimo cuando aplica. Todo dice "+ IVA".
 - Accesible con teclado y con lector de pantalla, como el cotizador actual.
 
-**T5 — `vercel.json`** con direcciones limpias, las redirecciones de P2, encabezados de seguridad (política
+**T5 — `vercel.json`** con direcciones limpias, las redirecciones de D18, encabezados de seguridad (política
 de contenido, HSTS, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) y caché larga para fuentes
 e imágenes.
 
@@ -224,7 +231,7 @@ e imágenes.
 
 **T7 — Piezas de `website-creator`:** banner de cookies (con `data-ga4-id=""`), página 404, sitemap y
 robots generados, imagen al compartir de 1200×630, favicon e icono de iPhone, contacto oculto a los
-recolectores de correos y las marcas `data-cta`. Del formulario de la skill solo se toma Turnstile (P5); el
+recolectores de correos y las marcas `data-cta`. Del formulario de la skill solo se toma Turnstile (D21); el
 receptor sigue siendo el de NaaS.
 
 **T8 — Páginas legales con `legal-mx`.** Aviso de privacidad con sección de cookies, correo ARCO y el doble
@@ -249,7 +256,7 @@ el encabezado y el pie sean iguales en todas las páginas. Las 302 pruebas actua
   Vercel al cerrar, más las revisiones a mano de la skill con el navegador (banner, formulario, 375 px,
   CTA y textos legales).
 - **Recorrido completo en la vista previa:** cada página, el cotizador en teléfono y en escritorio, cada
-  redirección de P2 y la liga de Teams.
+  redirección de D18 y la liga de Teams.
 - **Formulario:** envío real en local y otro al publicar, con un lead marcado como prueba que Hernán
   descarta.
 
@@ -273,7 +280,7 @@ el encabezado y el pie sean iguales en todas las páginas. Las 302 pruebas actua
 
 ## Fuera de alcance
 
-- Cambios en la captura de leads, su secuencia o Moni, salvo Turnstile (P5).
+- Cambios en la captura de leads, su secuencia o Moni, salvo Turnstile (D21).
 - Publicar la función de leads desde `main` (issue #18) y su alerta de fallos (issue #17).
 - Blog, casos de éxito y versión en inglés.
 - Contratar o pagar desde el sitio.
@@ -288,7 +295,7 @@ Las olas son orden de construcción, no recortes.
 |---|---|
 | 0 | `.vercelignore` en `main` y proyecto de Vercel conectado. |
 | 1 | Sistema visual, encabezado y pie, inicio, precios con cotizador, partners, calculadoras y legales con piel nueva, piezas de `website-creator`, `vercel.json` y pruebas. Se publica al terminar. |
-| 2 | Las cinco páginas de módulo (P11) y Turnstile si para entonces existe el widget (P5). |
+| 2 | Las cinco páginas de módulo (D27) y Turnstile si para entonces existe el widget (D21). |
 
 ## Criterios de aceptación
 
@@ -303,17 +310,19 @@ Las olas son orden de construcción, no recortes.
 9. Partners muestra $2,875, $4,312 y $5,750 al mes para 5 clientes de 50 colaboradores, y su calculadora
    da los mismos números.
 10. Las dos calculadoras dan los mismos resultados que antes; `npm test` pasa completo.
-11. Cada dirección vieja de P2 abre la página nueva, incluida la liga de Teams.
+11. Cada dirección vieja de D18 abre la página nueva, incluida la liga de Teams.
 12. `/docs/HANDOFF.md`, `/NaaS%20Info/precios.yaml`, `/leads/api/lead.js` y `/CLAUDE.md` responden 404 en
     la vista previa.
 13. Antes de aceptar cookies no hay ninguna petición a Google.
 14. Una dirección que no existe muestra la 404 del sitio, con liga al inicio.
 15. `verificar-sitio` contra la vista previa no deja ningún punto en rojo.
 16. Un lead enviado desde el sitio publicado aparece en Leads web con su Página y su mensaje.
+17. Ninguna página tiene botón "Iniciar sesión" ni liga a la app de V1.
 
 ## Preguntas abiertas
 
-- P1 a P11, arriba.
-- Datos que solo tiene Hernán: el ID de Google Analytics (D7), el widget de Turnstile (P5) y el visto bueno
+- Contenido por confirmar (D23): cuáles cifras, testimonios y logos siguen vigentes, y si la pestaña
+  Beneficios y "Asistencia legal con IA" existen en V2. Lo que Hernán no confirme se quita.
+- Datos que solo tiene Hernán: el ID de Google Analytics (D7), el widget de Turnstile (D21) y el visto bueno
   de un abogado a los textos legales (T8).
 - Fecha de publicación de los precios, que es la fecha desde la que aplican a contratos nuevos (D13).
