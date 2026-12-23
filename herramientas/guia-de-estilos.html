@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>Guía de estilos | NaaS</title>
+    <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <style>
+        /* Solo para esta guía: la rejilla de muestras. Los colores salen de los tokens. */
+        .guia-nav { display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; margin-top: 1rem; list-style: none; }
+        .guia-nav a { display: inline-flex; align-items: center; min-height: 44px; }
+        .guia-bloque + .guia-bloque { margin-top: 2.5rem; }
+        .guia-bloque > h3 { margin-bottom: 0.75rem; }
+        .guia-fila { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+        .guia-rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+        .muestra { display: flex; flex-direction: column; overflow: hidden; background: var(--bg-white); border: 1px solid var(--border); border-radius: var(--radius); }
+        .muestra-color { height: 3.5rem; border-bottom: 1px solid var(--border); }
+        .muestra-texto { padding: 0.625rem 0.75rem; font-size: 0.8125rem; line-height: 1.4; overflow-wrap: anywhere; }
+        .muestra-texto code { color: var(--text-primary); font-weight: 600; }
+        .guia-escala > * + * { margin-top: 1rem; }
+        .guia-escala .etiqueta { display: block; margin-bottom: 0.25rem; color: var(--text-muted); font-size: 0.8125rem; }
+        .guia-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+        .guia-estados { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+        .guia-estados h4 { margin-bottom: 0.5rem; }
+        .guia-oscuro { padding: 1.5rem; background: var(--bg-dark); border-radius: var(--radius); }
+        .guia-oscuro .eyebrow { color: var(--on-dark-muted); }
+    </style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<main id="contenido" tabindex="-1">
+    <section class="page-hero">
+        <div class="container">
+            <p class="eyebrow">Herramienta interna</p>
+            <h1>Guía de estilos</h1>
+            <p>Todos los componentes del sistema visual en una página, con los tokens de <code>style.css</code>. Los demás tickets la usan de referencia.</p>
+            <ul class="guia-nav" aria-label="Secciones de la guía">
+                <li><a href="#colores">Colores</a></li>
+                <li><a href="#tipografia">Tipografía</a></li>
+                <li><a href="#botones">Botones</a></li>
+                <li><a href="#tarjetas">Tarjetas</a></li>
+                <li><a href="#tabla">Tabla</a></li>
+                <li><a href="#campos">Campos</a></li>
+                <li><a href="#notas">Notas e insignias</a></li>
+                <li><a href="#iconos">Iconos</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="colores">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Tokens</p>
+                <h2>Colores</h2>
+                <p class="lead">Ningún color va escrito directo fuera de <code>:root</code>.</p>
+            </div>
+            <div class="guia-rejilla">
+                <div class="muestra"><div class="muestra-color" style="background: var(--bg-page)"></div><div class="muestra-texto"><code>--bg-page</code><br>fondo de página</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--bg-white)"></div><div class="muestra-texto"><code>--bg-white</code><br>tarjetas</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--bg-subtle)"></div><div class="muestra-texto"><code>--bg-subtle</code><br>franjas de sección</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--bg-light)"></div><div class="muestra-texto"><code>--bg-light</code><br>estado elegido</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--bg-highlight)"></div><div class="muestra-texto"><code>--bg-highlight</code><br>nota resaltada</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--primary)"></div><div class="muestra-texto"><code>--primary</code><br>marino: pie y texto sobre claro</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--accent)"></div><div class="muestra-texto"><code>--accent</code><br>naranja: botón, nunca texto</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--accent-text)"></div><div class="muestra-texto"><code>--accent-text</code><br>naranja para texto y ligas</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--text-primary)"></div><div class="muestra-texto"><code>--text-primary</code><br>tinta</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--text-secondary)"></div><div class="muestra-texto"><code>--text-secondary</code><br>cuerpo</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--text-muted)"></div><div class="muestra-texto"><code>--text-muted</code><br>texto atenuado</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--border)"></div><div class="muestra-texto"><code>--border</code><br>bordes y separadores</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--border-control)"></div><div class="muestra-texto"><code>--border-control</code><br>borde de campos y botones</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--focus)"></div><div class="muestra-texto"><code>--focus</code><br>contorno de foco</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--success)"></div><div class="muestra-texto"><code>--success</code><br>éxito</div></div>
+                <div class="muestra"><div class="muestra-color" style="background: var(--danger)"></div><div class="muestra-texto"><code>--danger</code><br>error</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="tipografia">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Inter, servida desde el sitio</p>
+                <h2>Tipografía</h2>
+            </div>
+            <div class="card guia-escala">
+                <div><span class="etiqueta">Antetítulo · 13 px, 600, mayúsculas, 0.08em</span><span class="eyebrow">Recursos Humanos y nómina</span></div>
+                <div><span class="etiqueta">h1 · hasta 52 px, 700, interlineado 1.08</span><h1>Recursos Humanos y nómina en una sola plataforma</h1></div>
+                <div><span class="etiqueta">h2 · hasta 30 px, 700</span><h2>Todo lo que tu equipo necesita</h2></div>
+                <div><span class="etiqueta">h3 · 20 px, 600</span><h3>Asistencia en vivo</h3></div>
+                <div><span class="etiqueta">h4 · 17 px, 600</span><h4>Expediente digital</h4></div>
+                <div><span class="etiqueta">Entradilla · hasta 19 px</span><p class="lead">Expediente, asistencia, nómina, reclutamiento y canal de denuncias para empresas en México.</p></div>
+                <div><span class="etiqueta">Cuerpo · 16 px, interlineado 1.55</span><p>El cuerpo de texto usa la tinta secundaria sobre el fondo de página. Una <a href="#tipografia">liga</a> lleva el naranja de texto y subrayado. Cifras tabulares: <span class="num">1,234,567.89</span>.</p></div>
+                <div><span class="etiqueta">Texto atenuado</span><p class="text-muted">Apoyos y notas al pie, con 5.2:1 de contraste como mínimo.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="botones">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Acciones</p>
+                <h2>Botones</h2>
+            </div>
+            <div class="guia-bloque">
+                <h3>Principal y secundario</h3>
+                <div class="guia-fila">
+                    <a class="btn-primary" href="#botones">Solicita una demo</a>
+                    <a class="btn-secondary" href="#botones">Ver precios</a>
+                    <a class="btn-primary btn-lg" href="#botones">Solicita una demo</a>
+                    <a class="btn-secondary btn-lg" href="#botones">Ver precios</a>
+                </div>
+            </div>
+            <div class="guia-bloque">
+                <h3>Estados (forzados para revisarlos; hover, active y foco también responden de verdad)</h3>
+                <div class="guia-estados">
+                    <div><h4>Predeterminado</h4><button class="btn-primary" type="button">Principal</button></div>
+                    <div><h4>Foco con teclado</h4><button class="btn-primary" type="button" style="outline: 3px solid var(--focus); outline-offset: 2px;">Principal</button></div>
+                    <div><h4>Deshabilitado</h4><button class="btn-primary" type="button" disabled>Principal</button></div>
+                    <div><h4>Secundario</h4><button class="btn-secondary" type="button">Secundario</button></div>
+                    <div><h4>Secundario deshabilitado</h4><button class="btn-secondary" type="button" disabled>Secundario</button></div>
+                </div>
+            </div>
+            <div class="guia-bloque">
+                <h3>Sobre marino (pie)</h3>
+                <div class="guia-oscuro"><a class="btn-primary" href="#botones">Solicita una demo</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="tarjetas">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Superficies</p>
+                <h2>Tarjetas</h2>
+            </div>
+            <div class="guia-rejilla">
+                <article class="card">
+                    <h3>Tarjeta</h3>
+                    <p style="margin-top: 0.5rem">Fondo blanco, borde de 1 px, radio de 12 px y relleno de 24 a 28 px.</p>
+                </article>
+                <article class="card is-selected">
+                    <h3>Tarjeta elegida</h3>
+                    <p style="margin-top: 0.5rem">Borde de 2 px en tinta y fondo claro; el relleno compensa el borde y nada se mueve.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="tabla">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Datos</p>
+                <h2>Tabla</h2>
+                <p class="lead">El contenedor se desplaza por su cuenta: la página nunca.</p>
+            </div>
+            <div class="table-wrap" tabindex="0" role="region" aria-label="Tabla de ejemplo, se desplaza horizontalmente">
+                <table class="tabla">
+                    <caption class="sr-only">Ejemplo de tabla</caption>
+                    <thead>
+                        <tr><th scope="col">Módulo</th><th scope="col">Qué incluye</th><th scope="col" class="num">Colaboradores</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><th scope="row">Plataforma de RH</th><td>Expediente, organigrama y canal de denuncias</td><td class="num">1,250</td></tr>
+                        <tr><th scope="row">Nómina</th><td>Cálculo, timbrado y recibos</td><td class="num">1,180</td></tr>
+                        <tr><th scope="row">Asistencia</th><td>Reloj checador y jornada</td><td class="num">980</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="campos">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Formularios</p>
+                <h2>Campos</h2>
+            </div>
+            <div class="card">
+                <div class="guia-campos">
+                    <div class="field"><label for="g-nombre">Nombre</label><input class="input" id="g-nombre" type="text" placeholder="Ana Pérez" autocomplete="off"></div>
+                    <div class="field"><label for="g-correo">Correo de trabajo</label><input class="input" id="g-correo" type="email" aria-invalid="true" aria-describedby="g-correo-error" value="ana@"><span class="field-error" id="g-correo-error">Escribe un correo válido, por ejemplo ana@empresa.com.</span></div>
+                    <div class="field"><label for="g-select">Colaboradores</label><select class="input" id="g-select"><option>1–50</option><option>51–200</option></select></div>
+                    <div class="field"><label for="g-off">Deshabilitado</label><input class="input" id="g-off" type="text" value="No editable" disabled></div>
+                    <div class="field" style="grid-column: 1 / -1"><label for="g-msg">Mensaje</label><textarea class="input" id="g-msg" placeholder="Cuéntanos de tu empresa"></textarea><span class="field-hint">Opcional. Máximo 2,000 caracteres.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section section-alt" id="notas">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Avisos</p>
+                <h2>Notas e insignias</h2>
+            </div>
+            <div class="guia-bloque">
+                <h3>Notas</h3>
+                <div class="guia-escala">
+                    <p class="note">Nota resaltada: se factura un mínimo de 50 colaboradores.</p>
+                    <p class="note note-info">Nota informativa sobre un dato de la página.</p>
+                    <p class="note note-success">Listo: tu mensaje se envió.</p>
+                    <p class="note note-danger">No pudimos enviar tus datos. Intenta de nuevo.</p>
+                </div>
+            </div>
+            <div class="guia-bloque">
+                <h3>Insignias</h3>
+                <div class="guia-fila">
+                    <span class="badge">Neutra</span>
+                    <span class="badge badge-accent">Próximamente</span>
+                    <span class="badge badge-success">Incluido</span>
+                    <span class="badge badge-info">Nuevo</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="iconos">
+        <div class="container">
+            <div class="section-header">
+                <p class="eyebrow">Iconos</p>
+                <h2>Iconos en línea</h2>
+                <p class="lead">SVG de trazo con <code>class="icono"</code>: miden 1em y toman el color del texto.</p>
+            </div>
+            <div class="guia-fila" style="font-size: 1.5rem; color: var(--text-primary)">
+                <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/></svg>
+                <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                <svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

@@ -3,6 +3,7 @@ exclude:
   - package.json
   - leads/  # la función de leads vive en Vercel
   - tests/
+  - herramientas/  # servidor local, sincronizador y guía de estilos: solo desarrollo
   - docs/
   - CLAUDE.md
   - CONTEXT.md

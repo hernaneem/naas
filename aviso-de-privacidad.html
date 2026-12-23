@@ -4,41 +4,36 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aviso de Privacidad - NaaS</title>
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="style.css">
+    <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav class="container">
-            <a href="index.html" class="logo">
-                <img src="imagenes/logos/NAAS-Logo-dark.png" alt="NaaS" />
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html#features">Plataforma</a></li>
-                <li><a href="index.html#metrics">Resultados</a></li>
-                <li><a href="index.html#pricing">Precios</a></li>
-                <li><a href="index.html#about">Nosotros</a></li>
-                <li class="nav-cta">
-                    <a href="https://naas-client-prod.s3.us-east-1.amazonaws.com/index.html#/login" class="btn-outline">Iniciar Sesión</a>
-                    <a href="index.html#contact" class="btn-primary">Solicita Demo</a>
-                </li>
+<!-- comun:encabezado -->
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+    <div class="container site-header-inner">
+        <a class="logo" href="/" aria-label="NaaS, ir al inicio">
+            <img src="/imagenes/logos/naas-logo.svg" alt="NaaS" width="101" height="32">
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+            <ul class="nav-links" id="menu-principal">
+                <li><a href="/#modulos">Plataforma</a></li>
+                <li><a href="/precios">Precios</a></li>
+                <li><a href="/partners">Partners</a></li>
+                <li><a href="/#nosotros">Nosotros</a></li>
             </ul>
-            <button class="hamburger" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
         </nav>
-    </header>
+        <a class="btn-primary nav-demo" href="/#contact" data-cta="principal">Solicita una demo</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+            <svg class="nav-toggle-abrir" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="nav-toggle-cerrar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+</header>
+<!-- /comun:encabezado -->
 
-    <!-- Mobile Overlay -->
-    <div class="mobile-overlay"></div>
 
-    <main>
+    <main id="contenido" tabindex="-1">
         <section class="privacy-notice">
             <div class="container">
                 <h1>Aviso de Privacidad</h1>
@@ -175,7 +170,7 @@
                     <p>Usted tiene derecho a conocer qué datos personales tenemos de usted, para qué los utilizamos y las condiciones del uso que les damos (Acceso). Asimismo, es su derecho solicitar la corrección de su información personal en caso de que esté desactualizada, sea inexacta o incompleta (Rectificación); que la eliminemos de nuestros registros o bases de datos cuando considere que la misma no está siendo utilizada adecuadamente (Cancelación); así como oponerse al uso de sus datos personales para fines específicos (Oposición). Estos derechos se conocen como derechos ARCO.</p>
 
                     <p>Para el ejercicio de cualquiera de los derechos ARCO, deberá presentar la solicitud respectiva a través del siguiente medio:</p>
-                    <p><strong>Correo electrónico:</strong> hernan@nominaas.com</p>
+                    <p><strong>Correo electrónico:</strong> <a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></p>
                     <p><strong>Domicilio:</strong> Montes Urales 755, Piso 5 Of. 5656, Lomas de Chapultepec, Miguel Hidalgo, CDMX, CP. 11000</p>
 
                     <p>Su solicitud de derechos ARCO deberá contener:</p>
@@ -196,7 +191,7 @@
                 <div class="privacy-section">
                     <h3>LIMITACIÓN DE USO Y DIVULGACIÓN</h3>
                     <p>Con objeto de que pueda limitar el uso y divulgación de su información personal, le ofrecemos los siguientes medios:</p>
-                    <p><strong>Correo electrónico:</strong> contacto@nominaas.com</p>
+                    <p><strong>Correo electrónico:</strong> <a data-contacto="correo" data-u="contacto" data-d="nominaas.com"></a></p>
                     <p><strong>Domicilio:</strong> Montes Urales 755, Piso 5 Of. 5656, Lomas de Chapultepec, Miguel Hidalgo, CDMX, CP. 11000</p>
                 </div>
 
@@ -222,61 +217,62 @@
                 </div>
 
                 <div class="back-link">
-                    <a href="index.html" class="btn-primary btn-primary-lg">Regresar al Inicio</a>
+                    <a href="/" class="btn-primary btn-primary-lg">Regresar al Inicio</a>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="logo">
-                        <img src="imagenes/logos/NAAS-Logo-white (1).png" alt="NaaS" />
-                    </a>
-                    <p>Plataforma integral de nómina diseñada para las empresas en México. Automatiza, cumple y crece.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Producto</h4>
-                    <ul>
-                        <li><a href="index.html#features">Nómina</a></li>
-                        <li><a href="index.html#features">Gestión de Talento</a></li>
-                        <li><a href="index.html#features">Beneficios</a></li>
-                        <li><a href="index.html#pricing">Precios</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Herramientas</h4>
-                    <ul>
-                        <li><a href="calculadora-finiquito.html">Calculadora de finiquito</a></li>
-                        <li><a href="calculadora-aguinaldo.html">Calculadora de aguinaldo</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Empresa</h4>
-                    <ul>
-                        <li><a href="index.html#about">Nosotros</a></li>
-                        <li><a href="aviso-privacidad.html">Aviso de Privacidad</a></li>
-                        <li><a href="terminos-teams.html">Términos de NaaS para Teams</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contacto</h4>
-                    <ul>
-                        <li><a href="mailto:hernan@nominaas.com">hernan@nominaas.com</a></li>
-                        <li><a href="index.html#contact">Contáctanos</a></li>
-                    </ul>
-                </div>
+<!-- comun:pie -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="NaaS, ir al inicio">
+                    <img src="/imagenes/logos/naas-logo-blanco.svg" alt="NaaS" width="101" height="32" loading="lazy">
+                </a>
+                <p>Recursos Humanos y nómina para empresas en México.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 NaaS. Todos los derechos reservados.</p>
-                <a href="aviso-privacidad.html">Aviso de Privacidad</a>
+            <nav class="footer-col" aria-labelledby="pie-producto">
+                <h2 class="footer-title" id="pie-producto">Producto</h2>
+                <ul>
+                    <li><a href="/#modulos">Plataforma</a></li>
+                    <li><a href="/precios">Precios</a></li>
+                    <li><a href="/partners">Partners</a></li>
+                </ul>
+            </nav>
+            <nav class="footer-col" aria-labelledby="pie-herramientas">
+                <h2 class="footer-title" id="pie-herramientas">Herramientas</h2>
+                <ul>
+                    <li><a href="/calculadora-finiquito">Calculadora de finiquito</a></li>
+                    <li><a href="/calculadora-aguinaldo">Calculadora de aguinaldo</a></li>
+                </ul>
+            </nav>
+            <nav class="footer-col" aria-labelledby="pie-empresa">
+                <h2 class="footer-title" id="pie-empresa">Empresa</h2>
+                <ul>
+                    <li><a href="/#nosotros">Nosotros</a></li>
+                    <li><a href="/aviso-de-privacidad">Aviso de privacidad</a></li>
+                    <li><a href="/terminos">Términos de uso</a></li>
+                    <li><a href="/terminos-teams">Términos de NaaS para Teams</a></li>
+                    <li><a href="#" data-abrir-cookies>Cookies</a></li>
+                </ul>
+            </nav>
+            <div class="footer-col">
+                <h2 class="footer-title" id="pie-contacto">Contacto</h2>
+                <ul>
+                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com"></a></li>
+                    <li><a class="btn-primary" href="/#contact" data-cta="final">Solicita una demo</a></li>
+                </ul>
             </div>
         </div>
-    </footer>
-
-    <script src="script.js"></script>
+        <div class="footer-bottom">
+            <p>© 2026 Sistema de Nóminas NaaS, S. de R.L. de C.V.</p>
+        </div>
+    </div>
+</footer>
+<script src="/script.js" defer></script>
+<script src="/js/contacto-oculto.js" defer></script>
+<!-- /comun:pie -->
 </body>
 </html>
