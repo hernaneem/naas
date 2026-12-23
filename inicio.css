@@ -1,0 +1,332 @@
+/* ============================================
+   Inicio (index.html). Solo lee los tokens de style.css; no redefine componentes del sistema.
+   Secciones: .inicio-hero, .inicio-modulos, .inicio-dos-columnas (IA, jornada, nosotros) y el formulario (#contact).
+   ============================================ */
+
+/* ---------- Captura de producto (todavía sin imágenes) ----------
+   Cuando existan las capturas de V2, se usan así dentro de la primera pantalla o de cualquier sección:
+
+     <figure class="inicio-captura">
+         <img src="/imagenes/capturas/tablero.webp" alt="Descripción de lo que muestra" width="1600" height="1000">
+     </figure>
+
+   Proporción 16:10, borde, radio y sombra del sistema. Para ponerla junto al texto de la primera pantalla,
+   agregar la clase .inicio-hero-con-captura al <section class="inicio-hero"> y la figura como segundo hijo de
+   .container; en pantallas anchas el texto y la captura pasan a dos columnas. */
+.inicio-captura {
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
+    background: var(--bg-white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-lg);
+}
+
+.inicio-captura img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+}
+
+/* ---------- Primera pantalla ---------- */
+.inicio-hero {
+    padding-block: clamp(2.5rem, 1.5rem + 5vw, 5rem) clamp(2rem, 1.5rem + 3vw, 3.5rem);
+    background: var(--bg-white);
+    border-bottom: 1px solid var(--border);
+}
+
+.inicio-hero-texto {
+    max-width: 47.5rem;
+}
+
+.inicio-hero-texto > * + * {
+    margin-top: 1.25rem;
+}
+
+.inicio-hero h1 {
+    font-size: clamp(2.125rem, 1.2rem + 3.8vw, 3.5rem);
+}
+
+.inicio-hero .lead {
+    max-width: 40rem;
+    text-wrap: pretty;
+}
+
+.inicio-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.5rem;
+}
+
+/* Cifras confirmadas: texto estático, se leen sin JavaScript */
+.inicio-datos {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 0.9375rem;
+    line-height: 1.35;
+}
+
+.inicio-datos strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: clamp(1.5rem, 1.1rem + 1.8vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+}
+
+@media (max-width: 420px) {
+    .inicio-datos {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .inicio-datos li {
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .inicio-datos strong {
+        display: inline;
+        font-size: 1.375rem;
+    }
+}
+
+@media (min-width: 960px) {
+    .inicio-hero-con-captura > .container {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+        align-items: center;
+    }
+
+    .inicio-hero-con-captura .inicio-datos {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ---------- Módulos: filas separadas por líneas, no tarjetas ---------- */
+.inicio-modulos {
+    border-top: 1px solid var(--border-strong);
+}
+
+.inicio-modulo {
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.75rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.inicio-modulo-cabeza {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    align-content: start;
+}
+
+.inicio-modulo-cabeza p {
+    flex-basis: 100%;
+    color: var(--text-secondary);
+}
+
+.inicio-funciones {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    list-style: none;
+}
+
+.inicio-funciones li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    color: var(--text-primary);
+    line-height: 1.4;
+}
+
+.inicio-funciones .icono {
+    margin-top: 0.15em;
+    width: 1.125rem;
+    height: 1.125rem;
+    color: var(--accent-text);
+}
+
+@media (min-width: 640px) {
+    .inicio-funciones {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 960px) {
+    .inicio-modulo {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+        padding-block: 2rem;
+    }
+}
+
+.inicio-cierre-modulos {
+    margin-top: 1.75rem;
+    color: var(--text-primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+}
+
+/* ---------- Secciones de dos columnas (IA, jornada, nosotros) ---------- */
+.inicio-dos-columnas {
+    display: grid;
+    gap: 2rem;
+}
+
+.inicio-dos-columnas > .section-header {
+    margin-bottom: 0;
+}
+
+.inicio-dos-columnas > .section-header .lead + p {
+    margin-top: 1rem;
+}
+
+@media (min-width: 960px) {
+    .inicio-dos-columnas {
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        gap: 3rem;
+        align-items: start;
+    }
+}
+
+/* La IA: tres afirmaciones separadas por líneas */
+.inicio-lista-definicion {
+    border-top: 1px solid var(--border-strong);
+}
+
+.inicio-lista-definicion > div {
+    padding-block: 1.125rem;
+    border-bottom: 1px solid var(--border-strong);
+}
+
+.inicio-lista-definicion dt {
+    color: var(--text-primary);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.inicio-lista-definicion dd {
+    max-width: 36rem;
+    margin: 0.25rem 0 0;
+}
+
+/* Jornada: del turno a la nómina, cuatro pasos numerados */
+.inicio-pasos {
+    list-style: none;
+    counter-reset: paso;
+    border-top: 1px solid var(--border-strong);
+}
+
+.inicio-pasos li {
+    position: relative;
+    padding: 1.125rem 0 1.125rem 3rem;
+    border-bottom: 1px solid var(--border);
+    counter-increment: paso;
+}
+
+.inicio-pasos li::before {
+    content: counter(paso);
+    position: absolute;
+    top: 1.125rem;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    background: var(--bg-highlight);
+    border-radius: var(--radius-pill);
+    color: var(--accent-text);
+    font-size: 0.9375rem;
+    font-weight: 700;
+}
+
+.inicio-pasos h3 {
+    font-size: 1.0625rem;
+}
+
+.inicio-pasos p {
+    margin-top: 0.125rem;
+}
+
+/* ---------- Nosotros ---------- */
+.inicio-nosotros {
+    background: var(--bg-white);
+    border-top: 1px solid var(--border);
+}
+
+.inicio-nosotros-detalle {
+    display: grid;
+    gap: 1.5rem;
+    justify-items: start;
+    max-width: 36rem;
+}
+
+/* ---------- Formulario: se alinea a la izquierda como el resto de la página ---------- */
+#contact.cta-section {
+    text-align: start;
+}
+
+#contact .container > p {
+    margin-inline: 0;
+}
+
+#contact .lead-form {
+    margin: 2rem 0 0;
+}
+
+@media (min-width: 960px) {
+    #contact .container {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+        column-gap: 3rem;
+        align-content: start;
+        align-items: start;
+    }
+
+    #contact .container > :not(.lead-form) {
+        grid-column: 1;
+    }
+
+    #contact .lead-form {
+        grid-column: 2;
+        grid-row: 1 / span 6;
+        max-width: none;
+        margin: 0;
+    }
+}
+
+/* Primera pantalla ancha: texto a la izquierda y cifras en columna a la derecha, para que no quede vacía sin captura.
+   Con .inicio-hero-con-captura (ver arriba) las cifras vuelven a ir debajo. */
+@media (min-width: 960px) {
+    .inicio-hero:not(.inicio-hero-con-captura) > .container {
+        display: grid;
+        grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+        column-gap: 4rem;
+        align-items: center;
+    }
+
+    .inicio-hero:not(.inicio-hero-con-captura) .inicio-datos {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+        margin-top: 0;
+        padding: 0 0 0 2rem;
+        border-top: 0;
+        border-left: 1px solid var(--border-strong);
+    }
+}
