@@ -16,8 +16,6 @@
 /.worktrees/
 /.scratch/
 
-# Archivos del repo y de GitHub Pages
+# Archivos del repo
 /*.md
 /package.json
-/_config.yml
-/CNAME

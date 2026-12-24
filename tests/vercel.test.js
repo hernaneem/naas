@@ -18,8 +18,14 @@ const config = JSON.parse(leer('vercel.json'));
 const ignorados = () => leer('.vercelignore').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
 
 test('.vercelignore excluye todo lo de T6 y también herramientas/', () => {
-  const esperados = ['/docs/', '/tests/', '/leads/', '/herramientas/', '/NaaS Info/', '/NAASV2/', '/Propuestas/', '/.claude/', '/.worktrees/', '/.scratch/', '/*.md', '/package.json', '/_config.yml', '/CNAME'];
+  const esperados = ['/docs/', '/tests/', '/leads/', '/herramientas/', '/NaaS Info/', '/NAASV2/', '/Propuestas/', '/.claude/', '/.worktrees/', '/.scratch/', '/*.md', '/package.json'];
   for (const e of esperados) assert.ok(ignorados().includes(e), `falta ${e}`);
+});
+
+test('el repo ya no trae CNAME ni _config.yml en la raíz (eran de GitHub Pages)', () => {
+  for (const archivo of ['CNAME', '_config.yml']) {
+    assert.ok(!existsSync(resolve(raiz, archivo)), `${archivo} sigue en la raíz`);
+  }
 });
 
 test('.vercelignore no excluye páginas ni recursos del sitio', () => {
