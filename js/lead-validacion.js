@@ -1,3 +1,6 @@
+// El correo se arma por partes para que la dirección no aparezca escrita en el archivo.
+export const CORREO_CONTACTO = 'hernan' + '@' + 'nominaas.com';
+
 export const RANGOS_COLABORADORES = Object.freeze(['1–50', '51–200', '201–1000', 'Más de 1000']);
 
 const ORDEN_CAMPOS = ['empresa', 'nombre', 'correo', 'whatsapp', 'colaboradores', 'mensaje', 'pagina', 'utm'];
@@ -46,5 +49,5 @@ export function armarMailto(datos = {}) {
     `Colaboradores: ${datos.colaboradores || ''}`,
     `Mensaje: ${datos.mensaje || ''}`,
   ].join('\n');
-  return `mailto:hernan@nominaas.com?subject=${encodeURIComponent('Quiero información de NaaS')}&body=${encodeURIComponent(cuerpo)}`;
+  return `mailto:${CORREO_CONTACTO}?subject=${encodeURIComponent('Quiero información de NaaS')}&body=${encodeURIComponent(cuerpo)}`;
 }

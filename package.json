@@ -3,6 +3,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/*.test.js"
+    "test": "node --test tests/*.test.js",
+    "comunes": "node herramientas/sincronizar-comunes.mjs",
+    "servir": "node herramientas/servidor-local.mjs",
+    "sitemap": "node herramientas/generar-sitemap.mjs",
+    "prepublicar": "node herramientas/prepublicar.mjs"
   }
 }

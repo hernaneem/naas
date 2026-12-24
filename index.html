@@ -3,516 +3,336 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NaaS - Plataforma de Nómina en México</title>
-    <meta name="description" content="NaaS es la plataforma definitiva para la gestión de nómina en México. Automatiza, simplifica y cumple con todas tus obligaciones fiscales.">
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="leads.css?v=20261025">
+    <title>Recursos Humanos y nómina en una sola plataforma | NaaS</title>
+    <meta name="description" content="Expediente, asistencia, nómina, reclutamiento y canal de denuncias para empresas en México. Con IA donde ahorra horas y expertos en nómina.">
+    <link rel="canonical" href="https://nominaas.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="NaaS">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:title" content="Recursos Humanos y nómina en una sola plataforma | NaaS">
+    <meta property="og:description" content="Expediente, asistencia, nómina, reclutamiento y canal de denuncias para empresas en México. Con IA donde ahorra horas y expertos en nómina.">
+    <meta property="og:url" content="https://nominaas.com/">
+    <meta property="og:image" content="https://nominaas.com/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="NaaS: Recursos Humanos y nómina en una sola plataforma para empresas en México">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Recursos Humanos y nómina en una sola plataforma | NaaS">
+    <meta name="twitter:description" content="Expediente, asistencia, nómina, reclutamiento y canal de denuncias para empresas en México. Con IA donde ahorra horas y expertos en nómina.">
+    <meta name="twitter:image" content="https://nominaas.com/og.jpg">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fuentes/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/leads.css?v=20261223">
+    <link rel="stylesheet" href="/inicio.css">
+    <script src="/banner-cookies.js" data-ga4-id="" defer></script>
 </head>
 <body>
-    <!-- Header -->
-    <header>
-        <nav class="container">
-            <a href="index.html" class="logo">
-                <img src="imagenes/logos/NAAS-Logo-dark.png" alt="NaaS" />
-            </a>
-            <ul class="nav-links">
-                <li><a href="index.html#features">Plataforma</a></li>
-                <li><a href="precios.html">Precios</a></li>
-                <li><a href="partners.html">Partners</a></li>
-                <li><a href="index.html#about">Nosotros</a></li>
-                <li class="nav-cta">
-                    <a href="https://naas-client-prod.s3.us-east-1.amazonaws.com/index.html#/login" class="btn-outline">Iniciar Sesión</a>
-                    <a href="#contact" class="btn-primary">Solicita Demo</a>
-                </li>
+<!-- comun:encabezado -->
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<header class="site-header">
+    <div class="container site-header-inner">
+        <a class="logo" href="/" aria-label="NaaS, ir al inicio">
+            <img src="/imagenes/logos/naas-logo.svg" alt="NaaS" width="101" height="32">
+        </a>
+        <nav class="site-nav" aria-label="Principal">
+            <ul class="nav-links" id="menu-principal">
+                <li><a href="/#modulos">Plataforma</a></li>
+                <li><a href="/precios">Precios</a></li>
+                <li><a href="/partners">Partners</a></li>
+                <li><a href="/#nosotros">Nosotros</a></li>
             </ul>
-            <button class="hamburger" aria-label="Abrir menú">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
         </nav>
-    </header>
+        <a class="btn-primary nav-demo" href="/#contact" data-cta="principal">Solicita una demo</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Menú">
+            <svg class="nav-toggle-abrir" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            <svg class="nav-toggle-cerrar" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+    </div>
+</header>
+<!-- /comun:encabezado -->
 
-    <!-- Mobile Overlay -->
-    <div class="mobile-overlay"></div>
 
-    <main>
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-grid"></div>
+    <main id="contenido" tabindex="-1">
+        <!-- Primera pantalla -->
+        <section class="inicio-hero" aria-labelledby="hero-titulo">
             <div class="container">
-                <div class="hero-content">
-                    <div class="hero-badge">Nómina as a Service · Hecho para México</div>
-                    <h1>La plataforma definitiva para la <span>nómina en México</span></h1>
-                    <p>Automatiza tu nómina, cumple con el SAT y gestiona a tu equipo desde un solo lugar. Diseñado por expertos en nómina mexicana.</p>
-                    <div class="hero-buttons">
-                        <a href="#contact" class="btn-primary btn-primary-lg">Solicita una Demo <i class='bx bx-right-arrow-alt'></i></a>
-                        <a href="#features" class="btn-outline-light">Conoce más</a>
-                    </div>
-                    <div class="hero-trust">
-                        <span><i class='bx bx-check-circle'></i> Timbrado CFDI automático</span>
-                        <span><i class='bx bx-check-circle'></i> Cumplimiento SAT garantizado</span>
-                        <span><i class='bx bx-check-circle'></i> Soporte experto</span>
+                <div class="inicio-hero-texto">
+                    <h1 id="hero-titulo">Recursos Humanos y nómina en una sola plataforma</h1>
+                    <p class="lead">Expediente, asistencia, nómina, reclutamiento y canal de denuncias para empresas en México. Con IA donde ahorra horas y con expertos en nómina cuando los necesitas.</p>
+                    <div class="inicio-acciones">
+                        <a class="btn-primary btn-lg" href="#contact">Solicita una demo</a>
+                        <a class="btn-secondary btn-lg" href="/precios">Ver precios</a>
                     </div>
                 </div>
-                <div class="hero-visual">
-                    <!-- Dashboard mockup (pure HTML/CSS) -->
-                    <div class="dashboard-mock" role="img" aria-label="Vista del panel de nómina de NaaS: nómina de junio 2026 con métricas, gráfica por quincena y lista de colaboradores timbrados.">
-                        <div class="dash-topbar">
-                            <div class="dash-dots"><span></span><span></span><span></span></div>
-                            <div class="dash-urlbar"><i class='bx bxs-lock-alt'></i> app.nominaas.com</div>
-                        </div>
-                        <div class="dash-body">
-                            <aside class="dash-sidebar">
-                                <div class="dash-logo-dot"></div>
-                                <div class="dash-nav-ico active"><i class='bx bxs-dashboard'></i></div>
-                                <div class="dash-nav-ico"><i class='bx bxs-group'></i></div>
-                                <div class="dash-nav-ico"><i class='bx bxs-receipt'></i></div>
-                                <div class="dash-nav-ico"><i class='bx bxs-bar-chart-alt-2'></i></div>
-                                <div class="dash-nav-ico"><i class='bx bxs-cog'></i></div>
-                            </aside>
-                            <div class="dash-main">
-                                <div class="dash-head">
-                                    <div>
-                                        <h4>Nómina · Junio 2026</h4>
-                                        <p>Quincena 12 · 142 colaboradores</p>
-                                    </div>
-                                    <div class="dash-run-btn">Procesar</div>
-                                </div>
-                                <div class="dash-kpis">
-                                    <div class="dash-kpi">
-                                        <div class="dash-kpi-label">Total nómina</div>
-                                        <div class="dash-kpi-value">$1.28M</div>
-                                        <div class="dash-kpi-trend up"><i class='bx bx-trending-up'></i> 4.2%</div>
-                                    </div>
-                                    <div class="dash-kpi">
-                                        <div class="dash-kpi-label">Colaboradores</div>
-                                        <div class="dash-kpi-value">142</div>
-                                        <div class="dash-kpi-trend up"><i class='bx bx-trending-up'></i> +6</div>
-                                    </div>
-                                    <div class="dash-kpi">
-                                        <div class="dash-kpi-label">Timbrados</div>
-                                        <div class="dash-kpi-value">142/142</div>
-                                        <div class="dash-kpi-trend neutral"><i class='bx bx-check-double'></i> 100%</div>
-                                    </div>
-                                </div>
-                                <div class="dash-chart">
-                                    <div class="dash-chart-head">
-                                        <span>Costo por quincena</span>
-                                        <em>Últimos 8 periodos</em>
-                                    </div>
-                                    <div class="dash-bars">
-                                        <i style="height:48%;animation-delay:.05s"></i>
-                                        <i style="height:62%;animation-delay:.12s"></i>
-                                        <i style="height:55%;animation-delay:.19s"></i>
-                                        <i style="height:70%;animation-delay:.26s"></i>
-                                        <i style="height:66%;animation-delay:.33s"></i>
-                                        <i style="height:82%;animation-delay:.40s"></i>
-                                        <i style="height:74%;animation-delay:.47s"></i>
-                                        <i class="peak" style="height:100%;animation-delay:.54s"></i>
-                                    </div>
-                                </div>
-                                <div class="dash-rows">
-                                    <div class="dash-row">
-                                        <div class="dash-avatar a1">JV</div>
-                                        <div class="dash-row-name"><strong>Javier Vázquez</strong><small>Dirección General</small></div>
-                                        <div class="dash-row-pay">$48,200</div>
-                                        <div class="dash-chip"><i class='bx bx-check'></i> Timbrado</div>
-                                    </div>
-                                    <div class="dash-row">
-                                        <div class="dash-avatar a2">RM</div>
-                                        <div class="dash-row-name"><strong>Reyna Martínez</strong><small>Operaciones</small></div>
-                                        <div class="dash-row-pay">$22,750</div>
-                                        <div class="dash-chip"><i class='bx bx-check'></i> Timbrado</div>
-                                    </div>
-                                    <div class="dash-row">
-                                        <div class="dash-avatar a3">AA</div>
-                                        <div class="dash-row-name"><strong>Alejandro Arzate</strong><small>Ventas</small></div>
-                                        <div class="dash-row-pay">$18,400</div>
-                                        <div class="dash-chip"><i class='bx bx-check'></i> Timbrado</div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="dash-float">
-                            <div class="dash-float-ico"><i class='bx bxs-check-shield'></i></div>
-                            <div class="dash-float-txt">
-                                <strong>CFDI timbrado</strong>
-                                <small>142 recibos ante el SAT</small>
-                            </div>
-                        </div>
+                <ul class="inicio-datos" aria-label="NaaS en cifras">
+                    <li><strong class="num">+100</strong> empresas</li>
+                    <li><strong class="num">+10,000</strong> colaboradores</li>
+                    <li><strong class="num">+50,000</strong> recibos timbrados</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Módulos -->
+        <section id="modulos" class="section" aria-labelledby="modulos-titulo">
+            <div class="container">
+                <div class="section-header section-header-start">
+                    <span class="eyebrow">La plataforma</span>
+                    <h2 id="modulos-titulo">Una base de RH y los módulos que necesites</h2>
+                    <p class="lead">Empieza con la Plataforma de RH y suma los módulos que tu empresa necesite. Todos usan la misma información de tu gente.</p>
+                </div>
+                <div class="inicio-modulos">
+                <article class="inicio-modulo inicio-modulo-base" id="modulo-rh" aria-labelledby="modulo-rh-titulo">
+                    <div class="inicio-modulo-cabeza">
+                        <h3 id="modulo-rh-titulo">Plataforma de RH</h3>
+                        <span class="badge badge-accent">Siempre incluida</span>
+                        <p>La base: la información de tu gente en un solo lugar.</p>
                     </div>
+                    <ul class="inicio-funciones">
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Expediente digital</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Organigrama</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vacaciones y permisos</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Comunicados</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Herramientas de trabajo</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Canal de denuncias</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Portal del colaborador</span></li>
+                    </ul>
+                </article>
+                <article class="inicio-modulo" id="modulo-asistencia" aria-labelledby="modulo-asistencia-titulo">
+                    <div class="inicio-modulo-cabeza">
+                        <h3 id="modulo-asistencia-titulo">Asistencia</h3>
+                        <p>Sabe quién trabajó, cuándo y desde dónde.</p>
+                    </div>
+                    <ul class="inicio-funciones">
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Turnos</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Reloj con geolocalización</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Checada por WhatsApp y Teams</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Horas extra con autorización</span></li>
+                    </ul>
+                </article>
+                <article class="inicio-modulo" id="modulo-nomina" aria-labelledby="modulo-nomina-titulo">
+                    <div class="inicio-modulo-cabeza">
+                        <h3 id="modulo-nomina-titulo">Nómina</h3>
+                        <p>Calcula y timbra la nómina conforme a la normativa mexicana.</p>
+                    </div>
+                    <ul class="inicio-funciones">
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cálculo de nómina</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Timbrado de CFDI</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Conexión con IDSE</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Finiquitos</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Aguinaldo y PTU</span></li>
+                    </ul>
+                </article>
+                <article class="inicio-modulo" id="modulo-talento" aria-labelledby="modulo-talento-titulo">
+                    <div class="inicio-modulo-cabeza">
+                        <h3 id="modulo-talento-titulo">Talento</h3>
+                        <p>Del puesto vacante al primer día de trabajo.</p>
+                    </div>
+                    <ul class="inicio-funciones">
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vacantes</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Portal de empleo</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Análisis de CV con IA</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Onboarding con documentos</span></li>
+                    </ul>
+                </article>
+                <article class="inicio-modulo" id="modulo-capacitacion" aria-labelledby="modulo-capacitacion-titulo">
+                    <div class="inicio-modulo-cabeza">
+                        <h3 id="modulo-capacitacion-titulo">Capacitación</h3>
+                        <span class="badge">Próximamente</span>
+                        <p>Cursos para tu equipo, con su constancia.</p>
+                    </div>
+                    <ul class="inicio-funciones">
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Cursos creados con IA</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Constancias DC-3</span></li>
+                        <li><svg class="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Biblioteca</span></li>
+                    </ul>
+                </article>
+                </div>
+                <p class="inicio-cierre-modulos">Paga solo los módulos que usas. <a href="/precios">Ver precios</a></p>
+            </div>
+        </section>
+
+        <!-- La IA y cómo se cobra -->
+        <section id="ia" class="section section-alt" aria-labelledby="ia-titulo">
+            <div class="container inicio-dos-columnas">
+                <div class="section-header section-header-start">
+                    <span class="eyebrow">Inteligencia artificial</span>
+                    <h2 id="ia-titulo">La IA va incluida y tú decides cuándo usarla</h2>
+                    <p class="lead">Ayuda en las tareas que más tiempo llevan, sin que tengas que activar nada aparte.</p>
+                    <p><a href="/precios">Ver el detalle en precios</a></p>
+                </div>
+                <dl class="inicio-lista-definicion">
+                    <div>
+                        <dt>Nada se analiza solo</dt>
+                        <dd>Tú eliges qué candidatos revisar con IA.</dd>
+                    </div>
+                    <div>
+                        <dt>Incluido en la plataforma</dt>
+                        <dd>Redactar vacantes, cargar a tu plantilla y leer tu constancia fiscal no gastan créditos.</dd>
+                    </div>
+                    <div>
+                        <dt>El análisis de CV usa créditos</dt>
+                        <dd>Los créditos vienen con el módulo de Talento.</dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Asistencia y jornada de 40 horas -->
+        <section id="jornada" class="section" aria-labelledby="jornada-titulo">
+            <div class="container inicio-dos-columnas">
+                <div class="section-header section-header-start">
+                    <span class="eyebrow">Asistencia</span>
+                    <h2 id="jornada-titulo">Registra la jornada de 40 horas sin trabajo extra</h2>
+                    <p class="lead">Con una jornada más corta, medir bien el tiempo trabajado importa más. NaaS lleva el registro de cada colaborador y lo entrega a la nómina.</p>
+                </div>
+                <ol class="inicio-pasos">
+                    <li>
+                        <h3>Turnos</h3>
+                        <p>Asigna a cada colaborador su horario de trabajo.</p>
+                    </li>
+                    <li>
+                        <h3>Checada</h3>
+                        <p>Desde el teléfono, WhatsApp o Teams, con geolocalización.</p>
+                    </li>
+                    <li>
+                        <h3>Horas extra</h3>
+                        <p>Se autorizan antes de pagarse, no después.</p>
+                    </li>
+                    <li>
+                        <h3>Nómina</h3>
+                        <p>Lo registrado llega al cálculo, sin capturarlo de nuevo.</p>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- Nosotros -->
+        <section id="nosotros" class="section inicio-nosotros" aria-labelledby="nosotros-titulo">
+            <div class="container inicio-dos-columnas">
+                <div class="section-header section-header-start">
+                    <span class="eyebrow">Nosotros</span>
+                    <h2 id="nosotros-titulo">Diseñado por expertos en nómina mexicana</h2>
+                    <p class="lead">NaaS nació de la práctica diaria de la nómina en México y está hecho para la legislación fiscal y laboral del país.</p>
+                </div>
+                <div class="inicio-nosotros-detalle">
+                    <p>Cuando tienes una duda, te responde una persona que conoce la nómina. El soporte lo da un equipo de especialistas, no solo un manual.</p>
+                    <a class="btn-secondary" href="#contact">Habla con el equipo</a>
                 </div>
             </div>
         </section>
 
-        <!-- Social Proof -->
-        <section class="social-proof">
+        <!-- Formulario -->
+        <section id="contact" class="section section-alt cta-section cta-section-columnas" aria-labelledby="contacto-titulo">
             <div class="container">
-                <p>Con la confianza de empresas líderes en México</p>
-                <div class="logos-carousel">
-                    <div class="logos-track">
-                        <img src="imagenes/logos/632a51cf099f1485ebdd6979_cubbo-logo.svg" alt="Cubbo" />
-                        <img src="imagenes/logos/67b777d793bc6f3b3b8d4aed_logo.svg" alt="Grupo IPS" />
-                        <img src="imagenes/logos/66fecbb91b23b2a40c273bb2_srm-logo.svg" alt="SCR México" />
-                        <img src="imagenes/logos/logo_head_web_multicleaners.svg" alt="MultiCleaners" />
-                        <img src="imagenes/logos/647399dc6fc6bf5f6fe1225b_0267_Aplin_imagotipo_negro-cropped.svg" alt="Aplin" />
-                        <img src="imagenes/logos/alianzacorp-light.svg" alt="Alianza Corp" />
-                        <!-- Duplicados para efecto infinito -->
-                        <img src="imagenes/logos/632a51cf099f1485ebdd6979_cubbo-logo.svg" alt="Cubbo" />
-                        <img src="imagenes/logos/67b777d793bc6f3b3b8d4aed_logo.svg" alt="Grupo IPS" />
-                        <img src="imagenes/logos/66fecbb91b23b2a40c273bb2_srm-logo.svg" alt="SCR México" />
-                        <img src="imagenes/logos/logo_head_web_multicleaners.svg" alt="MultiCleaners" />
-                        <img src="imagenes/logos/647399dc6fc6bf5f6fe1225b_0267_Aplin_imagotipo_negro-cropped.svg" alt="Aplin" />
-                        <img src="imagenes/logos/alianzacorp-light.svg" alt="Alianza Corp" />
+                <div class="cta-texto">
+                    <span class="eyebrow">Solicita una demo</span>
+                    <h2 id="contacto-titulo">Cuéntanos de tu empresa</h2>
+                    <p>Te contactamos para conocer cómo llevas hoy tus procesos de Recursos Humanos y nómina, y para agendar una demo.</p>
+                    <div class="cta-contact-info">
+                        <p>O escríbenos a <a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></p>
                     </div>
                 </div>
-            </div>
-        </section>
-
-        <!-- Features with Tabs -->
-        <section id="features" class="section section-alt">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Plataforma</span>
-                    <h2>Todo lo que necesitas, <span class="hl">en un solo lugar</span></h2>
-                    <p>Una plataforma integral para nómina, gestión de talento y beneficios. Sin complicaciones.</p>
-                </div>
-
-                <div class="features-tabs">
-                    <button class="tab-btn active" data-tab="nomina">Nómina y Cumplimiento</button>
-                    <button class="tab-btn" data-tab="talento">Gestión de Talento</button>
-                    <button class="tab-btn" data-tab="beneficios">Beneficios</button>
-                </div>
-
-                <!-- Tab: Nómina y Cumplimiento -->
-                <div class="tab-content active" data-tab-content="nomina">
-                    <div class="features-grid">
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-calculator'></i>
-                            <h3>Procesamiento de Nómina</h3>
-                            <p>Calcula y procesa tu nómina de forma masiva o individual con precisión milimétrica.</p>
+                <div class="cta-formulario">
+                    <form id="formulario-lead" class="lead-form" novalidate>
+                        <div class="lead-field">
+                            <label for="lead-nombre">Nombre</label>
+                            <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-receipt'></i>
-                            <h3>Timbrado de Recibos (CFDI)</h3>
-                            <p>Genera y timbra tus recibos de nómina ante el SAT de manera automática y sin complicaciones.</p>
+                        <div class="lead-field">
+                            <label for="lead-empresa">Empresa</label>
+                            <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-dollar-circle'></i>
-                            <h3>Cálculo de Impuestos</h3>
-                            <p>Asegura el cumplimiento fiscal con nuestro motor de cálculo de impuestos siempre actualizado.</p>
+                        <div class="lead-field">
+                            <label for="lead-correo">Correo de trabajo</label>
+                            <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-bar-chart-alt-2'></i>
-                            <h3>Reportes Inteligentes</h3>
-                            <p>Obtén reportes detallados y personalizados para una toma de decisiones informada.</p>
+                        <div class="lead-field">
+                            <label for="lead-whatsapp">WhatsApp</label>
+                            <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bx-transfer-alt'></i>
-                            <h3>Procesos de Alta y Baja</h3>
-                            <p>Simplifica la incorporación y desvinculación de personal, incluyendo finiquitos y liquidaciones.</p>
+                        <div class="lead-field lead-field-wide">
+                            <label for="lead-colaboradores">Número de colaboradores</label>
+                            <select id="lead-colaboradores" name="colaboradores" required>
+                                <option value="">Selecciona</option>
+                                <option value="1–50">1–50</option>
+                                <option value="51–200">51–200</option>
+                                <option value="201–1000">201–1000</option>
+                                <option value="Más de 1000">Más de 1000</option>
+                            </select>
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-shield-alt-2'></i>
-                            <h3>Asistencia Legal (IA)</h3>
-                            <p>Bot asistido por IA con +1,000 horas en LIMSS, LFT, LISR e Infonavit para evitar contingencias.</p>
+                        <div class="lead-field lead-field-wide">
+                            <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
+                            <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Tab: Gestión de Talento -->
-                <div class="tab-content" data-tab-content="talento">
-                    <div class="features-grid">
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-user-plus'></i>
-                            <h3>Onboarding Automatizado</h3>
-                            <p>Olvídate de expedientes incompletos: envía un link y las personas suben su información.</p>
+                        <div class="lead-honeypot" aria-hidden="true">
+                            <label for="lead-sitio-web">No llenar este campo</label>
+                            <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-search-alt-2'></i>
-                            <h3>Reclutamiento y Selección</h3>
-                            <p>Bot con IA para filtrar CVs y ATS integrado para controlar candidatos de punta a punta.</p>
+                        <div class="lead-submit-wrap">
+                            <noscript><p class="lead-nota-sin-js">Este formulario necesita JavaScript para enviarse. Actívalo o escríbenos a hernan&#64;nominaas&#46;com.</p></noscript>
+                            <button class="btn-primary btn-primary-lg" type="submit" disabled>Quiero que me contacten</button>
                         </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-plane-alt'></i>
-                            <h3>Vacaciones y Permisos</h3>
-                            <p>Administra vacaciones y permisos con histórico, fechas de vencimiento y reportes.</p>
-                        </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-folder-open'></i>
-                            <h3>Gestión Documental</h3>
-                            <p>Almacena y gestiona de forma segura todos los documentos de tus colaboradores.</p>
-                        </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-door-open'></i>
-                            <h3>Control de Accesos</h3>
-                            <p>Registra entradas y salidas; integración con relojes checadores para bajar datos directo.</p>
-                        </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-wrench'></i>
-                            <h3>Admin. Herramientas de Trabajo</h3>
-                            <p>Asigna y controla las herramientas entregadas a cada colaborador desde su alta.</p>
-                        </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-badge-check'></i>
-                            <h3>Firma Digital (NOM-151)</h3>
-                            <p>El papeleo es cosa del pasado: firmas digitales y legales aprobadas con NOM-151.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tab: Beneficios -->
-                <div class="tab-content" data-tab-content="beneficios">
-                    <div class="features-grid">
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-shield-quarter'></i>
-                            <h3>Seguros y Cobertura</h3>
-                            <p>Ofrece seguros de Gastos Médicos Mayores, de vida y más, de forma sencilla.</p>
-                        </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-credit-card'></i>
-                            <h3>Vales Flexibles</h3>
-                            <p>Implementa vales de despensa, restaurante o gasolina como parte de tu paquete de compensación.</p>
-                        </div>
-                        <div class="feature-card reveal">
-                            <i class='bx bxs-wallet'></i>
-                            <h3>Adelanto de Nómina</h3>
-                            <p>Permite que tus colaboradores accedan a su salario ganado cuando lo necesiten, sin afectar tu flujo de caja.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Metrics -->
-        <section id="metrics" class="section">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Impacto</span>
-                    <h2>Resultados que <span class="hl">hablan por sí solos</span></h2>
-                    <p>Empresas de todos los tamaños confían en NaaS para su nómina.</p>
-                </div>
-                <div class="metrics-grid">
-                    <div class="metric-item reveal">
-                        <div class="metric-number" data-target="50">0</div>
-                        <div class="metric-label">Empresas activas</div>
-                    </div>
-                    <div class="metric-item reveal">
-                        <div class="metric-number" data-target="5000">0</div>
-                        <div class="metric-label">Colaboradores gestionados</div>
-                    </div>
-                    <div class="metric-item reveal">
-                        <div class="metric-number" data-target="99" data-suffix=".9%">0</div>
-                        <div class="metric-label">Disponibilidad</div>
-                    </div>
-                    <div class="metric-item reveal">
-                        <div class="metric-number" data-target="10000">0</div>
-                        <div class="metric-label">Recibos timbrados</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Testimonials -->
-        <section id="testimonials" class="section section-alt">
-            <div class="container">
-                <div class="section-header">
-                    <span class="eyebrow">Testimonios</span>
-                    <h2>Lo que dicen <span class="hl">nuestros clientes</span></h2>
-                    <p>Empresas reales que ya transformaron su gestión de nómina con NaaS.</p>
-                </div>
-                <div class="testimonials-grid">
-                    <div class="testimonial-card reveal">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"NaaS nos ahorró más de 20 horas al mes en procesos de nómina. El timbrado automático y los reportes en tiempo real cambiaron completamente nuestra operación."</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar" aria-hidden="true">JV</div>
-                            <div class="testimonial-info">
-                                <h4>Javier Vazquez</h4>
-                                <span>CEO — SRM Marketing</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card reveal">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"Llevamos más de dos años trabajando con la plataforma y nos sorprende la velocidad con la que trabaja el equipo, así como la facilidad que hemos tenido para manejar todas las nóminas de nuestros clientes."</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar av-2" aria-hidden="true">AA</div>
-                            <div class="testimonial-info">
-                                <h4>Alejandro Arzate</h4>
-                                <span>CEO — Grupo IPS</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="testimonial-card reveal">
-                        <div class="testimonial-stars">★★★★★</div>
-                        <p class="testimonial-text">"Por la naturaleza de nuestro negocio, la operación era un caos. A partir de que nos cambiamos con NaaS, todo ha sido mucho más fluido y con toda la información centralizada.</p>
-                        <div class="testimonial-author">
-                            <div class="testimonial-avatar av-3" aria-hidden="true">RV</div>
-                            <div class="testimonial-info">
-                                <h4>Reyna Vazquez</h4>
-                                <span>Gerente de Operaciones — MultiCleaners</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-
-        <!-- About / Why NaaS -->
-        <section id="about" class="section">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="about-text">
-                        <span class="eyebrow">Por qué NaaS</span>
-                        <h2>Diseñado por expertos en nómina mexicana</h2>
-                        <p>NaaS nació de la necesidad real de simplificar la nómina en México. Combinamos años de experiencia en recursos humanos con la mejor tecnología para ofrecerte una plataforma robusta, segura y siempre actualizada.</p>
-                        <a href="#contact" class="btn-primary">Agenda una reunión</a>
-                    </div>
-                    <div class="value-props">
-                        <div class="value-prop reveal">
-                            <div class="value-prop-icon"><i class='bx bxs-map-alt'></i></div>
-                            <div>
-                                <h4>Hecho para México</h4>
-                                <p>100% adaptado a la legislación fiscal y laboral mexicana. IMSS, ISR, Infonavit y más.</p>
-                            </div>
-                        </div>
-                        <div class="value-prop reveal">
-                            <div class="value-prop-icon"><i class='bx bxs-lock-alt'></i></div>
-                            <div>
-                                <h4>Seguridad empresarial</h4>
-                                <p>Infraestructura en la nube con cifrado de datos y respaldos automáticos continuos.</p>
-                            </div>
-                        </div>
-                        <div class="value-prop reveal">
-                            <div class="value-prop-icon"><i class='bx bxs-bot'></i></div>
-                            <div>
-                                <h4>Inteligencia artificial integrada</h4>
-                                <p>Asistente legal con IA, filtrado de CVs automatizado y reportes inteligentes.</p>
-                            </div>
-                        </div>
-                        <div class="value-prop reveal">
-                            <div class="value-prop-icon"><i class='bx bxs-conversation'></i></div>
-                            <div>
-                                <h4>Soporte especializado</h4>
-                                <p>Equipo de expertos en nómina disponible para resolver tus dudas cuando lo necesites.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- CTA Final -->
-        <section id="contact" class="section-dark cta-section">
-            <div class="container">
-                <span class="eyebrow">Empieza hoy</span>
-                <h2>¿Listo para modernizar tu nómina?</h2>
-                <p>Cuéntanos sobre tu empresa y nuestro equipo te contactará para conocer tus necesidades de nómina.</p>
-                <form id="formulario-lead" class="lead-form" novalidate>
-                    <div class="lead-field">
-                        <label for="lead-nombre">Nombre</label>
-                        <input id="lead-nombre" name="nombre" type="text" autocomplete="name" maxlength="100" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-empresa">Empresa</label>
-                        <input id="lead-empresa" name="empresa" type="text" autocomplete="organization" maxlength="150" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-correo">Correo de trabajo</label>
-                        <input id="lead-correo" name="correo" type="email" autocomplete="email" maxlength="254" required>
-                    </div>
-                    <div class="lead-field">
-                        <label for="lead-whatsapp">WhatsApp</label>
-                        <input id="lead-whatsapp" name="whatsapp" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required>
-                    </div>
-                    <div class="lead-field lead-field-wide">
-                        <label for="lead-colaboradores">Número de colaboradores</label>
-                        <select id="lead-colaboradores" name="colaboradores" required>
-                            <option value="">Selecciona</option>
-                            <option value="1–50">1–50</option>
-                            <option value="51–200">51–200</option>
-                            <option value="201–1000">201–1000</option>
-                            <option value="Más de 1000">Más de 1000</option>
-                        </select>
-                    </div>
-                    <div class="lead-field lead-field-wide">
-                        <label for="lead-mensaje">Mensaje <span>(opcional)</span></label>
-                        <textarea id="lead-mensaje" name="mensaje" maxlength="2000"></textarea>
-                    </div>
-                    <div class="lead-honeypot" aria-hidden="true">
-                        <label for="lead-sitio-web">No llenar este campo</label>
-                        <input id="lead-sitio-web" name="sitio_web" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
-                    </div>
-                    <div class="lead-submit-wrap">
-                        <button class="btn-primary btn-primary-lg" type="submit">Quiero que me contacten</button>
-                    </div>
-                    <p class="lead-privacidad">Al enviar aceptas nuestro <a href="aviso-privacidad.html">aviso de privacidad</a>.</p>
-                </form>
-                <div class="cta-contact-info">
-                    <p>O escríbenos a <a href="mailto:hernan@nominaas.com">hernan@nominaas.com</a></p>
+                        <p class="lead-privacidad">Al enviar aceptas nuestro <a href="/aviso-de-privacidad">aviso de privacidad</a>.</p>
+                    </form>
                 </div>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <a href="index.html" class="logo">
-                        <img src="imagenes/logos/NAAS-Logo-white (1).png" alt="NaaS" />
-                    </a>
-                    <p>Plataforma integral de nómina diseñada para las empresas en México. Automatiza, cumple y crece.</p>
-                </div>
-                <div class="footer-col">
-                    <h4>Producto</h4>
-                    <ul>
-                        <li><a href="index.html#features">Nómina</a></li>
-                        <li><a href="index.html#features">Gestión de Talento</a></li>
-                        <li><a href="index.html#features">Beneficios</a></li>
-                        <li><a href="precios.html">Precios</a></li>
-                        <li><a href="partners.html">Partners</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Herramientas</h4>
-                    <ul>
-                        <li><a href="calculadora-finiquito.html">Calculadora de finiquito</a></li>
-                        <li><a href="calculadora-aguinaldo.html">Calculadora de aguinaldo</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Empresa</h4>
-                    <ul>
-                        <li><a href="index.html#about">Nosotros</a></li>
-                        <li><a href="aviso-privacidad.html">Aviso de Privacidad</a></li>
-                        <li><a href="terminos-teams.html">Términos de NaaS para Teams</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h4>Contacto</h4>
-                    <ul>
-                        <li><a href="mailto:hernan@nominaas.com">hernan@nominaas.com</a></li>
-                        <li><a href="#contact">Contáctanos</a></li>
-                    </ul>
-                </div>
+<!-- comun:pie -->
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="logo" href="/" aria-label="NaaS, ir al inicio">
+                    <img src="/imagenes/logos/naas-logo-blanco.svg" alt="NaaS" width="101" height="32" loading="lazy">
+                </a>
+                <p>Recursos Humanos y nómina para empresas en México.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 NaaS. Todos los derechos reservados.</p>
-                <a href="aviso-privacidad.html">Aviso de Privacidad</a>
+            <nav class="footer-col" aria-labelledby="pie-producto">
+                <h2 class="footer-title" id="pie-producto">Producto</h2>
+                <ul>
+                    <li><a href="/#modulos">Plataforma</a></li>
+                    <li><a href="/precios">Precios</a></li>
+                    <li><a href="/partners">Partners</a></li>
+                </ul>
+            </nav>
+            <nav class="footer-col" aria-labelledby="pie-herramientas">
+                <h2 class="footer-title" id="pie-herramientas">Herramientas</h2>
+                <ul>
+                    <li><a href="/calculadora-finiquito">Calculadora de finiquito</a></li>
+                    <li><a href="/calculadora-aguinaldo">Calculadora de aguinaldo</a></li>
+                </ul>
+            </nav>
+            <nav class="footer-col" aria-labelledby="pie-empresa">
+                <h2 class="footer-title" id="pie-empresa">Empresa</h2>
+                <ul>
+                    <li><a href="/#nosotros">Nosotros</a></li>
+                    <li><a href="/aviso-de-privacidad">Aviso de privacidad</a></li>
+                    <li><a href="/terminos">Términos de uso</a></li>
+                    <li><a href="/terminos-teams">Términos de NaaS para Teams</a></li>
+                    <li><a href="#" data-abrir-cookies>Cookies</a></li>
+                </ul>
+            </nav>
+            <div class="footer-col">
+                <h2 class="footer-title" id="pie-contacto">Contacto</h2>
+                <ul>
+                    <li><a data-contacto="correo" data-u="hernan" data-d="nominaas.com">hernan&#64;nominaas&#46;com</a></li>
+                    <li><a class="btn-primary" href="/#contact" data-cta="final">Solicita una demo</a></li>
+                </ul>
             </div>
         </div>
-    </footer>
-
-        <script src="script.js"></script>
-        <script type="module" src="js/formulario-lead.js?v=20261025"></script>
+        <div class="footer-bottom">
+            <p>© 2026 Sistema de Nóminas NaaS, S. de R.L. de C.V.</p>
+        </div>
+    </div>
+</footer>
+<script src="/script.js" defer></script>
+<script src="/js/contacto-oculto.js" defer></script>
+<!-- /comun:pie -->
+<script type="module" src="/js/formulario-lead.js?v=20261223"></script>
 </body>
 </html>

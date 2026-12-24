@@ -1,267 +1,131 @@
-// ============================================
-// Header scroll effect
-// ============================================
-const header = document.querySelector('header');
+// Lo común del sitio: menú móvil accesible, página actual en el menú y destino de los botones de demo.
+// Es un script clásico (sin módulos) que cada página carga con defer desde el pie común.
+// Sin dependencias, y sin errores si algún elemento no existe en la página.
+(function () {
+    'use strict';
 
-window.addEventListener('scroll', () => {
-    if (window.scrollY > 50) {
-        header.classList.add('scrolled');
-    } else {
-        header.classList.remove('scrolled');
-    }
-});
-
-// ============================================
-// Mobile hamburger menu
-// ============================================
-const hamburger = document.querySelector('.hamburger');
-const navLinks = document.querySelector('.nav-links');
-const overlay = document.querySelector('.mobile-overlay');
-
-function toggleMenu() {
-    hamburger.classList.toggle('active');
-    navLinks.classList.toggle('active');
-    overlay.classList.toggle('active');
-    document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
-}
-
-hamburger.addEventListener('click', toggleMenu);
-overlay.addEventListener('click', toggleMenu);
-
-// Close menu when clicking a nav link
-navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-        if (navLinks.classList.contains('active')) {
-            toggleMenu();
-        }
-    });
-});
-
-// ============================================
-// Feature tabs
-// ============================================
-const tabBtns = document.querySelectorAll('.tab-btn');
-const tabContents = document.querySelectorAll('.tab-content');
-
-tabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-        const tab = btn.dataset.tab;
-
-        // Update active button
-        tabBtns.forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-
-        // Update active content
-        tabContents.forEach(content => {
-            content.classList.remove('active');
-            if (content.dataset.tabContent === tab) {
-                content.classList.add('active');
-                // Re-trigger reveal animations for newly visible cards
-                content.querySelectorAll('.reveal').forEach(el => {
-                    el.classList.remove('is-visible');
-                    setTimeout(() => observer.observe(el), 50);
-                });
-            }
-        });
-    });
-});
-
-// ============================================
-// Scroll reveal animations (staggered)
-// ============================================
-const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            entry.target.classList.add('is-visible');
-            observer.unobserve(entry.target);
-        }
-    });
-}, {
-    threshold: 0.1,
-    rootMargin: '0px 0px -30px 0px'
-});
-
-// Apply a small staggered delay to reveal items within the same group
-function applyStagger() {
-    document.querySelectorAll('.features-grid, .metrics-grid, .testimonials-grid, .value-props').forEach(group => {
-        const items = group.querySelectorAll('.reveal');
-        items.forEach((el, i) => {
-            el.style.setProperty('--reveal-delay', Math.min(i * 70, 420) + 'ms');
-        });
-    });
-}
-applyStagger();
-
-document.querySelectorAll('.reveal').forEach(el => {
-    observer.observe(el);
-});
-
-// ============================================
-// Metrics counter animation
-// ============================================
-const counterObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            const el = entry.target;
-            const target = parseInt(el.dataset.target);
-            const suffix = el.dataset.suffix || '';
-            const prefix = target >= 1000 ? '+' : '+';
-            const duration = 2000;
-            const startTime = performance.now();
-
-            function updateCounter(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-                // Ease out cubic
-                const eased = 1 - Math.pow(1 - progress, 3);
-                const current = Math.floor(eased * target);
-
-                if (target >= 1000) {
-                    el.textContent = prefix + current.toLocaleString('es-MX') + suffix;
-                } else {
-                    el.textContent = prefix + current + suffix;
-                }
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateCounter);
-                }
-            }
-
-            requestAnimationFrame(updateCounter);
-            counterObserver.unobserve(el);
-        }
-    });
-}, {
-    threshold: 0.5
-});
-
-document.querySelectorAll('.metric-number').forEach(el => {
-    counterObserver.observe(el);
-});
-
-// ============================================
-// Smooth scrolling for anchor links
-// ============================================
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-        const href = this.getAttribute('href');
-        // Only handle pure hash links on the current page
-        if (href.startsWith('#')) {
-            const target = document.querySelector(href);
-            if (target) {
-                e.preventDefault();
-                const headerHeight = header.offsetHeight;
-                const targetPosition = target.getBoundingClientRect().top + window.scrollY - headerHeight;
-                window.scrollTo({
-                    top: targetPosition,
-                    behavior: 'smooth'
-                });
-            }
-        }
-    });
-});
-
-// ============================================
-// Partners Calculator
-// ============================================
-const calcClients = document.getElementById('calcClients');
-const calcEmployees = document.getElementById('calcEmployees');
-if (calcClients && calcEmployees) {
-    const pricePerEmployee = 105;
-    const commissionRate = 0.20;
-
-    function updateCalc() {
-        const clients = parseInt(calcClients.value);
-        const employees = parseInt(calcEmployees.value);
-        const mrr = clients * employees * pricePerEmployee;
-        const monthly = mrr * commissionRate;
-        const annual = monthly * 12;
-
-        document.getElementById('calcClientsVal').textContent = clients;
-        document.getElementById('calcEmployeesVal').textContent = employees;
-        document.getElementById('calcMonthly').textContent = '$' + monthly.toLocaleString('es-MX');
-        document.getElementById('calcAnnual').textContent = '$' + annual.toLocaleString('es-MX');
+    // ------------------------------------------------------------
+    // Página actual: aria-current="page" en la liga del menú que apunta a esta ruta.
+    // Las ligas con ancla (/#modulos) se dejan fuera: en el inicio no hay una sola "actual".
+    // ------------------------------------------------------------
+    function normalizarRuta(ruta) {
+        return String(ruta || '/')
+            .replace(/[?#].*$/, '')
+            .replace(/\/index(?:\.html)?$/, '/')
+            .replace(/\.html$/, '')
+            .replace(/(.)\/+$/, '$1') || '/';
     }
 
-    calcClients.addEventListener('input', updateCalc);
-    calcEmployees.addEventListener('input', updateCalc);
-    updateCalc();
-}
-
-// ============================================
-// Pricing Builder
-// ============================================
-const pbEmployees = document.getElementById('pbEmployees');
-if (pbEmployees) {
-    const MODULES = {
-        base: { name: 'Nómina', price: 45 },
-        asistencias: { name: 'Turnos y asistencias', price: 25 },
-        talento: { name: 'Onboarding y gestión de talento', price: 35 }
-    };
-    // A partir de este volumen el precio se cotiza a la medida.
-    const QUOTE_THRESHOLD = 1000;
-
-    const toggles = {
-        asistencias: document.getElementById('pbModAsistencias'),
-        talento: document.getElementById('pbModTalento')
-    };
-
-    function money(n) {
-        return '$' + n.toLocaleString('es-MX');
+    function marcarPaginaActual() {
+        var actual = normalizarRuta(location.pathname);
+        var ligas = document.querySelectorAll('#menu-principal a');
+        for (var i = 0; i < ligas.length; i++) {
+            var href = ligas[i].getAttribute('href') || '';
+            if (href.indexOf('#') !== -1) continue;
+            if (normalizarRuta(href) === actual) ligas[i].setAttribute('aria-current', 'page');
+            else ligas[i].removeAttribute('aria-current');
+        }
     }
 
-    function updateBuilder() {
-        const employees = parseInt(pbEmployees.value);
-        const active = [MODULES.base];
+    // ------------------------------------------------------------
+    // Botones "Solicita una demo": si la página tiene su propio formulario (#contact),
+    // llevan a él sin recargar; si no, conservan /#contact (el del inicio).
+    // ------------------------------------------------------------
+    function ajustarCta() {
+        if (!document.getElementById('contact')) return;
+        var botones = document.querySelectorAll('[data-cta]');
+        for (var i = 0; i < botones.length; i++) botones[i].setAttribute('href', '#contact');
+    }
 
-        Object.keys(toggles).forEach(key => {
-            const card = document.querySelector(`.pb-module[data-module="${key}"]`);
-            const on = toggles[key].checked;
-            card.classList.toggle('is-active', on);
-            card.querySelector('.pb-toggle-text').textContent = on ? 'Agregado' : 'Agregar';
-            if (on) active.push(MODULES[key]);
+    // ------------------------------------------------------------
+    // Menú móvil. Sin JS las ligas quedan visibles; aquí se colapsan (clase is-collapsible)
+    // y el botón las abre. Escape cierra y devuelve el foco al botón.
+    // ------------------------------------------------------------
+    function iniciarMenu() {
+        var boton = document.querySelector('.nav-toggle');
+        var nav = document.querySelector('.site-nav');
+        if (!boton || !nav) return;
+        var menu = document.getElementById(boton.getAttribute('aria-controls') || 'menu-principal');
+        if (!menu) return;
+
+        nav.classList.add('is-collapsible');
+
+        function abierto() {
+            return nav.classList.contains('is-open');
+        }
+
+        function cerrar(devolverFoco) {
+            nav.classList.remove('is-open');
+            boton.setAttribute('aria-expanded', 'false');
+            if (devolverFoco) boton.focus();
+        }
+
+        function abrir() {
+            nav.classList.add('is-open');
+            boton.setAttribute('aria-expanded', 'true');
+            // El menú va antes del botón en el documento: se lleva el foco a su primera liga
+            // para que quien navega con teclado no tenga que volver atrás.
+            var primera = menu.querySelector ? menu.querySelector('a') : null;
+            if (!primera) {
+                var ligas = document.querySelectorAll('#menu-principal a');
+                primera = ligas.length ? ligas[0] : null;
+            }
+            if (primera) primera.focus();
+        }
+
+        boton.addEventListener('click', function () {
+            if (abierto()) cerrar(false);
+            else abrir();
         });
 
-        const perPerson = active.reduce((sum, m) => sum + m.price, 0);
-        const isQuote = employees >= QUOTE_THRESHOLD;
+        document.addEventListener('keydown', function (evento) {
+            if (evento.key === 'Escape' && abierto()) cerrar(true);
+        });
 
-        document.getElementById('pbEmployeesVal').textContent =
-            isQuote ? '1,000+' : employees.toLocaleString('es-MX');
-        document.getElementById('pbPerPerson').textContent = money(perPerson);
-
-        document.getElementById('pbLines').innerHTML = active.map(m => `
-            <li>
-                <span class="pb-line-name">${m.name}</span>
-                <span class="pb-line-price">${money(m.price)}</span>
-            </li>`).join('');
-
-        const totalLabel = document.getElementById('pbTotalLabel');
-        const totalAmount = document.getElementById('pbTotal');
-        const note = document.getElementById('pbNote');
-
-        if (isQuote) {
-            totalLabel.textContent = 'Volumen alto';
-            totalAmount.textContent = 'Contactar ventas';
-            totalAmount.classList.add('is-quote');
-            note.textContent = 'Arriba de 1,000 colaboradores armamos un precio a tu medida.';
-        } else {
-            totalLabel.textContent = 'Total mensual';
-            totalAmount.textContent = money(perPerson * employees);
-            totalAmount.classList.remove('is-quote');
-            note.textContent = `Para ${employees.toLocaleString('es-MX')} colaboradores, más IVA.`;
+        // Elegir una liga (por ejemplo /#nosotros, que no recarga la página) cierra el menú.
+        var ligasMenu = document.querySelectorAll('#menu-principal a');
+        for (var i = 0; i < ligasMenu.length; i++) {
+            ligasMenu[i].addEventListener('click', function () {
+                if (abierto()) cerrar(false);
+            });
         }
 
-        // El slider anunciaría "100" a secas; con unidades se entiende sin ver la pantalla.
-        pbEmployees.setAttribute('aria-valuetext',
-            isQuote ? 'Más de 1,000 colaboradores' : `${employees.toLocaleString('es-MX')} colaboradores`);
+        // Si el foco sale del encabezado con Tab (relatedTarget vacío = salió de la ventana: no se cierra), el menú se cierra.
+        var encabezado = (nav.closest && nav.closest('header')) || nav;
+        encabezado.addEventListener('focusout', function (evento) {
+            var destino = evento.relatedTarget;
+            if (abierto() && destino && !encabezado.contains(destino)) cerrar(false);
+        });
 
-        // Resumen hablado: sólo lo que cambia, para no releer la tarjeta entera en cada paso.
-        document.getElementById('pbAnnounce').textContent = isQuote
-            ? `${money(perPerson)} por colaborador. Más de 1,000 colaboradores: contactar ventas.`
-            : `${money(perPerson)} por colaborador. Total mensual ${money(perPerson * employees)} más IVA.`;
+        // Un toque fuera del encabezado también lo cierra.
+        document.addEventListener('click', function (evento) {
+            if (abierto() && !nav.contains(evento.target) && !boton.contains(evento.target)) cerrar(false);
+        });
     }
 
-    pbEmployees.addEventListener('input', updateBuilder);
-    Object.values(toggles).forEach(t => t.addEventListener('change', updateBuilder));
-    updateBuilder();
-}
+    // ------------------------------------------------------------
+    // Tablas con desplazamiento: solo entran al orden del teclado (tabindex="0") cuando de verdad desbordan,
+    // para que quien navega con teclado pueda moverlas. Se revisa al cargar y al cambiar el tamaño.
+    // ------------------------------------------------------------
+    function iniciarTablas() {
+        var contenedores = document.querySelectorAll('.table-wrap');
+        if (!contenedores.length) return;
+
+        function revisar() {
+            for (var i = 0; i < contenedores.length; i++) {
+                var c = contenedores[i];
+                if (c.scrollWidth > c.clientWidth) c.setAttribute('tabindex', '0');
+                else c.removeAttribute('tabindex');
+            }
+        }
+
+        revisar();
+        if (window.addEventListener) window.addEventListener('resize', revisar);
+        if (window.addEventListener) window.addEventListener('load', revisar);
+    }
+
+    marcarPaginaActual();
+    ajustarCta();
+    iniciarMenu();
+    iniciarTablas();
+})();

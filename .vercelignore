@@ -2,16 +2,19 @@
 # las páginas .html, sus .css, js/ e imagenes/.
 # Vercel solo recibe lo que está en git, así que aquí van archivos versionados, no locales.
 
-# Documentación, pruebas y la función de leads (que vive en su propio proyecto de Vercel)
+# Documentación, pruebas, herramientas de desarrollo y la función de leads (que vive en su propio proyecto de Vercel)
 /docs/
 /tests/
 /leads/
+/herramientas/
 
 # Material interno: brief, precios internos, propuestas y trabajo de V2
 /NaaS Info/
 /NAASV2/
 /Propuestas/
 /.claude/
+/.worktrees/
+/.scratch/
 
 # Archivos del repo y de GitHub Pages
 /*.md

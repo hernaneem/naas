@@ -2,12 +2,12 @@
 // Toda la lógica de dinero vive en calculos-laborales.js; las piezas comunes de UI, en ui-calculadoras.js.
 // Regla: los datos se pintan con textContent o nodos creados; nunca con innerHTML.
 // Spec: docs/specs/2026-09-30-calculadora-aguinaldo.md
-import { calcularAguinaldo, MINIMOS_LEY } from './calculos-laborales.js?v=20261025';
+import { calcularAguinaldo, MINIMOS_LEY } from './calculos-laborales.js?v=20261223';
 import {
   $, fmtMonto, fmtDias, fmtNum, fmtFecha, fmtPeriodicidad, hoyLocal, leerFechaIso, filaValor, filasCierre, nota, paso,
   lineasAguinaldo, leerNumero, valorRadio, leerSueldo, pintarSueldo, pintarErrores, pintarDatosCapturados,
   pintarEstado, conectarFormulario, crearBarraTotal, conectarImpresion, pintarTotales, notaSalarioMinimo, bloqueIsr,
-} from './ui-calculadoras.js?v=20261025';
+} from './ui-calculadoras.js?v=20261223';
 
 const form = $('calcForm');
 const campos = {
