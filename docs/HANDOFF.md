@@ -15,7 +15,7 @@ PRs o mensajes de commit).
 
 | Ticket | Issue | Estado |
 |---|---|---|
-| 01 `.vercelignore` en `main` | #32 | Hecho. PR #45 abierto, **falta que Hernán lo fusione y conecte Vercel** |
+| 01 `.vercelignore` en `main` | #32 | Hecho. PR #45 fusionado y proyecto de Vercel `naas` creado el 2026-12-23 |
 | 02 Sistema visual, encabezado y pie | #33 | Hecho |
 | 03 Cotizador como módulo puro | #34 | Hecho |
 | 04 `vercel.json`, redirecciones y 404 | #35 | Hecho (probado con el servidor local; falta verlo en Vercel) |
@@ -109,9 +109,9 @@ Reglas que conviene no romper:
 
 Nada de esto lo hace un agente: fusionar a `main`, conectar Vercel y mover el DNS son de Hernán.
 
-1. **Fusionar el PR #45** (`.vercelignore` a `main`). No cambia nada en GitHub Pages.
-2. **Crear el proyecto en Vercel** conectado a `hernaneem/naas`: sin framework, sin comando de build,
-   carpeta raíz. Dejar el proyecto `naas-leads` como está.
+1. ~~Fusionar el PR #45~~ Hecho el 2026-12-23.
+2. ~~Crear el proyecto en Vercel~~ Hecho el 2026-12-23: proyecto `naas`, conectado a `hernaneem/naas`,
+   sin framework ni compilación. El proyecto `naas-leads` sigue aparte.
 3. La rama ya está en GitHub (Hernán decidió subirla tal cual el 2026-12-23).
 4. **Revisar la vista previa** de la rama con `docs/qa/checklist-rediseno-v2.md`. Pedir a Claude la
    pasada de `verificar-sitio` contra la vista previa.
@@ -142,7 +142,7 @@ el DNS. HSTS no estorba: GitHub Pages también sirve por HTTPS.
 
 | Qué | Estado |
 |---|---|
-| Fusionar PR #45 y conectar el repo a un proyecto nuevo de Vercel | pendiente |
+| Fusionar PR #45 y conectar el repo a un proyecto nuevo de Vercel | hecho el 2026-12-23 |
 | Decidir cómo se sube la rama a un repo público | hecho 2026-12-23: se subió tal cual |
 | Aviso de privacidad nuevo (cookies, proveedores): datos, decisiones y abogado (`docs/legal/`) | pendiente; se publicó el vigente |
 | Ambiente de V2 con datos de demostración para las capturas (#37) | pendiente |
