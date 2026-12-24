@@ -1,3 +1,7 @@
+> **Nota de estado (2026-12-23):** por decisión del dueño se publica sin esperar al abogado: `/aviso-de-privacidad` lleva el texto
+> del aviso vigente (el de `origin/main`) con la piel nueva, y `/terminos` sale sin la caja de borrador ni las marcas.
+> El aviso nuevo de 14 secciones queda en `docs/legal/2026-12-23-aviso-de-privacidad-borrador.html`; esta lista sigue vigente para cuando se retome.
+
 # Aviso de privacidad y términos de uso del sitio: pendientes para el abogado
 
 **Fecha:** 2026-12-23 · **Ticket:** #41 · **Estado:** borrador asistido por IA, requiere revisión de abogado.

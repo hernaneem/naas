@@ -169,7 +169,8 @@ test('.table-wrap lleva tabindex="0" solo cuando desborda, al cargar y al cambia
 });
 
 test('en el HTML, .table-wrap ya no trae tabindex ni dice "se desplaza horizontalmente"', () => {
-  for (const pagina of ['precios.html', 'aviso-de-privacidad.html']) {
+  // El aviso vigente (2026-12-23) no trae tablas: solo precios.html las tiene.
+  for (const pagina of ['precios.html']) {
     const html = readFileSync(new URL(`../${pagina}`, import.meta.url), 'utf8');
     const contenedores = [...html.matchAll(/<div class="table-wrap"[^>]*>/g)].map((m) => m[0]);
     assert.ok(contenedores.length >= 2, pagina);

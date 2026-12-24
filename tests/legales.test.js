@@ -1,6 +1,8 @@
 // Páginas legales del sitio (ticket #41): aviso de privacidad, términos de uso y términos de Teams.
-// Las dos primeras son borradores para revisión de abogado (legal-mx): el estado de borrador queda declarado aquí,
-// no escondido. La tercera es un texto ya publicado y registrado con Microsoft: su texto no puede cambiar.
+// El 2026-12-23 el dueño decidió publicar sin esperar al abogado: el aviso lleva el texto VIGENTE (el de
+// origin/main:aviso-privacidad.html) con el marcado nuevo, y los términos salen sin la caja de borrador ni las marcas.
+// El aviso nuevo de 14 secciones queda en docs/legal/2026-12-23-aviso-de-privacidad-borrador.html para retomarlo.
+// Los términos de Teams son un texto ya publicado y registrado con Microsoft: su texto no puede cambiar.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
@@ -9,13 +11,13 @@ import { existsSync, readFileSync } from 'node:fs';
 const raiz = new URL('..', import.meta.url);
 const leer = (ruta) => readFileSync(new URL(ruta, raiz), 'utf8');
 const PAGINAS = ['aviso-de-privacidad.html', 'terminos.html', 'terminos-teams.html'];
-const BORRADOR = ['aviso-de-privacidad.html', 'terminos.html'];
 
 // Datos del playbook de legal-mx (sección NAAS), confirmados por Hernán el 2026-12-03.
 const RAZON_SOCIAL = 'SISTEMA DE NOMINAS NAAS S. DE R.L. DE C.V.';
 const RFC = 'SNN210901T18';
 const DOMICILIO = 'Montes Urales 755, Piso 5 Of. 5656, Lomas de Chapultepec, Miguel Hidalgo, CDMX, CP. 11000';
-const CORREO_PRIVACIDAD = { u: 'contacto', d: 'nominaas.com' };
+// El aviso vigente pide los derechos ARCO a un correo y la limitación de uso a otro; se conservan tal cual.
+const CORREOS_AVISO = ['contacto@nominaas.com', 'hernan@nominaas.com'];
 
 /** El cuerpo de la página: lo que queda entre el pie y el encabezado comunes. */
 function cuerpo(html) {
@@ -91,40 +93,38 @@ test('legal.css usa solo los tokens: ningún color escrito directo, sin degradad
   }
 });
 
-test('el aviso nombra al responsable con los datos del playbook y trae una sección de cookies', () => {
+test('el aviso nombra al responsable con los datos del playbook', () => {
   const html = cuerpo(leer('aviso-de-privacidad.html'));
   assert.ok(html.includes(RAZON_SOCIAL), 'falta la razón social');
   assert.ok(html.includes(RFC), 'falta el RFC');
   assert.ok(html.includes(DOMICILIO), 'falta el domicilio');
-  const encabezados = [...html.matchAll(/<h[2-4]\b[^>]*>([\s\S]*?)<\/h[2-4]>/g)].map((m) => m[1].replace(/<[^>]*>/g, ''));
-  assert.ok(encabezados.some((e) => /cookies/i.test(e)), `ningún encabezado habla de cookies: ${encabezados.join(' | ')}`);
 });
 
-test('el aviso usa un solo correo de privacidad, escrito con el contacto oculto', () => {
+test('el aviso escribe sus correos con el contacto oculto: los dos del texto vigente', () => {
   const html = cuerpo(leer('aviso-de-privacidad.html'));
   const correos = [...html.matchAll(/<a\b[^>]*data-contacto="correo"[^>]*>/g)].map((m) => m[0]);
-  assert.ok(correos.length >= 1, 'el aviso no trae el correo de privacidad');
+  assert.ok(correos.length >= 1, 'el aviso no trae correos');
   const pares = new Set(correos.map((c) => `${c.match(/data-u="([^"]*)"/)?.[1]}@${c.match(/data-d="([^"]*)"/)?.[1]}`));
-  assert.deepEqual([...pares], [`${CORREO_PRIVACIDAD.u}@${CORREO_PRIVACIDAD.d}`]);
+  assert.deepEqual([...pares].sort(), CORREOS_AVISO);
 });
 
-test('el aviso distingue responsable y encargado y conserva la sección de control de asistencia y biométricos', () => {
+test('el aviso conserva la sección de control de asistencia y biométricos del texto vigente', () => {
   const html = cuerpo(leer('aviso-de-privacidad.html'));
-  assert.match(html, /responsable/i);
-  assert.match(html, /encargado/i);
   assert.match(html, /id="control-asistencia"/);
-  assert.match(html, /Control de asistencia y datos biométricos/i);
-  assert.match(html, /los datos biométricos son datos personales sensibles/i);
+  assert.match(html, /CONTROL DE ASISTENCIA Y DATOS BIOMÉTRICOS/);
+  assert.match(html, /Los datos biométricos son datos personales sensibles/i);
   assert.match(html, /5 días hábiles/);
+  assert.match(html, /encargado/i);
 });
 
-test('el aviso y los términos no citan al INAI ni la ley de 2010 como vigentes', () => {
-  for (const pagina of BORRADOR) {
-    const html = leer(pagina);
-    assert.doesNotMatch(html, /\bINAI\b/, `${pagina}: cita al INAI`);
-    assert.doesNotMatch(html, /\b2010\b/, `${pagina}: cita la ley de 2010`);
-  }
-  assert.match(leer('aviso-de-privacidad.html'), /Secretaría Anticorrupción y Buen Gobierno/);
+// Diferencias conocidas del aviso vigente frente al borrador nuevo (no se fuerzan en el texto): no trae sección de
+// cookies, no distingue responsable y encargado fuera del control de asistencia, no cita a la autoridad (Secretaría
+// Anticorrupción y Buen Gobierno), no liga al formulario de contacto, usa dos correos (ARCO y limitación de uso) y no
+// trae índice. Esas aserciones quedan para los términos o se retoman cuando se publique el aviso nuevo.
+test('los términos no citan al INAI ni la ley de 2010 como vigentes', () => {
+  const html = leer('terminos.html');
+  assert.doesNotMatch(html, /\bINAI\b/, 'terminos.html: cita al INAI');
+  assert.doesNotMatch(html, /\b2010\b/, 'terminos.html: cita la ley de 2010');
 });
 
 test('los términos de uso nombran la razón social, la jurisdicción del playbook y ligan al aviso y al formulario', () => {
@@ -136,8 +136,7 @@ test('los términos de uso nombran la razón social, la jurisdicción del playbo
   assert.match(html, /antes de IVA/);
 });
 
-test('el aviso dirige al formulario de contacto y el correo del contacto es el mismo en los términos', () => {
-  assert.match(cuerpo(leer('aviso-de-privacidad.html')), /href="\/#contact"/);
+test('el correo del contacto en los términos es el de privacidad', () => {
   const correos = [...cuerpo(leer('terminos.html')).matchAll(/<a\b[^>]*data-contacto="correo"[^>]*>/g)].map((m) => m[0]);
   assert.ok(correos.length >= 1);
   for (const c of correos) {
@@ -171,35 +170,48 @@ test('terminos-teams usa el contacto oculto y el título de sección sin mayúsc
 });
 
 // ---------------------------------------------------------------------------
-// Estado de borrador: declarado, no escondido
+// Aviso de privacidad: el texto vigente no cambia ni una palabra
 // ---------------------------------------------------------------------------
-test('el aviso y los términos siguen en borrador: caja visible y marcas literales', () => {
-  for (const pagina of BORRADOR) {
-    const html = leer(pagina);
-    assert.match(html, /<[a-z]+\b[^>]*\sdata-borrador-legal\b/, `${pagina}: falta la caja de borrador`);
-    assert.match(html, /\[VERIFICAR: /, `${pagina}: sin marcas [VERIFICAR]`);
-  }
-  // Los términos no dependen de datos que falten (la jurisdicción viene del playbook); el aviso sí.
-  assert.match(leer('aviso-de-privacidad.html'), /\[FALTA DATO: /);
-  assert.match(leer('aviso-de-privacidad.html'), /\[DECISIÓN: /);
+/** Texto visible normalizado de un fragmento de HTML. */
+function textoVisible(fragmento) {
+  return fragmento.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]*>/g, '')
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&nbsp;/g, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ').trim();
+}
+
+// SHA-256 del texto legal visible de origin/main:aviso-privacidad.html, desde la razón social (<h2>) hasta la firma,
+// sin el h1 «Aviso de Privacidad» ni la liga «Regresar al Inicio» (son del encabezado y del pie de la página, no del texto
+// legal). Calculado una sola vez el 2026-12-23. No se recalcula desde el texto nuevo.
+const HUELLA_TEXTO_PUBLICADO_AVISO = 'd2ce353a1098b38e976e07b6e5209937b54731c5f2299103270d3076154b0cbe';
+
+test('el aviso conserva el texto legal visible del aviso publicado, de la razón social a la firma', () => {
+  const html = leer('aviso-de-privacidad.html');
+  const desde = html.indexOf('<div class="legal-entidad">');
+  const hasta = html.indexOf('<p class="legal-volver">');
+  assert.ok(desde > 0 && hasta > desde, 'no se encontró la región legal');
+  const actual = textoVisible(html.slice(desde, hasta));
+  assert.equal(createHash('sha256').update(actual).digest('hex'), HUELLA_TEXTO_PUBLICADO_AVISO, 'el texto del aviso cambió');
 });
 
-test('la caja de borrador es visible: trae texto que dice que requiere revisión de abogado', () => {
-  for (const pagina of BORRADOR) {
-    const caja = leer(pagina).match(/<[a-z]+\b[^>]*\sdata-borrador-legal\b[^>]*>([\s\S]*?)<\/(?:p|div|aside)>/);
-    assert.ok(caja, `${pagina}: no se encontró la caja`);
-    assert.match(caja[1].replace(/<[^>]*>/g, ''), /Borrador asistido por IA\. Requiere revisión de abogado/);
+test('el borrador del aviso nuevo se guarda fuera de lo publicado', () => {
+  const ruta = new URL('docs/legal/2026-12-23-aviso-de-privacidad-borrador.html', raiz);
+  assert.ok(existsSync(ruta));
+  assert.match(readFileSync(ruta, 'utf8'), /data-borrador-legal/);
+  // Las pruebas y el sitio solo recorren la raíz: el borrador no se publica ni se recoge.
+  for (const ignorado of ['.vercelignore', '_config.yml']) {
+    if (existsSync(new URL(ignorado, raiz))) assert.match(leer(ignorado), /docs/, `${ignorado} no excluye docs/`);
   }
 });
 
-test('ninguna página legal publicable trae marcas ni caja de borrador', { todo: 'requiere visto bueno de abogado' }, () => {
+test('ninguna página legal publicable trae marcas ni caja de borrador', () => {
   for (const pagina of PAGINAS) {
     const html = leer(pagina);
-    assert.doesNotMatch(html, /\[FALTA DATO|\[VERIFICAR|\[DECISIÓN|data-borrador-legal/, `${pagina}: quedan marcas o la caja de borrador`);
+    assert.doesNotMatch(html, /\[FALTA DATO|\[VERIFICAR|\[DECISIÓN|data-borrador-legal|<mark\b/, `${pagina}: quedan marcas o la caja de borrador`);
   }
 });
 
 test('el botón de regreso dice «Volver al inicio» en el aviso y los términos; en Teams conserva su texto publicado', () => {
-  for (const pagina of BORRADOR) assert.match(leer(pagina), /class="legal-volver"><a href="\/" class="btn-secondary">Volver al inicio<\/a>/, pagina);
+  for (const pagina of ['aviso-de-privacidad.html', 'terminos.html']) assert.match(leer(pagina), /class="legal-volver"><a href="\/" class="btn-secondary">Volver al inicio<\/a>/, pagina);
   assert.match(leer('terminos-teams.html'), /class="legal-volver"><a href="\/" class="btn-secondary">Regresar al Inicio<\/a>/);
 });

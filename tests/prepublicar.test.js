@@ -75,10 +75,8 @@ test('package.json trae el script prepublicar', () => {
   assert.equal(JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).scripts.prepublicar, 'node herramientas/prepublicar.mjs');
 });
 
-test('con el repo real sale con 1 y lista los borradores legales (hoy: aviso y términos de uso)', () => {
+test('con el repo real sale con 0: sin borradores, el candado deja publicar (2026-12-23)', () => {
   const r = spawnSync(process.execPath, ['herramientas/prepublicar.mjs'], { cwd: raiz, encoding: 'utf8' });
-  assert.equal(r.status, 1);
-  assert.match(r.stderr, /aviso-de-privacidad\.html/);
-  assert.match(r.stderr, /terminos\.html/);
-  assert.doesNotMatch(r.stderr, /terminos-teams|index\.html|sitemap|desincronizados/);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /Listo para publicar/);
 });

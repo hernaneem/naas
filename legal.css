@@ -125,6 +125,11 @@
     text-transform: uppercase;
 }
 
+/* Siglas dentro de un título en minúsculas (ARCO) */
+.legal-tit-caja .legal-sigla {
+    text-transform: uppercase;
+}
+
 /* ---------- Datos del responsable ---------- */
 .legal-entidad {
     margin-bottom: 2.25rem;
