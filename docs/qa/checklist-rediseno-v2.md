@@ -2,7 +2,7 @@
 > Para Hernán, 2026-12-23. Cubre la ola 1 del rediseño: sistema visual, inicio, precios con cotizador, partners, calculadoras y legales con piel nueva, banner de cookies, 404 y mudanza a Vercel (spec `docs/specs/2026-12-22-rediseno-v2-y-precios.md`).
 > Se corre dos veces: primero en la **vista previa de Vercel** de la rama `feature/rediseno-v2` (secciones 1 a 10) y, después de publicar, en **https://nominaas.com** (sección 11).
 > En la vista previa **el formulario no envía**: la función de leads solo acepta a `nominaas.com` (decisión D19). Verás el error de envío; es lo esperado. El envío real se prueba en la sección 11.
-> Los textos legales son **borradores**: traen una caja amarilla y marcas `[VERIFICAR]`. No se publican así (sección 8).
+> Legales: el aviso de privacidad lleva el **texto que ya estaba publicado**, con la piel nueva; los términos de uso son nuevos (sección 8).
 > Usa una ventana normal para el recorrido y una **ventana de incógnito** para todo lo de cookies (así empiezas sin elección guardada).
 > Para retomar con Claude: `claude --continue`
 
@@ -70,12 +70,11 @@
 - [ ] Abre `/una-pagina-que-no-existe` → sale la página "No encontramos esa página" con la liga "Volver al inicio".
 - [ ] ⚠️ Seguridad. Abre `/docs/HANDOFF.md`, `/CLAUDE.md`, `/NaaS%20Info/precios.yaml` y `/leads/api/lead.js` → las cuatro deben dar la página 404. **Si alguna muestra contenido, detente y avísame de inmediato** (criterio 12).
 
-## 8. Legales (tu criterio y el del abogado)
-- [ ] Abre `/aviso-de-privacidad` y `/terminos` → traen la caja "Borrador asistido por IA" y marcas `[VERIFICAR]`, `[DECISIÓN]` y `[FALTA DATO]`.
-- [ ] Pasa al abogado `docs/legal/2026-12-23-sitio-pendientes-abogado.md` (lista cada marca y qué cambió frente al aviso publicado).
-- [ ] Confirma los dos datos que solo tú tienes: qué proveedor envía los WhatsApp y la secuencia de seguimiento, y qué proveedores tratan datos de trabajadores por cuenta de NaaS.
+## 8. Legales
+- [ ] Abre `/aviso-de-privacidad` → mismo texto del aviso que ya estaba publicado, con la piel nueva; ninguna caja de borrador ni marcas entre corchetes.
+- [ ] Abre `/terminos` → términos de uso del sitio, sin caja de borrador ni marcas. Léelos una vez: es texto nuevo y se publica sin revisión de abogado por decisión tuya.
 - [ ] Abre `/terminos-teams` → mismo texto de siempre, con la piel nueva.
-- [ ] Mientras queden marcas, **no se publica** (regla de `website-creator`, puntos 1 y 2). El candado es `npm run prepublicar`: debe decir "Listo para publicar".
+- [ ] Ojo: el banner de cookies liga al aviso, y el aviso vigente **no tiene sección de cookies**. No estorba mientras Google Analytics siga apagado; antes de encenderlo hay que publicar el aviso nuevo.
 
 ## 9. Textos que necesito que confirmes
 Los escribí o los heredé del prototipo sin poder comprobarlos. Dime cuál cambias.
@@ -106,5 +105,5 @@ Los escribí o los heredé del prototipo sin poder comprobarlos. Dime cuál camb
 - **Verificación contra robots (Turnstile)**: segunda ola, cuando exista el widget (decisión D21). Hoy protege el campo trampa.
 - **Google Analytics**: preparado y apagado hasta que des el ID (decisión D7).
 - **Botón "Iniciar sesión"**: no va por ahora (decisión D26). Los clientes de V1 entran con su liga directa.
-- **Textos legales definitivos**: dependen del abogado.
+- **Aviso de privacidad nuevo** (cookies, proveedores, responsable y encargado): quedó como borrador en `docs/legal/`; se publicó el aviso vigente. Va antes de encender Google Analytics.
 - **Envío del formulario en la vista previa**: no funciona a propósito (decisión D19).

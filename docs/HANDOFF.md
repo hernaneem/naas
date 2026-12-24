@@ -9,7 +9,7 @@ tickets en GitHub Issues (`hernaneem/naas`, repo **público**: nada de precios n
 PRs o mensajes de commit).
 
 **Hoy en producción (`main`):** el sitio anterior, servido por GitHub Pages.
-**En esta rama:** el sitio rediseñado, pensado para Vercel. No está publicado ni subido a GitHub.
+**En esta rama:** el sitio rediseñado, pensado para Vercel. La rama está en GitHub desde el 2026-12-23; no está fusionada ni publicada.
 
 ## Estado del rediseño (spec `docs/specs/2026-12-22-rediseno-v2-y-precios.md`, issue #31)
 
@@ -24,32 +24,43 @@ PRs o mensajes de commit).
 | 07 Inicio nuevo | #38 | Hecho sin capturas; los huecos están preparados (`.inicio-captura` en `inicio.css`) |
 | 08 Partners | #39 | Hecho |
 | 09 Calculadoras con piel nueva | #40 | Hecho (la lógica no cambió) |
-| 10 Aviso de privacidad y términos | #41 | **En borrador para abogado: bloquea la publicación** |
+| 10 Aviso de privacidad y términos | #41 | Publicable por decisión de Hernán (2026-12-23): el aviso lleva el **texto vigente** con piel nueva y los términos van sin marcas. El aviso nuevo quedó como borrador en `docs/legal/` |
 | 11 Cookies, sitemap, robots, imagen y favicon | #42 | Hecho (Google Analytics apagado: sin ID) |
 | 12 Cierre de la ola 1 | #43 | Revisión en tres ejes hecha y corregida; falta la pasada contra la vista previa de Vercel |
 | 13 Ola 2: páginas de módulo y Turnstile | #44 | Sin empezar |
 
-### Qué bloquea publicar
+### Qué falta para publicar
 
-1. **Textos legales en borrador.** `aviso-de-privacidad.html` y `terminos.html` llevan marcas `[FALTA DATO]`,
-   `[VERIFICAR]`, `[DECISIÓN]` y la caja de borrador. La lista de lo que falta, para Hernán y para el
-   abogado, está en `docs/legal/2026-12-23-sitio-pendientes-abogado.md`. `npm run prepublicar` falla
-   mientras quede una sola marca: **no fusionar a `main` hasta que salga en verde**. Fusionar antes retira
-   el aviso de privacidad vigente y publica un borrador.
-2. **Capturas del producto (#37).** El criterio 1 de la spec pide capturas reales en el inicio.
-3. **La pasada contra la vista previa de Vercel** (`verificar-sitio` y el checklist), que necesita el
-   proyecto de Vercel conectado.
+1. **El proyecto de Vercel** (ver "Cómo publicar") y la pasada de `verificar-sitio` y del checklist contra
+   su vista previa.
+2. **Capturas del producto (#37).** El criterio 1 de la spec pide capturas reales en el inicio. Hernán decidió
+   publicar sin esperarlas; el lugar está preparado.
+
+### Textos legales: qué se publica y qué quedó pendiente
+
+Decisión de Hernán del 2026-12-23: publicar sin esperar al abogado.
+
+- `/aviso-de-privacidad` lleva, palabra por palabra, el aviso que ya estaba publicado (una prueba compara
+  su huella con el texto de `main`). **No tiene sección de cookies ni tabla de proveedores**, aunque el banner
+  de cookies liga a él; mientras Google Analytics siga apagado el sitio no pone cookies de medición.
+- `/terminos` se publica con el texto redactado en esta ola, sin la caja de borrador ni las marcas. No fija
+  tope de responsabilidad.
+- El aviso nuevo (14 secciones: cookies, proveedores, responsable y encargado) está en
+  `docs/legal/2026-12-23-aviso-de-privacidad-borrador.html`, con sus marcas, y la lista de lo que falta en
+  `docs/legal/2026-12-23-sitio-pendientes-abogado.md`. **Hay que publicarlo antes de encender Analytics.**
+- `npm run prepublicar` pasa.
 
 ### Última verificación (2026-12-23, en local, sin Vercel)
 
-- `npm test`: 741 pruebas, 740 pasan, 0 fallan, 1 pendiente a propósito (la que exige legales sin marcas).
-- `verificar-sitio` sobre la carpeta: 15 puntos en verde; en rojo 1 y 2 (legales en borrador) y 18 (sin
-  Turnstile, aceptado en amarillo por D21 hasta la ola 2); en amarillo 17 (el mensaje es opcional, a
+- `npm test`: 741 pruebas, 741 pasan.
+- `verificar-sitio` sobre la carpeta: 16 puntos en verde; en rojo solo el 18 (sin Turnstile, aceptado en
+  amarillo por D21 hasta la ola 2). El punto 1 pasa la medición automática, pero **a mano no cumple** el
+  criterio de la skill (aviso con sección de cookies): se publica así por decisión de Hernán; en amarillo 17 (el mensaje es opcional, a
   propósito) y 19 (Analytics sin ID); el 4 (HTTPS) solo se mide publicado. Lighthouse móvil: rendimiento
   95, accesibilidad 100, SEO 100.
 - Chrome a 375 y 1280 px en las nueve páginas: sin desbordes ni errores de consola.
 - Criterios de la spec: 2 a 10, 13, 14 y 17 cumplen en local; 11 y 12 cumplen en el servidor local y falta
-  verlos en Vercel; 1 espera las capturas; 15 espera los legales y la vista previa; 16 se prueba al publicar.
+  verlos en Vercel; 1 espera las capturas; 15 espera la vista previa; 16 se prueba al publicar.
 - **No probado:** envío real del formulario (nunca se manda un lead desde pruebas), Firefox y Safari, y todo
   lo que depende de Vercel (cabeceras, redirecciones y 404 reales).
 
@@ -101,13 +112,11 @@ Nada de esto lo hace un agente: fusionar a `main`, conectar Vercel y mover el DN
 1. **Fusionar el PR #45** (`.vercelignore` a `main`). No cambia nada en GitHub Pages.
 2. **Crear el proyecto en Vercel** conectado a `hernaneem/naas`: sin framework, sin comando de build,
    carpeta raíz. Dejar el proyecto `naas-leads` como está.
-3. **Decidir cómo se sube la rama.** El repo es público y la rama trae la spec con precios y la lista de
-   pendientes legales. Opciones: subirla tal cual (los precios serán públicos de todos modos al publicar;
-   los pendientes legales no), o subir una rama de publicación sin esos dos documentos.
-4. **Subir la rama** y revisar su vista previa con `docs/qa/checklist-rediseno-v2.md`. Pedir a Claude la
+3. La rama ya está en GitHub (Hernán decidió subirla tal cual el 2026-12-23).
+4. **Revisar la vista previa** de la rama con `docs/qa/checklist-rediseno-v2.md`. Pedir a Claude la
    pasada de `verificar-sitio` contra la vista previa.
-5. **Cerrar los legales:** resolver las marcas con el abogado hasta que `npm run prepublicar` pase.
-6. **Capturas (#37)** y colocarlas en el inicio.
+5. Correr `npm run prepublicar` (debe decir "Listo para publicar").
+6. **Capturas (#37):** se colocan en el inicio cuando existan; no detienen la publicación.
 7. **Mudanza, el mismo día y en este orden** (recomendado, para que ninguna dirección vieja quede rota):
    1. En Vercel, poner la rama del rediseño como rama de producción (ajustes del proyecto → Environments →
       Production → rama; confirmar el nombre exacto del ajuste en el panel) y agregar `nominaas.com` y
@@ -134,8 +143,8 @@ el DNS. HSTS no estorba: GitHub Pages también sirve por HTTPS.
 | Qué | Estado |
 |---|---|
 | Fusionar PR #45 y conectar el repo a un proyecto nuevo de Vercel | pendiente |
-| Decidir cómo se sube la rama a un repo público (spec con precios, pendientes legales) | pendiente |
-| Datos y decisiones de los textos legales + visto bueno de abogado (`docs/legal/`) | pendiente |
+| Decidir cómo se sube la rama a un repo público | hecho 2026-12-23: se subió tal cual |
+| Aviso de privacidad nuevo (cookies, proveedores): datos, decisiones y abogado (`docs/legal/`) | pendiente; se publicó el vigente |
 | Ambiente de V2 con datos de demostración para las capturas (#37) | pendiente |
 | Correr `docs/qa/checklist-rediseno-v2.md` en la vista previa y al publicar | pendiente |
 | Fecha de publicación de los precios (desde cuándo aplican a contratos nuevos) | pendiente |

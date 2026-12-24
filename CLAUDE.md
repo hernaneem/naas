@@ -18,7 +18,8 @@ El hospedaje está en mudanza de GitHub Pages a Vercel: estado, pasos de publica
 - Las ligas internas son absolutas y sin `.html` (`/precios`). Sin botón "Iniciar sesión" ni ligas a la app.
 - Página nueva: agregarla a `tests/publicacion.test.js`, correr `npm run comunes` y `npm run sitemap`.
 - Al cambiar un módulo o una hoja, subir su `?v=AAAAMMDD` en todas las referencias.
-- Los textos legales son borradores hasta el visto bueno de un abogado; `npm run prepublicar` es el candado.
+- El texto legal no se edita sin instrucción expresa: el aviso publicado tiene su huella fijada en una prueba.
+  `npm run prepublicar` es el candado antes de fusionar a `main` (marcas de borrador, parciales, sitemap).
 - La función de leads (`leads/`) vive en otro proyecto de Vercel y no se despliega con el sitio. Nunca
   enviar un lead real en pruebas.
 
