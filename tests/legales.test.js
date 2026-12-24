@@ -199,9 +199,8 @@ test('el borrador del aviso nuevo se guarda fuera de lo publicado', () => {
   assert.ok(existsSync(ruta));
   assert.match(readFileSync(ruta, 'utf8'), /data-borrador-legal/);
   // Las pruebas y el sitio solo recorren la raíz: el borrador no se publica ni se recoge.
-  for (const ignorado of ['.vercelignore', '_config.yml']) {
-    if (existsSync(new URL(ignorado, raiz))) assert.match(leer(ignorado), /docs/, `${ignorado} no excluye docs/`);
-  }
+  assert.ok(existsSync(new URL('.vercelignore', raiz)), 'falta .vercelignore');
+  assert.match(leer('.vercelignore'), /docs/, '.vercelignore no excluye docs/');
 });
 
 test('ninguna página legal publicable trae marcas ni caja de borrador', () => {

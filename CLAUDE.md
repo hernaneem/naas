@@ -3,8 +3,8 @@
 Sitio estático (HTML + CSS + JS, sin build). Push o merge a `main` = producción, y es compuerta de Hernán,
 nunca del agente. El repo es **público**: nada de precios ni datos internos en issues, PRs o commits.
 
-El hospedaje está en mudanza de GitHub Pages a Vercel: estado, pasos de publicación y pendientes en
-`docs/HANDOFF.md`. Léelo antes de tocar nada.
+El sitio se sirve desde Vercel (proyecto `naas`, producción desde `main`) desde el 2026-12-24: estado,
+cómo publicar un cambio y pendientes en `docs/HANDOFF.md`. Léelo antes de tocar nada.
 
 ## Reglas del sitio
 

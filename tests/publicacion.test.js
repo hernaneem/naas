@@ -1,27 +1,14 @@
 // Qué publica el sitio: nada interno (brief, precios internos, tokens) llega a nominaas.com.
-// Lo de Vercel (vercel.json, .vercelignore, la 404, la política de contenido y el servidor local)
-// está en tests/vercel.test.js. Aquí quedan _config.yml (GitHub Pages sigue sirviendo main hasta
-// el cambio de DNS), el contrato del formulario, el encabezado y el pie, y el sistema visual.
+// El sitio se sirve solo desde Vercel: lo de publicación (vercel.json, .vercelignore, la 404, la
+// política de contenido y el servidor local) está en tests/vercel.test.js. Aquí quedan .gitignore,
+// el contrato del formulario, el encabezado y el pie, y el sistema visual.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 
-const config = readFileSync(new URL('../_config.yml', import.meta.url), 'utf8');
-const excluidos = config.split('\n').filter((l) => /^\s*-\s/.test(l)).map((l) => l.replace(/^\s*-\s*/, '').replace(/\s+#.*$/, '').trim().replace(/^["']|["']$/g, ''));
-
-test('_config.yml excluye la carpeta interna "NaaS Info" (precios.yaml, brief, tokens)', () => {
-  assert.ok(excluidos.some((e) => e.replace(/\/$/, '') === 'NaaS Info'), `excluidos: ${excluidos.join(', ')}`);
-});
-
 test('.gitignore deja fuera del repo la carpeta Propuestas (precios de clientes)', () => {
   const ignorados = readFileSync(new URL('../.gitignore', import.meta.url), 'utf8').split('\n').map((l) => l.trim());
   assert.ok(ignorados.includes('/Propuestas/'), `ignorados: ${ignorados.filter(Boolean).join(', ')}`);
-});
-
-test('_config.yml sigue excluyendo docs, pruebas y archivos del repo', () => {
-  for (const e of ['docs/', 'tests/', 'leads/', 'herramientas/', 'CLAUDE.md', 'CONTEXT.md', 'README.md', 'package.json', 'vercel.json', '.vercelignore']) {
-    assert.ok(excluidos.includes(e), `falta ${e}`);
-  }
 });
 
 const paginasFormulario = ['index.html', 'precios.html', 'partners.html', 'calculadora-finiquito.html', 'calculadora-aguinaldo.html'];
