@@ -103,7 +103,8 @@ Reglas que conviene no romper:
 
 - **Encabezado y pie** se editan en `herramientas/comunes/` y se sincronizan; nunca a mano en cada página.
 - **Todo importe** que se ve en el sitio sale de `cotizar()` y `LISTA_PRECIOS` (`js/cotizador.js`). Las
-  pruebas fallan si una página escribe un precio a mano. Cambiar un precio = cambiar la lista.
+  pruebas fallan si una página escribe un precio a mano. Cambiar un precio = cambiar la lista **y**
+  `NaaS Info/precios.yaml` (el catálogo de las propuestas) en el mismo commit: una prueba compara los dos.
 - **Hojas de estilo:** `style.css` es el sistema (tokens y componentes); cada página tiene la suya
   (`inicio.css`, `precios.css`, `partners.css`, `legal.css`, `calculadora.css`) y `leads.css` el formulario.
   Guía viva en `herramientas/guia-de-estilos.html`.
@@ -133,7 +134,7 @@ commit en `main`). Ya no hay vuelta atrás por DNS: GitHub Pages dejó de ser re
 | Apagar GitHub Pages (repo → Settings → Pages → Unpublish site) | pendiente; hacerlo junto con la fusión del PR que quita `CNAME` y `_config.yml` |
 | Mandar un lead de prueba desde `https://nominaas.com` y borrarlo de Notion | pendiente |
 | Redirección de `www` a 308 en Vercel (hoy 307) | pendiente, menor |
-| Actualizar `NaaS Info/precios.yaml`, la página "Pricing NaaS" de Notion y el brief de identidad con los precios ya publicados | pendiente |
+| Poner al día `NaaS Info/BRIEF_IDENTIDAD_VISUAL_NAAS.md` con la dirección visual nueva del sitio | pendiente (`precios.yaml` y la página "Pricing NaaS" de Notion se actualizaron el 2026-12-24) |
 | Fecha desde la que los precios aplican a contratos nuevos y aviso a clientes actuales | pendiente |
 | Aviso de privacidad nuevo (cookies, proveedores): datos, decisiones y abogado (`docs/legal/`) | pendiente; se publicó el vigente |
 | Ambiente de V2 con datos de demostración para las capturas (#37) | pendiente |
